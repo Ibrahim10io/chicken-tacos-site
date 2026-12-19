@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#11100f">
-  <meta name="description" content="Chicken Tacos à Saint-Orens-de-Gameville : tacos, sandwichs, burgers maison et fried chicken. Consultez les informations pratiques et la carte.">
+  <meta name="description" content="Découvrez Chicken Tacos à Saint-Orens-de-Gameville : tacos, burgers maison, sandwichs et poulet croustillant. Consultez la carte et commandez en ligne.">
   <meta name="robots" content="index,follow">
   <meta name="author" content="Chicken Tacos">
   <link rel="canonical" href="https://ibrahim10io.github.io/chicken-tacos-site/">
@@ -197,6 +197,32 @@
     .catalog-note{max-width:620px;color:#837c73;font-size:9px;line-height:1.5}
     .catalog-link{color:var(--orange);font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
     .catalog-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+    .photo-feature{
+      grid-column:span 2;position:relative;min-height:190px;height:190px;margin:0;
+      overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#26201c;
+      box-shadow:0 18px 48px rgba(0,0,0,.24)
+    }
+    .photo-feature img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 48%;filter:saturate(.92);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+    .photo-feature:hover img{transform:scale(1.045)}
+    .photo-feature::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(180deg,transparent,rgba(10,9,8,.82))}
+    .photo-overlay{position:absolute;z-index:1;inset:auto 16px 14px;display:flex;align-items:end;justify-content:space-between;gap:14px}
+    .photo-credit{color:#f5eee4;font-size:8px;font-weight:900;letter-spacing:.15em;text-shadow:0 1px 5px #000}
+    .photo-rating{display:flex;align-items:center;gap:9px;padding:8px 11px;background:rgba(15,13,12,.78);border:1px solid rgba(255,255,255,.17);backdrop-filter:blur(12px)}
+    .photo-rating strong{font:33px/.9 var(--display);color:var(--orange)}
+    .photo-rating span{display:grid;gap:3px}
+    .photo-rating b{font-size:9px;color:var(--orange);letter-spacing:.1em}
+    .photo-rating small{font-size:8px;color:#eee4d8}
+    .product-card{min-height:205px;padding:18px 18px 15px;gap:12px}
+    .product-card .product-description{min-height:31px}
+    .product-order{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);color:var(--orange);font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;transition:color .2s,transform .2s}
+    .product-order:hover{color:#ffb19a;transform:translateX(3px)}
+    .product-price{font-size:21px}
+    @media(max-width:1050px){
+      .photo-feature{height:170px;min-height:170px}
+      .product-card{min-height:190px}
+    }
+
     @media(max-width:1050px){
       .home-layout{grid-template-columns:.9fr 1.1fr;gap:24px;padding-inline:28px}
       .hero-title{font-size:clamp(70px,10.5vw,125px)}
@@ -211,13 +237,22 @@
       .brand{font-size:20px;gap:8px}.brand-mark{width:32px;height:32px;font-size:19px}
       .top-nav{gap:2px}.top-nav button{padding:10px 9px;font-size:9px;letter-spacing:.08em}
       .top-nav .nav-order{padding:10px 11px}
-      .home-layout{padding:16px 16px 18px;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:16px;align-content:stretch}
+      .view{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+      .view::-webkit-scrollbar{display:none}
+      .home-layout{height:auto;min-height:100%;padding:16px 16px 18px;grid-template-columns:1fr;grid-template-rows:auto auto;gap:16px;align-content:start}
       .hero-title{font-size:clamp(65px,18vw,112px);margin:16px 0 13px}
       .hero-copy{font-size:13px;line-height:1.45;max-width:560px}
       .hero-actions{margin-top:13px;gap:8px}.btn{min-height:42px;padding:0 13px;font-size:9px}
       .mini-proof{display:none}
       .home-info{grid-template-columns:1fr 1fr;gap:8px;align-content:start}
       .info-box{min-height:88px;padding:12px}
+      .photo-feature{height:170px;min-height:170px}
+      .photo-overlay{inset:auto 10px 10px;gap:8px}
+      .photo-credit{font-size:7px;letter-spacing:.1em}
+      .photo-rating{padding:6px 8px;gap:7px}
+      .photo-rating strong{font-size:28px}
+      .photo-rating b{font-size:8px}
+      .photo-rating small{font-size:7px}
       .info-box.feature{min-height:90px}
       .box-label{font-size:8px;margin-bottom:7px}
       .box-value{font-size:13px}.box-value small{font-size:9px;margin-top:3px}
@@ -225,7 +260,7 @@
       .rating-caption{font-size:9px}.stars{font-size:10px}
       .hours-mini{font-size:8px;gap:5px 9px}
       .info-warning{font-size:8px;margin-top:6px}
-      .menu-view-layout{padding:12px 12px 16px;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:12px}
+      .menu-view-layout{height:auto;min-height:100%;padding:12px 12px 16px;grid-template-columns:1fr;grid-template-rows:auto auto;gap:12px}
       .category-sidebar{padding:7px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-self:auto;border-radius:13px}
       .sidebar-heading{display:none}
       .category-btn{min-height:38px;justify-content:center;gap:5px;padding:0 5px;font-size:9px}
@@ -234,7 +269,10 @@
       .catalog-title{font-size:clamp(38px,10vw,62px);margin-top:6px}
       .catalog-subtitle{font-size:9px;max-width:160px}
       .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-      .product-card{min-height:142px;padding:12px}
+      .product-card{min-height:160px;padding:12px;gap:9px}
+      .product-card .product-description{min-height:40px}
+      .product-order{font-size:8px;padding-top:8px}
+      .product-price{font-size:17px}
       .product-icon{width:32px;height:32px;font-size:18px;border-radius:10px}
       .product-price{font-size:18px}
       .product-name{font-size:12px;margin:10px 0 5px}
@@ -247,6 +285,8 @@
     @media(max-width:390px){
       .brand{font-size:17px}.brand-mark{width:28px;height:28px}
       .top-nav button{padding:9px 7px;font-size:8px}
+      .top-nav .nav-order{font-size:0;padding:9px 11px}
+      .top-nav .nav-order::after{content:"↗";font-size:13px}
       .home-layout{padding-inline:12px}
       .hero-title{font-size:63px}
       .product-card{min-height:132px}
@@ -294,13 +334,15 @@
         </div>
 
         <div class="home-info" aria-label="Informations pratiques">
-          <article class="info-box feature">
-            <div class="box-label">Avis Google</div>
-            <div class="rating-row">
-              <strong class="rating-number">4,7</strong>
-              <div><div class="stars" aria-label="5 étoiles">★★★★★</div><div class="rating-caption"><b>222 avis</b><br>Note relevée sur Google Maps</div></div>
-            </div>
-          </article>
+          <figure class="photo-feature feature">
+            <img src="https://rs-menus-api.roocdn.com/images/ded1d1eb-357a-4fb7-ad87-c36b21e725c1/image.jpeg?fit=crop&height=630&width=1200"
+              alt="Assortiment de plats, poulet croustillant, frites et accompagnements associé à Chicken Tacos"
+              loading="eager" decoding="async">
+            <figcaption class="photo-overlay">
+              <a class="photo-credit photo-credit-link" href="https://deliveroo.fr/fr/menu/toulouse/saint-orens-de-gameville/chicken-tacos-48-avenue-de-gameville" target="_blank" rel="noopener noreferrer">PHOTO DE PLATS · SOURCE DELIVEROO ↗</a>
+              <span class="photo-rating"><strong>4,7</strong><span><b>★★★★★</b><small>222 avis Google</small></span></span>
+            </figcaption>
+          </figure>
           <article class="info-box">
             <div class="box-label">Adresse</div>
             <div class="box-value">48 avenue de Gameville<small>31650 Saint-Orens-de-Gameville</small></div>
@@ -345,8 +387,8 @@
           </div>
           <div class="product-grid" id="productGrid" aria-live="polite"></div>
           <div class="catalog-bottom">
-            <p class="catalog-note">Prix indicatifs relevés sur les plateformes de commande le 19/12/2026. Les tarifs peuvent varier selon le canal de commande et évoluer. Vérifiez le prix final avant de commander.</p>
-            <a class="catalog-link" href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener noreferrer">Carte complète ↗</a>
+            <p class="catalog-note">Prix relevés sur la carte Uber Eats le 19/12/2026. Les tarifs et disponibilités peuvent varier selon le canal de commande. Vérifiez le prix final avant validation.</p>
+            <a class="catalog-link" href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener noreferrer">Voir la carte complète ↗</a>
           </div>
         </div>
       </div>
@@ -357,60 +399,61 @@
     const menuData = {
       tacos: {
         title: 'LES <span>TACOS.</span>',
-        subtitle: 'Choisissez votre format et vos viandes préférées.',
+        subtitle: 'Choisissez votre format et vos viandes préférées. Menus servis avec frites et boisson.',
         items: [
-          {icon:'🌯',name:'Tacos 1 viande',price:'13,90 €',description:'En menu, avec une viande au choix.',tag:'Classique'},
-          {icon:'🌯',name:'Tacos 2 viandes',price:'15,90 €',description:'En menu, avec deux viandes au choix.',tag:'Populaire'},
-          {icon:'🌯',name:'Tacos 3 viandes',price:'17,90 €',description:'En menu, pour les grandes faims.',tag:'Généreux'},
-          {icon:'🔥',name:'Tacos 2 viandes',price:'12,90 €',description:'Version seule, sans menu.',tag:'À la carte'}
+          {icon:'🌯',name:'Menu Tacos 1 viande',price:'14 €',description:'Une viande au choix : kebab, kefta, poulet mariné, tenders, steak, cordon bleu, merguez ou falafel.',tag:'Le classique'},
+          {icon:'🌯',name:'Menu Tacos 2 viandes',price:'16 €',description:'Deux viandes au choix, avec frites et boisson.',tag:'Populaire'},
+          {icon:'🌯',name:'Menu Tacos 3 viandes',price:'18 €',description:'Trois viandes au choix, avec frites et boisson.',tag:'Généreux'},
+          {icon:'🔥',name:'Tacos 2 viandes',price:'13 €',description:'Tacos seul, deux viandes au choix.',tag:'Sans menu'}
         ]
       },
       sandwichs: {
         title: 'LES <span>SANDWICHS.</span>',
-        subtitle: 'Galette, pain long et sandwichs à composer selon les viandes proposées.',
+        subtitle: 'Pain long et galette, avec les viandes proposées par le restaurant.',
         items: [
-          {icon:'🥙',name:'Menu Sandwich',price:'12,90 €',description:'Une formule sandwich. Composition à confirmer sur la carte.',tag:'Formule'},
-          {icon:'🌯',name:'Galette',price:'13,65 €',description:'Viande au choix selon les disponibilités.',tag:'À la carte'},
-          {icon:'🥖',name:'Pain long',price:'13,99 €',description:'Sandwich pain long, viande au choix.',tag:'À la carte'}
+          {icon:'🥙',name:'Menu Sandwich',price:'13 €',description:'Sandwich accompagné selon la formule proposée.',tag:'Formule'},
+          {icon:'🥖',name:'Pain long',price:'14 €',description:'Kebab, kefta, poulet mariné, tenders ou autres viandes au choix.',tag:'Sandwich'},
+          {icon:'🌯',name:'Galette',price:'12,60 €',description:'Galette avec viande au choix. Prix affiché sur la carte en ligne.',tag:'À découvrir'}
         ]
       },
       burgers: {
         title: 'BURGERS <span>MAISON.</span>',
-        subtitle: 'Des burgers maison, à choisir seuls ou en formule.',
+        subtitle: 'Burgers maison, avec des formules accompagnées de frites et boisson.',
         items: [
-          {icon:'🍔',name:'Menu Cheeseburger',price:'12,90 €',description:'Burger accompagné selon la formule affichée.',tag:'Menu'},
-          {icon:'🍔',name:'Menu Double Cheeseburger',price:'13,90 €',description:'Deux steaks, cheddar et garniture.',tag:'Double'},
-          {icon:'🍗',name:'Menu Chicken Burger',price:'13,90 €',description:'Poulet pané, cheddar et garniture.',tag:'Poulet'},
-          {icon:'🍔',name:'Double Cheeseburger seul',price:'9,90 €',description:'Version burger seul, sans accompagnement.',tag:'À la carte'}
+          {icon:'🍔',name:'Menu Double Cheeseburger',price:'14 €',description:'Double cheeseburger en formule.',tag:'Populaire'},
+          {icon:'🍗',name:'Menu Chicken Burger',price:'14 €',description:'Chicken burger en formule.',tag:'Poulet'},
+          {icon:'🍔',name:'Menu Cheeseburger',price:'Voir le prix',description:'Cheeseburger avec frites et boisson. Tarif à confirmer.',tag:'Menu'},
+          {icon:'🍔',name:'Double Chicken Burger',price:'Voir le prix',description:'Burger au poulet en version double. Tarif à confirmer.',tag:'À découvrir'}
         ]
       },
       chicken: {
         title: 'FRIED <span>CHICKEN.</span>',
-        subtitle: 'Wings et tenders maison, à partager ou à garder pour soi.',
+        subtitle: 'Wings et tenders maison, seuls ou en menu.',
         items: [
-          {icon:'🍗',name:'Wings · 6 pièces',price:'9,90 €',description:'Ailes de poulet, version seule.',tag:'6 pièces'},
-          {icon:'🍗',name:'Menu Wings · 9 pièces',price:'16,90 €',description:'Wings en formule.',tag:'Menu'},
-          {icon:'🔥',name:'Menu Tenders · 6 pièces',price:'14,90 €',description:'Tenders en formule.',tag:'Menu'},
-          {icon:'🔥',name:'Menu Tenders · 9 pièces',price:'19,90 €',description:'Grande formule tenders.',tag:'À partager'}
+          {icon:'🍗',name:'Wings · 6 pièces',price:'10 €',description:'Six wings, en portion seule.',tag:'À partager'},
+          {icon:'🍗',name:'Menu Wings · 9 pièces',price:'17 €',description:'Neuf wings en formule.',tag:'Menu'},
+          {icon:'🔥',name:'Menu Tenders · 6 pièces',price:'15 €',description:'Six tenders en formule.',tag:'Poulet croustillant'},
+          {icon:'🔥',name:'Menu Tenders · 9 pièces',price:'20 €',description:'Neuf tenders en formule.',tag:'Généreux'}
         ]
       },
       menus: {
-        title: 'MENUS <span>& ASSIETTES.</span>',
-        subtitle: 'Les formules et assiettes pour un repas complet.',
+        title: 'MENUS <span>& FORMULES.</span>',
+        subtitle: 'Des formules pour les petites faims, les grandes faims et les moments à partager.',
         items: [
-          {icon:'🎒',name:'Menu Étudiant',price:'11,20 €',description:'Tacos une viande ou sandwich, frites et boisson selon la formule.',tag:'Formule'},
-          {icon:'🧒',name:'Menu Enfant',price:'10,50 €',description:'Cheeseburger ou tenders ou wings, avec accompagnement.',tag:'Enfant'},
-          {icon:'🍗',name:'Box du Chef',price:'14,90 €',description:'Wings, tenders, cheeseburger, frites et boisson.',tag:'À partager'},
-          {icon:'🍽️',name:'Assiette Royale',price:'22,40 €',description:'Assiette avec trois viandes au choix.',tag:'Signature'}
+          {icon:'🎒',name:'Menu Étudiant',price:'11 €',description:'Formule tacos ou sandwich. Disponibilité selon les conditions du restaurant.',tag:'Étudiant'},
+          {icon:'🧒',name:'Menu Enfant',price:'11 €',description:'Cheeseburger, tenders ou wings, avec frites et Capri-Sun.',tag:'Enfant'},
+          {icon:'🍗',name:'Box du Chef',price:'15 €',description:'3 wings maison, 2 tenders maison, 1 cheeseburger, 1 frite et 1 boisson.',tag:'À partager'},
+          {icon:'🌯',name:'Menu XL',price:'18 €',description:'Menu tacos trois viandes, avec frites et boisson.',tag:'Grande faim'}
         ]
       },
       extras: {
-        title: 'LES <span>EXTRAS.</span>',
-        subtitle: 'Complétez votre repas. Les références et tarifs sont à vérifier sur la carte complète.',
+        title: 'DOUCEURS <span>& BOISSONS.</span>',
+        subtitle: 'Quelques extras repérés sur la carte en ligne. Vérifiez les disponibilités avant de commander.',
         items: [
-          {icon:'🍟',name:'Frites maison',price:'Voir la carte',description:'Accompagnement chaud.',tag:'Accompagnement'},
-          {icon:'🥤',name:'Boissons',price:'Voir la carte',description:'Sélection de boissons selon disponibilité.',tag:'Boisson'},
-          {icon:'🍰',name:'Desserts',price:'Voir la carte',description:'Les douceurs disponibles au restaurant.',tag:'Dessert'}
+          {icon:'🍰',name:'Tarte au Daim',price:'4,50 €',description:'Dessert disponible sur la carte de livraison.',tag:'Dessert'},
+          {icon:'🍮',name:'Tiramisu',price:'4,50 €',description:'Dessert disponible sur la carte de livraison.',tag:'Dessert'},
+          {icon:'🥤',name:'Coca-Cola · 33 cl',price:'2,55 €',description:'Canette individuelle.',tag:'Boisson'},
+          {icon:'💧',name:'Eau minérale · 50 cl',price:'1,80 €',description:'Bouteille individuelle.',tag:'Boisson'}
         ]
       }
     };
@@ -448,6 +491,7 @@
             <p class="product-description">${item.description}</p>
             <span class="product-tag">${item.tag}</span>
           </div>
+          <a class="product-order" href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener noreferrer" aria-label="Commander ${item.name} sur Uber Eats">Commander <span aria-hidden="true">↗</span></a>
         </article>`).join('');
     }
 
