@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="Chicken Tacos à Saint-Orens-de-Gameville : tacos, sandwichs et naan fromage. Retrouvez l'adresse, les horaires et contactez le restaurant.">
+  <meta name="robots" content="index,follow">
+  <title>Chicken Tacos | Tacos & naan à Saint-Orens-de-Gameville</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Chicken Tacos",
+    "telephone": "+33581976915",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "48 avenue de Gameville",
+      "postalCode": "31650",
+      "addressLocality": "Saint-Orens-de-Gameville",
+      "addressCountry": "FR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 43.551631,
+      "longitude": 1.5338692
+    },
+    "openingHoursSpecification": [
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Sunday"],"opens":"11:00","closes":"15:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Sunday"],"opens":"17:00","closes":"23:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"11:00","closes":"15:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"17:00","closes":"23:59"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"11:00","closes":"23:59"}
+    ]
+  }
+  </script>
+  <style>
+    :root{--ink:#10100f;--paper:#f5eddf;--orange:#ff542b;--muted:#a9a39a;--line:rgba(255,255,255,.17);--display:"Anton",Impact,sans-serif;--body:"DM Sans",Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y mandatory;background:var(--ink);scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+    body{margin:0;background:var(--ink);color:#fff;font-family:var(--body);overflow-x:hidden;scrollbar-width:none}
+    a{color:inherit;text-decoration:none}button{font:inherit}
+    .progress{position:fixed;z-index:20;top:0;left:0;height:3px;width:0;background:var(--orange);transition:width .15s}
+    .topbar{position:fixed;z-index:25;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,5vw,76px);background:rgba(12,12,11,.88);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+    .brand{font:26px var(--display);letter-spacing:.04em}.brand span{color:var(--orange)}
+    .nav{display:flex;gap:26px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .nav a{opacity:.76;transition:opacity .25s,color .25s}.nav a:hover,.nav a.active{opacity:1;color:var(--orange)}
+    .nav-cta{padding:12px 17px;border:1px solid var(--orange);color:var(--orange)!important;opacity:1!important}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;padding:10px 13px}
+    .screen{min-height:100svh;position:relative;display:flex;align-items:center;padding:120px clamp(24px,8vw,120px) 90px;scroll-snap-align:start;isolation:isolate;overflow:hidden}
+    .screen::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 78% 45%,rgba(255,84,43,.18),transparent 42%),linear-gradient(135deg,#171715,#090909 68%)}
+    .screen::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+    .inner{width:min(1200px,100%);margin:auto;opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .95s cubic-bezier(.2,.7,.2,1)}
+    .screen.visible .inner{opacity:1;transform:translateY(0)}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:34px;height:2px;background:var(--orange)}
+    h1,h2,h3,p{margin-top:0}.hero-title{font:clamp(84px,15vw,220px)/.79 var(--display);letter-spacing:-.025em;margin:28px 0 30px;text-transform:uppercase}
+    .hero-title span{display:block;color:var(--orange);margin-left:clamp(0px,8vw,130px)}
+    .hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:30px;max-width:980px}
+    .lead{max-width:470px;color:#ded6ca;font-size:clamp(16px,1.5vw,20px);line-height:1.65}
+    .rating{display:flex;align-items:center;gap:15px;border-left:1px solid var(--line);padding-left:24px}
+    .rating strong{font:68px/.9 var(--display);color:var(--orange)}.rating small{display:block;color:var(--muted);font-size:11px;line-height:1.6}
+    .scroll-hint{position:absolute;bottom:32px;left:clamp(24px,8vw,120px);display:flex;align-items:center;gap:12px;color:#aaa;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+    .scroll-hint i{display:block;width:44px;height:1px;background:var(--orange)}
+    .section-title{font:clamp(60px,10vw,138px)/.88 var(--display);text-transform:uppercase;letter-spacing:-.02em;margin:24px 0 45px}
+    .section-title span{color:var(--orange)}
+    .info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .info-card{padding:28px 30px;min-height:150px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .label{font-size:10px;color:var(--orange);font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+    .value{font-size:clamp(18px,2vw,25px);font-weight:700;line-height:1.35}
+    .value small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:8px}
+    .hours-screen{color:var(--ink)}
+    .hours-screen::before{background:var(--orange)}
+    .hours-screen::after{opacity:.08}
+    .hours-screen .eyebrow{color:var(--ink)}.hours-screen .eyebrow:before{background:var(--ink)}
+    .hours-screen .section-title span{color:var(--paper)}
+    .hours-wrap{display:grid;grid-template-columns:1fr .8fr;gap:70px;align-items:end}
+    .hours-list{border-top:1px solid rgba(0,0,0,.35)}
+    .day{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.25);font-size:15px}
+    .day strong{font-weight:800}.day span{text-align:right}
+    .hours-note{font-size:14px;line-height:1.7;max-width:300px;border-left:2px solid var(--ink);padding-left:20px}
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .review{background:rgba(255,255,255,.045);border:1px solid var(--line);padding:26px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+    .stars{color:var(--orange);letter-spacing:.18em;font-size:14px}.quote{font-size:18px;line-height:1.55;font-weight:600;margin:24px 0}.source{font-size:10px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase}
+    .review-foot{display:flex;align-items:center;justify-content:space-between;margin-top:30px;color:var(--muted);font-size:12px}
+    .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+    .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;background:var(--orange);color:#120d0b;font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;transition:transform .25s,background .25s}
+    .btn:hover{transform:translateY(-3px);background:#ff7958}
+    .btn.secondary{background:transparent;color:#fff;border:1px solid var(--line)}
+    .contact-panel{padding:30px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+    .contact-panel p{color:var(--muted);font-size:13px;line-height:1.7}
+    footer{padding:26px clamp(24px,8vw,120px);display:flex;justify-content:space-between;gap:20px;color:#777;font-size:10px;letter-spacing:.08em;border-top:1px solid var(--line)}
+    .glass-rail{position:fixed;z-index:18;left:22px;top:50%;transform:translateY(-50%);width:58px;padding:13px 8px;display:flex;flex-direction:column;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.2);border-radius:24px;background:rgba(25,24,22,.48);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 18px 55px rgba(0,0,0,.32);transition:width .38s cubic-bezier(.2,.8,.2,1),background .3s}
+    .glass-rail:hover,.glass-rail:focus-within{width:174px;align-items:stretch}
+    .rail-brand{height:32px;display:grid;place-items:center;color:#fff;font:19px var(--display);letter-spacing:.03em}
+    .rail-brand span{color:var(--orange);font-size:12px}
+    .glass-rail a{height:40px;display:flex;align-items:center;gap:14px;padding:0 10px;border-radius:13px;color:#ddd;transition:background .25s,color .25s,transform .25s;white-space:nowrap;overflow:hidden}
+    .glass-rail a b{font-size:19px;min-width:18px;text-align:center;font-weight:500}
+    .glass-rail a em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translateX(-7px);transition:opacity .2s,transform .25s}
+    .glass-rail:hover a em,.glass-rail:focus-within a em{opacity:1;transform:translateX(0)}
+    .glass-rail a:hover,.glass-rail a.active{background:rgba(255,84,43,.19);color:#fff}
+    .glass-rail a.active b{color:var(--orange)}
+    .page-transition{position:fixed;z-index:30;inset:0;background:var(--orange);pointer-events:none;opacity:0;transform:scaleY(0);transform-origin:bottom;transition:transform .65s cubic-bezier(.77,0,.18,1),opacity .2s}
+    .page-transition.play{opacity:1;transform:scaleY(1);transform-origin:top}
+    .screen{transition:background-color .7s ease}
+    .screen .inner{filter:blur(8px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter 1s ease}
+    .screen.visible .inner{filter:blur(0)}
+    .screen::before{transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity 1s ease}
+    .screen:not(.visible)::before{transform:scale(1.08);opacity:.7}
+    .screen.visible::before{transform:scale(1);opacity:1}
+    .fineprint{font-size:11px;color:#89837b;line-height:1.6;margin-top:22px;max-width:700px}
+    @media(max-width:800px){.topbar{padding:18px 20px}.menu-btn{display:block}.nav{display:none;position:absolute;top:68px;right:20px;left:20px;background:#171715;padding:20px;flex-direction:column;align-items:stretch;border:1px solid var(--line)}.nav.open{display:flex}.nav a{padding:10px}.screen{padding:110px 24px 80px}.hero-title{font-size:clamp(76px,20vw,150px)}.hero-bottom,.hours-wrap,.contact-grid{display:block}.rating{margin-top:24px;padding:18px 0 0;border-left:0;border-top:1px solid var(--line)}.info-grid{grid-template-columns:1fr}.info-card{min-height:unset}.hours-wrap .hours-note{margin-top:30px}.reviews{grid-template-columns:1fr}.review{min-height:170px}.dots{right:12px}.scroll-hint{left:24px}footer{flex-direction:column}.section-title{font-size:clamp(58px,15vw,100px)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.inner{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="Chicken Tacos, accueil">CHICKEN<span>.</span>TACOS</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Ouvrir le menu">MENU</button>
+    <nav class="nav" id="nav">
+      <a href="#accueil" class="active">Accueil</a><a href="#infos">Infos</a><a href="#horaires">Horaires</a><a href="#avis">Avis</a><a href="#contact" class="nav-cta">Nous trouver ↗</a>
+    </nav>
+  </header>
+
+  <div class="page-transition" aria-hidden="true"></div>
+
+  <main>
+    <section class="screen" id="accueil">
+      <div class="inner">
+        <div class="eyebrow">Saint-Orens-de-Gameville · Depuis votre quartier</div>
+        <h1 class="hero-title">CHICKEN<span>TACOS.</span></h1>
+        <div class="hero-bottom">
+          <p class="lead">Tacos, sandwichs et naan fromage. Une adresse à retrouver au cœur de Saint-Orens-de-Gameville, pour une pause gourmande sur place ou à emporter.</p>
+          <div class="rating"><strong>4,7</strong><div><div class="stars">★★★★★</div><small>Note Google indiquée<br>225 avis · à revalider</small></div></div>
+        </div>
+      </div>
+      <div class="scroll-hint"><i></i> Utilisez le menu pour naviguer</div>
+    </section>
+
+    <section class="screen" id="infos">
+      <div class="inner">
+        <div class="eyebrow">Les informations essentielles</div>
+        <h2 class="section-title">OÙ <span>&</span><br>COMMENT ?</h2>
+        <div class="info-grid">
+          <div class="info-card"><div class="label">Adresse</div><div class="value">48 avenue de Gameville<small>31650 Saint-Orens-de-Gameville</small></div></div>
+          <div class="info-card"><div class="label">Téléphone</div><div class="value"><a href="tel:+33581976915">05 81 97 69 15</a><small>Appelez pour confirmer les horaires</small></div></div>
+          <div class="info-card"><div class="label">Type d'établissement</div><div class="value">Restauration rapide<small>Sur place ou à emporter, selon les informations disponibles</small></div></div>
+          <div class="info-card"><div class="label">À découvrir</div><div class="value">Tacos · Sandwichs · Naan fromage<small>Carte et prix à confirmer directement auprès du restaurant</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen hours-screen" id="horaires">
+      <div class="inner">
+        <div class="eyebrow">Organisez votre visite</div>
+        <h2 class="section-title">OUVERT<br><span>QUAND ?</span></h2>
+        <div class="hours-wrap">
+          <div class="hours-list">
+            <div class="day"><strong>Lundi</strong><span>11h–15h · 17h–23h</span></div>
+            <div class="day"><strong>Mardi</strong><span>11h–15h · 17h–23h</span></div>
+            <div class="day"><strong>Mercredi</strong><span>11h–15h · 17h–23h</span></div>
+            <div class="day"><strong>Jeudi</strong><span>11h–15h · 17h–minuit</span></div>
+            <div class="day"><strong>Vendredi</strong><span>11h–minuit</span></div>
+            <div class="day"><strong>Samedi</strong><span>11h–minuit</span></div>
+            <div class="day"><strong>Dimanche</strong><span>11h–15h · 17h–23h</span></div>
+          </div>
+          <p class="hours-note"><strong>Un doute avant de partir ?</strong><br>Les horaires peuvent évoluer lors des jours fériés ou événements. Un appel rapide permet de confirmer que le restaurant est bien ouvert.</p>
+        </div>
+        <p class="fineprint">Horaires retranscrits depuis les informations partagées dans la conversation. Ils ne sont pas confirmés en temps réel par le restaurant.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="avis">
+      <div class="inner">
+        <div class="eyebrow">Retours de clients</div>
+        <h2 class="section-title">CE QU’ILS<br><span>EN DISENT.</span></h2>
+        <div class="reviews">
+          <article class="review"><div><div class="stars">★★★★★</div><p class="quote">« Absolument fan des sandwichs. Le naan fromage est un gros plus. »</p></div><div class="review-foot"><span>Thème d'avis partagé</span><span class="source">Google · extrait</span></div></article>
+          <article class="review"><div><div class="stars">★★★★★</div><p class="quote">« Excellent service et bonne nourriture. »</p></div><div class="review-foot"><span>Thème d'avis partagé</span><span class="source">Google · extrait</span></div></article>
+          <article class="review"><div><div class="stars">★★★★★</div><p class="quote">« Le patron, sa femme et toute l’équipe sont très sympas et accueillants. »</p></div><div class="review-foot"><span>Thème d'avis partagé</span><span class="source">Google · extrait</span></div></article>
+        </div>
+        <p class="fineprint">Ces formulations proviennent des extraits de commentaires transmis dans la conversation. Elles ne sont pas présentées comme des citations vérifiées mot pour mot. Note et nombre d'avis à actualiser avant publication.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="contact">
+      <div class="inner contact-grid">
+        <div>
+          <div class="eyebrow">À bientôt chez Chicken Tacos</div>
+          <h2 class="section-title">ON Y<br><span>VA ?</span></h2>
+          <p class="lead">Retrouvez le restaurant à Saint-Orens-de-Gameville. Appelez avant votre venue pour confirmer les horaires et les informations pratiques.</p>
+          <div class="contact-actions">
+            <a class="btn" href="tel:+33581976915">Appeler le restaurant ↗</a>
+            <a class="btn secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=48+avenue+de+Gameville+31650+Saint-Orens-de-Gameville">Itinéraire ↗</a>
+          </div>
+        </div>
+        <aside class="contact-panel">
+          <div class="label">Nous trouver</div>
+          <div class="value">Chicken Tacos<small>48 avenue de Gameville<br>31650 Saint-Orens-de-Gameville</small></div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+          <div class="label">Nous appeler</div>
+          <div class="value"><a href="tel:+33581976915">05 81 97 69 15</a></div>
+          <p style="margin:22px 0 0">La carte, les tarifs, les réseaux sociaux et les éventuels services de commande restent à confirmer par l'établissement.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> CHICKEN TACOS · SAINT-ORENS-DE-GAMEVILLE</span><span>Site de présentation · Informations à confirmer auprès du restaurant</span></footer>
+
+  <script>
+    const sections=[...document.querySelectorAll('.screen')];
+    const navLinks=[...document.querySelectorAll('.nav a')];
+    const curtain=document.querySelector('.page-transition');
+    const progress=document.getElementById('progress');
+    let previousSection='accueil';
+    let transitionTimer;
+    const menu=document.getElementById('nav');
+    const menuBtn=document.getElementById('menuBtn');
+    document.getElementById('year').textContent=new Date().getFullYear();
+
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          const id=entry.target.id;
+          navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+          if(previousSection!==id){
+            curtain.classList.add('play');
+            clearTimeout(transitionTimer);
+            transitionTimer=setTimeout(()=>curtain.classList.remove('play'),520);
+            previousSection=id;
+          }
+        }
+      });
+    },{threshold:.48});
+    sections.forEach(s=>observer.observe(s));
+
+    function updateProgress(){
+      const max=document.documentElement.scrollHeight-innerHeight;
+      progress.style.width=(max>0?(scrollY/max)*100:0)+'%';
+    }
+    addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+
+    menuBtn.addEventListener('click',()=>{
+      const open=menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded',String(open));
+    });
+    [...menu.querySelectorAll('a')].forEach(a=>a.addEventListener('click',()=>{
+      menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+    }));
+    // Navigation uniquement par le menu du haut : la molette ne fait pas défiler la page.
+    addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+    navLinks.forEach(link=>link.addEventListener('click',e=>{
+      const target=document.querySelector(link.getAttribute('href'));
+      if(!target) return;
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+      history.replaceState(null,'',link.getAttribute('href'));
+    }));
+    addEventListener('keydown',e=>{
+      if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();const i=sections.findIndex(s=>s.getBoundingClientRect().top>-innerHeight*.45);sections[Math.min(i+1,sections.length-1)].scrollIntoView({behavior:'smooth'});}
+      if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();const i=sections.findIndex(s=>s.getBoundingClientRect().top>-innerHeight*.45);sections[Math.max(i-1,0)].scrollIntoView({behavior:'smooth'});}
+    });
+  </script>
+</body>
+</html>
