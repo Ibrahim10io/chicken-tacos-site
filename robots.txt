@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ibrahim10io.github.io/chicken-tacos-site/sitemap.xml
