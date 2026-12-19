@@ -578,6 +578,54 @@
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
     }
+  
+    /* Commandes visibles sur toute la largeur de chaque fiche produit */
+    .product-card .product-order{
+      width:100%;min-height:46px;margin-top:14px;padding:0 16px;
+      display:flex;align-items:center;justify-content:space-between;
+      border:0;border-radius:10px;background:var(--orange);color:#17100d;
+      font-size:10px;font-weight:950;letter-spacing:.13em;
+      box-shadow:0 7px 18px rgba(255,84,43,.16);
+      transition:background .22s,transform .22s,box-shadow .22s;
+    }
+    .product-card .product-order:hover{
+      color:#17100d;background:#ff7959;transform:translateY(-2px);
+      box-shadow:0 10px 24px rgba(255,84,43,.25)
+    }
+    .product-card .product-order span{font-size:16px}
+    .mobile-dock{display:none}
+    @media(max-width:760px){
+      .mobile-dock{
+        grid-template-columns:1fr 1fr 1.55fr;
+        gap:8px;padding-inline:12px;
+      }
+      .mobile-dock-item{
+        min-height:54px;border-radius:16px;font-size:11px;
+        font-weight:900;letter-spacing:.035em;
+      }
+      .mobile-dock-icon{font-size:21px}
+      .mobile-dock-item.active{
+        background:rgba(255,84,43,.13);
+        border-color:rgba(255,84,43,.25);
+      }
+      .mobile-dock-order{
+        min-height:55px;padding:0 13px;border-radius:17px;
+        gap:9px;font-size:13px;font-weight:950;letter-spacing:.06em;
+        background:linear-gradient(110deg,#ff542b,#ff7959);
+        box-shadow:0 8px 24px rgba(255,84,43,.3),inset 0 1px rgba(255,255,255,.2);
+      }
+      .mobile-dock-order .mobile-dock-icon{font-size:19px}
+      .product-card .product-order{
+        min-height:46px;margin-top:13px;padding:0 14px;
+        border-radius:9px;font-size:10px;
+      }
+    }
+    @media(max-width:390px){
+      .mobile-dock{grid-template-columns:1fr 1fr 1.45fr;gap:6px;padding-inline:8px}
+      .mobile-dock-item{font-size:10px}
+      .mobile-dock-order{font-size:12px;padding-inline:9px}
+    }
+
   </style>
 </head>
 <body>
