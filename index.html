@@ -90,8 +90,14 @@
       position:fixed;inset:var(--top) 0 0;display:none;overflow:hidden;
       background:var(--bg);isolation:isolate
     }
-    .view.active{display:block;animation:page-in .5s ease both}
-    @keyframes page-in{from{opacity:.7}to{opacity:1}}
+    .view.active{display:block;z-index:1}
+    .view.active.revealing{animation:page-reveal 1.08s cubic-bezier(.18,.72,.18,1) both}
+    body.orange-stage{background:#ff6335}
+    @keyframes page-reveal{
+      0%{clip-path:circle(0% at 0% 100%);filter:blur(12px);transform:scale(1.025)}
+      58%{filter:blur(3px);transform:scale(1.008)}
+      100%{clip-path:circle(160vmax at 0% 100%);filter:blur(0);transform:scale(1)}
+    }
     .view::before{
       content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
       background:radial-gradient(ellipse at 74% 44%,rgba(255,84,43,.14),transparent 42%),
@@ -185,20 +191,23 @@
     .catalog-link:hover{text-decoration:underline;text-underline-offset:4px}
     .transition-overlay{
       position:fixed;z-index:100;inset:0;pointer-events:none;
-      background:linear-gradient(135deg,#ff4a24 0%,#ff6335 50%,#ff7b49 100%);
+      background:linear-gradient(132deg,#ff4823 0%,#ff5b30 48%,#ff7848 100%);
       clip-path:polygon(0 100%,0 100%,0 100%,0 100%);
-      visibility:hidden
+      visibility:hidden;will-change:clip-path
     }
-    .transition-overlay.cover{visibility:visible;animation:orange-cover .68s cubic-bezier(.76,0,.18,1) forwards}
-    .transition-overlay.reveal{visibility:visible;animation:orange-reveal .82s cubic-bezier(.7,0,.2,1) forwards}
+    .transition-overlay::after{
+      content:"";position:absolute;inset:-20%;
+      background:linear-gradient(132deg,transparent 47.8%,rgba(255,255,255,.22) 49.5%,transparent 51%);
+      opacity:.7;mix-blend-mode:screen
+    }
+    .transition-overlay.cover{
+      visibility:visible;
+      animation:orange-cover .76s cubic-bezier(.72,0,.18,1) forwards
+    }
     @keyframes orange-cover{
       0%{clip-path:polygon(0 100%,0 100%,0 100%,0 100%)}
-      76%{clip-path:polygon(0 100%,100% 0,100% 100%,0 100%)}
+      65%{clip-path:polygon(0 100%,100% 0,100% 100%,0 100%)}
       100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-    }
-    @keyframes orange-reveal{
-      0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-      100%{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
     }
     @media(max-width:1050px){
       .home-layout{grid-template-columns:.9fr 1.1fr;gap:24px;padding-inline:28px}
@@ -434,6 +443,7 @@
     let activePage = 'home';
     let activeCategory = 'tacos';
     let transitioning = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function renderCategory(category) {
       const data = menuData[category];
@@ -468,23 +478,41 @@
     function goToPage(page) {
       if (!pages[page] || page === activePage || transitioning) return;
       transitioning = true;
+
+      if (reducedMotion) {
+        pages[activePage].classList.remove('active','revealing');
+        pages[page].classList.add('active');
+        activePage = page;
+        updateNavigation(page);
+        transitioning = false;
+        return;
+      }
+
+      // 1) Un rideau orange part du coin inférieur gauche et couvre l'écran en diagonale.
+      document.body.classList.remove('orange-stage');
       overlay.className = 'transition-overlay';
       void overlay.offsetWidth;
       overlay.classList.add('cover');
 
       window.setTimeout(() => {
-        pages[activePage].classList.remove('active');
+        // 2) Une fois l'écran entièrement orange, on prépare la page suivante dessous.
+        pages[activePage].classList.remove('active','revealing');
         pages[page].classList.add('active');
         activePage = page;
         updateNavigation(page);
-        overlay.classList.remove('cover');
-        overlay.classList.add('reveal');
-      }, 690);
+        document.body.classList.add('orange-stage');
 
-      window.setTimeout(() => {
+        // 3) Le rideau disparaît : la nouvelle page se dévoile depuis le coin inférieur gauche.
         overlay.className = 'transition-overlay';
-        transitioning = false;
-      }, 1530);
+        void pages[page].offsetWidth;
+        pages[page].classList.add('revealing');
+
+        window.setTimeout(() => {
+          pages[page].classList.remove('revealing');
+          document.body.classList.remove('orange-stage');
+          transitioning = false;
+        }, 1120);
+      }, 770);
     }
 
     pageButtons.forEach(button => button.addEventListener('click', event => {
