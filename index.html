@@ -91,12 +91,10 @@
       background:var(--bg);isolation:isolate
     }
     .view.active{display:block;z-index:1}
-    .view.active.revealing{animation:page-reveal 1.08s cubic-bezier(.18,.72,.18,1) both}
-    body.orange-stage{background:#ff6335}
-    @keyframes page-reveal{
-      0%{clip-path:circle(0% at 0% 100%);filter:blur(12px);transform:scale(1.025)}
-      58%{filter:blur(3px);transform:scale(1.008)}
-      100%{clip-path:circle(160vmax at 0% 100%);filter:blur(0);transform:scale(1)}
+    .view.active .home-layout,.view.active .menu-view-layout{animation:content-settle .65s .12s cubic-bezier(.18,.72,.18,1) both}
+    @keyframes content-settle{
+      from{opacity:.72;filter:blur(5px);transform:translate3d(0,8px,0)}
+      to{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
     }
     .view::before{
       content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
@@ -197,17 +195,30 @@
     }
     .transition-overlay::after{
       content:"";position:absolute;inset:-20%;
-      background:linear-gradient(132deg,transparent 47.8%,rgba(255,255,255,.22) 49.5%,transparent 51%);
-      opacity:.7;mix-blend-mode:screen
+      background:linear-gradient(132deg,transparent 47.8%,rgba(255,255,255,.24) 49.5%,transparent 51%);
+      opacity:.72;mix-blend-mode:screen
     }
+    /* Phase 1: the orange curtain grows diagonally from bottom-left to top-right. */
     .transition-overlay.cover{
       visibility:visible;
-      animation:orange-cover .76s cubic-bezier(.72,0,.18,1) forwards
+      animation:orange-cover .82s cubic-bezier(.72,0,.18,1) both
     }
     @keyframes orange-cover{
       0%{clip-path:polygon(0 100%,0 100%,0 100%,0 100%)}
-      65%{clip-path:polygon(0 100%,100% 0,100% 100%,0 100%)}
+      34%{clip-path:polygon(0 100%,35% 65%,100% 100%,0 100%)}
+      72%{clip-path:polygon(0 100%,100% 0,100% 100%,0 100%)}
       100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+    }
+    /* Phase 2: the orange curtain retreats to the top-right, revealing the new page from bottom-left. */
+    .transition-overlay.reveal{
+      visibility:visible;
+      animation:orange-reveal 1.18s cubic-bezier(.2,.72,.18,1) both
+    }
+    @keyframes orange-reveal{
+      0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+      42%{clip-path:polygon(42% 0,100% 0,100% 58%,42% 58%)}
+      76%{clip-path:polygon(76% 0,100% 0,100% 24%,76% 24%)}
+      100%{clip-path:polygon(100% 0,100% 0,100% 0,100% 0)}
     }
     @media(max-width:1050px){
       .home-layout{grid-template-columns:.9fr 1.1fr;gap:24px;padding-inline:28px}
@@ -480,7 +491,7 @@
       transitioning = true;
 
       if (reducedMotion) {
-        pages[activePage].classList.remove('active','revealing');
+        pages[activePage].classList.remove('active');
         pages[page].classList.add('active');
         activePage = page;
         updateNavigation(page);
@@ -488,31 +499,27 @@
         return;
       }
 
-      // 1) Un rideau orange part du coin inférieur gauche et couvre l'écran en diagonale.
-      document.body.classList.remove('orange-stage');
+      // Phase 1: orange sweeps across the current page from bottom-left to top-right.
       overlay.className = 'transition-overlay';
       void overlay.offsetWidth;
       overlay.classList.add('cover');
 
       window.setTimeout(() => {
-        // 2) Une fois l'écran entièrement orange, on prépare la page suivante dessous.
-        pages[activePage].classList.remove('active','revealing');
+        // The viewport is completely orange. Swap the page underneath the curtain.
+        pages[activePage].classList.remove('active');
         pages[page].classList.add('active');
         activePage = page;
         updateNavigation(page);
-        document.body.classList.add('orange-stage');
 
-        // 3) Le rideau disparaît : la nouvelle page se dévoile depuis le coin inférieur gauche.
-        overlay.className = 'transition-overlay';
-        void pages[page].offsetWidth;
-        pages[page].classList.add('revealing');
+        // Phase 2: the orange curtain retreats along the same diagonal.
+        // The new page is revealed progressively, starting at bottom-left.
+        overlay.className = 'transition-overlay reveal';
 
         window.setTimeout(() => {
-          pages[page].classList.remove('revealing');
-          document.body.classList.remove('orange-stage');
+          overlay.className = 'transition-overlay';
           transitioning = false;
-        }, 1120);
-      }, 770);
+        }, 1200);
+      }, 830);
     }
 
     pageButtons.forEach(button => button.addEventListener('click', event => {
