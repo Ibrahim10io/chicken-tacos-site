@@ -91,17 +91,7 @@
       background:var(--bg);isolation:isolate;will-change:transform
     }
     .view.active{display:block;z-index:1;transform:translateY(0)}
-    .view.is-leaving{display:block;z-index:1;animation:page-rise-out 1.55s cubic-bezier(.22,.72,.18,1) both}
-    .view.active.is-entering{z-index:2;animation:page-rise-in 1.55s cubic-bezier(.22,.72,.18,1) both}
     .view.active .home-layout,.view.active .menu-view-layout{animation:content-settle .65s .12s cubic-bezier(.18,.72,.18,1) both}
-    @keyframes page-rise-out{
-      from{transform:translateY(0)}
-      to{transform:translateY(-100%)}
-    }
-    @keyframes page-rise-in{
-      from{transform:translateY(100%)}
-      to{transform:translateY(0)}
-    }
     @keyframes content-settle{
       from{opacity:.72;filter:blur(5px);transform:translate3d(0,8px,0)}
       to{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
@@ -471,7 +461,6 @@
     let activePage = 'home';
     let activeCategory = 'tacos';
     let transitioning = false;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function renderCategory(category) {
       const data = menuData[category];
@@ -511,27 +500,41 @@
       const outgoingPage = pages[activePage];
       const incomingPage = pages[page];
 
-      if (reducedMotion) {
-        outgoingPage.classList.remove('active');
-        incomingPage.classList.add('active');
-        activePage = page;
-        updateNavigation(page);
-        transitioning = false;
-        return;
-      }
+      // La nouvelle vue est affichée au-dessus avant de lancer les deux animations.
+      incomingPage.classList.add('active');
+      outgoingPage.style.zIndex = '1';
+      incomingPage.style.zIndex = '2';
+      void incomingPage.offsetHeight;
 
-      // Les deux pages sont empilées : l'ancienne monte et révèle la suivante,
-      // qui monte simultanément depuis le bas de l'écran.
-      incomingPage.classList.add('active','is-entering');
-      outgoingPage.classList.add('is-leaving');
+      const duration = 1650;
+      const easing = 'cubic-bezier(.22,.72,.18,1)';
+      const outgoingAnimation = outgoingPage.animate(
+        [
+          { transform: 'translate3d(0,0,0)' },
+          { transform: 'translate3d(0,-100%,0)' }
+        ],
+        { duration, easing, fill: 'both' }
+      );
+      const incomingAnimation = incomingPage.animate(
+        [
+          { transform: 'translate3d(0,100%,0)' },
+          { transform: 'translate3d(0,0,0)' }
+        ],
+        { duration, easing, fill: 'both' }
+      );
+
       activePage = page;
       updateNavigation(page);
 
-      window.setTimeout(() => {
-        outgoingPage.classList.remove('active','is-leaving');
-        incomingPage.classList.remove('is-entering');
+      Promise.allSettled([outgoingAnimation.finished, incomingAnimation.finished]).then(() => {
+        outgoingPage.classList.remove('active');
+        incomingPage.classList.add('active');
+        outgoingPage.style.zIndex = '';
+        incomingPage.style.zIndex = '';
+        outgoingAnimation.cancel();
+        incomingAnimation.cancel();
         transitioning = false;
-      }, 1580);
+      });
     }
 
     pageButtons.forEach(button => button.addEventListener('click', event => {
