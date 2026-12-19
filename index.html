@@ -517,8 +517,8 @@
       );
       const incomingAnimation = incomingPage.animate(
         [
-          { transform: 'translate3d(0,100%,0)' },
-          { transform: 'translate3d(0,0,0)' }
+          { transform: 'translate3d(0,100%,0)', filter: 'blur(10px)' },
+          { transform: 'translate3d(0,0,0)', filter: 'blur(0px)' }
         ],
         { duration, easing, fill: 'both' }
       );
