@@ -322,67 +322,235 @@
       .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .product-card{min-height:165px}
     }
+    .mobile-dock{display:none}
+
     @media(max-width:760px){
-      :root{--top:66px}
-      .topbar{padding:0 14px;gap:8px}
-      .brand{font-size:20px;gap:8px}.brand-mark{width:32px;height:32px;font-size:19px}
-      .top-nav{gap:2px}.top-nav button{padding:10px 9px;font-size:9px;letter-spacing:.08em}
-      .top-nav .nav-order{padding:10px 11px}
-      .view{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+      :root{--top:64px}
+      html,body{height:100%;overflow:hidden}
+      .topbar{
+        height:var(--top);padding:0 18px;gap:12px;
+        background:rgba(15,14,13,.94);
+        border-bottom:1px solid rgba(255,255,255,.09);
+      }
+      .brand{font-size:21px;gap:9px;letter-spacing:.045em}
+      .brand-mark{
+        width:34px;height:34px;border-radius:11px;font-size:20px;
+        box-shadow:0 5px 18px rgba(255,84,43,.22)
+      }
+      .top-nav{display:none}
+      .view{
+        inset:var(--top) 0 calc(76px + env(safe-area-inset-bottom));
+        overflow-x:hidden;overflow-y:auto;
+        overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
+        scrollbar-width:none;
+      }
       .view::-webkit-scrollbar{display:none}
-      .home-layout{height:auto;min-height:100%;padding:16px 16px 18px;grid-template-columns:1fr;grid-template-rows:auto auto;gap:16px;align-content:start}
-      .hero-title{font-size:clamp(65px,18vw,112px);margin:16px 0 13px}
-      .hero-copy{font-size:13px;line-height:1.45;max-width:560px}
-      .hero-actions{margin-top:13px;gap:8px}.btn{min-height:42px;padding:0 13px;font-size:9px}
-      .mini-proof{display:none}
-      .home-info{grid-template-columns:1fr 1fr;gap:8px;align-content:start}
-      .info-box{min-height:88px;padding:12px}
-      .photo-feature{height:170px;min-height:170px}
-      .photo-overlay{inset:auto 10px 10px;gap:8px}
-      .photo-credit{font-size:7px;letter-spacing:.1em}
-      .photo-rating{padding:6px 8px;gap:7px}
-      .photo-rating strong{font-size:28px}
+
+      /* Accueil mobile : hero immersif, CTA directs et infos faciles à lire */
+      .home-layout{
+        width:100%;height:auto;min-height:100%;margin:0;
+        padding:15px 14px 24px;
+        display:flex;flex-direction:column;align-items:stretch;gap:14px;
+      }
+      .hero{
+        position:relative;isolation:isolate;overflow:hidden;
+        padding:24px 19px 19px;border:1px solid rgba(255,255,255,.11);
+        border-radius:25px;
+        background:
+          radial-gradient(ellipse at 92% 6%,rgba(255,84,43,.24),transparent 42%),
+          linear-gradient(145deg,#28201c 0%,#191614 60%,#141210 100%);
+        box-shadow:0 18px 42px rgba(0,0,0,.25);
+      }
+      .hero::after{
+        content:"";position:absolute;z-index:-1;right:-68px;top:82px;
+        width:190px;height:190px;border:1px solid rgba(255,111,72,.19);
+        border-radius:50%;box-shadow:0 0 0 18px rgba(255,111,72,.035),0 0 0 38px rgba(255,111,72,.025);
+        pointer-events:none;
+      }
+      .eyebrow{font-size:9px;letter-spacing:.16em;gap:8px}
+      .eyebrow::before{width:23px}
+      .hero-title{
+        position:relative;font-size:clamp(66px,17.4vw,112px);
+        line-height:.82;letter-spacing:-.04em;margin:23px 0 17px;
+      }
+      .hero-title span{margin-left:clamp(0px,5vw,28px)}
+      .hero-copy{
+        position:relative;max-width:35ch;margin:0;
+        font-size:14px;line-height:1.55;color:#e5dacf;
+      }
+      .hero-actions{
+        position:relative;display:grid;grid-template-columns:1fr 1fr;
+        gap:9px;margin-top:22px;
+      }
+      .hero-actions .btn:first-child{grid-column:1/-1;min-height:55px;font-size:11px}
+      .hero-actions .btn{
+        min-height:47px;padding:0 11px;border-radius:13px;
+        font-size:9px;letter-spacing:.09em;gap:7px;
+      }
+      .hero-actions .btn.ghost{
+        background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.19);
+      }
+      .mini-proof{
+        display:flex;flex-wrap:wrap;gap:8px;margin-top:19px;
+        font-size:8px;letter-spacing:.06em;
+      }
+      .mini-proof i{width:3px;height:3px}
+
+      .home-info{
+        display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:start;
+      }
+      .photo-feature{
+        grid-column:1/-1;height:205px;min-height:205px;
+        border:1px solid rgba(255,255,255,.15);border-radius:22px;
+        box-shadow:0 14px 32px rgba(0,0,0,.28);
+      }
+      .photo-feature img{object-position:center 45%}
+      .photo-overlay{inset:auto 11px 11px;gap:8px}
+      .photo-credit{font-size:7px;letter-spacing:.08em}
+      .photo-rating{padding:8px 10px;gap:7px;border-radius:12px}
+      .photo-rating strong{font-size:29px}
       .photo-rating b{font-size:8px}
-      .photo-rating small{font-size:7px}
-      .info-box.feature{min-height:90px}
-      .box-label{font-size:8px;margin-bottom:7px}
-      .box-value{font-size:13px}.box-value small{font-size:9px;margin-top:3px}
-      .rating-number{font-size:48px}.rating-row{gap:10px}
-      .rating-caption{font-size:9px}.stars{font-size:10px}
-      .hours-mini{font-size:8px;gap:5px 9px}
-      .info-warning{font-size:8px;margin-top:6px}
-      .menu-view-layout{height:auto;min-height:100%;padding:12px 12px 16px;grid-template-columns:1fr;grid-template-rows:auto auto;gap:12px}
-      .category-sidebar{padding:7px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-self:auto;border-radius:13px}
+      .photo-rating small{font-size:8px}
+      .info-box{
+        min-width:0;min-height:119px;padding:15px 13px;
+        border:1px solid rgba(255,255,255,.1);border-radius:18px;
+        background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+      }
+      .info-box.feature{
+        grid-column:1/-1;min-height:unset;padding:17px 15px;
+        background:linear-gradient(120deg,rgba(255,84,43,.17),rgba(255,255,255,.025));
+      }
+      .box-label{font-size:8px;letter-spacing:.16em;margin-bottom:9px}
+      .box-value{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+      .box-value small{font-size:10px;line-height:1.45;margin-top:5px}
+      .rating-number{font-size:49px}
+      .rating-row{gap:9px}
+      .rating-caption{font-size:9px}
+      .stars{font-size:10px}
+      .hours-mini{grid-template-columns:1fr 1fr;gap:10px 12px;font-size:9px}
+      .hours-mini div{display:block;line-height:1.4;padding-bottom:7px}
+      .hours-mini b,.hours-mini span{display:block;text-align:left}
+      .hours-mini span{margin-top:3px;font-size:9px}
+      .info-warning{font-size:8px;line-height:1.5;margin-top:10px}
+
+      /* Carte mobile : catégories à défilement horizontal et accès permanent */
+      .menu-view-layout{
+        width:100%;height:auto;min-height:100%;margin:0;
+        padding:0 13px 22px;display:flex;flex-direction:column;gap:16px;
+      }
+      .category-sidebar{
+        position:sticky;top:0;z-index:25;
+        display:flex;flex-direction:row;align-items:center;gap:8px;
+        flex:0 0 auto;overflow-x:auto;overflow-y:hidden;
+        margin:0 -13px;padding:10px 13px 11px;
+        border:0;border-bottom:1px solid rgba(255,255,255,.1);
+        border-radius:0;background:rgba(17,16,15,.96);
+        backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+        scrollbar-width:none;
+      }
+      .category-sidebar::-webkit-scrollbar{display:none}
       .sidebar-heading{display:none}
-      .category-btn{min-height:38px;justify-content:center;gap:5px;padding:0 5px;font-size:9px}
-      .category-icon{font-size:13px;width:auto}.category-count{display:none}
-      .catalog-heading{margin:0 0 12px;align-items:end}
-      .catalog-title{font-size:clamp(38px,10vw,62px);margin-top:6px}
-      .catalog-subtitle{font-size:9px;max-width:160px}
-      .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-      .product-card{min-height:160px;padding:12px;gap:9px}
-      .product-card .product-description{min-height:40px}
-      .product-order{font-size:8px;padding-top:8px}
-      .product-price{font-size:17px}
-      .product-icon{width:32px;height:32px;font-size:18px;border-radius:10px}
-      .product-price{font-size:18px}
-      .product-name{font-size:12px;margin:10px 0 5px}
-      .product-description{font-size:9px}
-      .product-tag{font-size:7px;margin-top:8px}
-      .catalog-bottom{padding-top:10px;gap:8px}
-      .catalog-note{font-size:8px}
-      .catalog-link{font-size:8px}
+      .category-btn{
+        flex:0 0 auto;width:auto;min-height:43px;padding:0 13px;
+        display:flex;justify-content:center;gap:8px;
+        border:1px solid rgba(255,255,255,.11);border-radius:14px;
+        background:rgba(255,255,255,.045);
+        font-size:10px;white-space:nowrap;
+      }
+      .category-btn.active{
+        color:#170e0a;background:var(--orange);
+        border-color:var(--orange);box-shadow:0 6px 18px rgba(255,84,43,.22);
+      }
+      .category-icon{width:auto;font-size:16px}
+      .category-count{display:inline;margin-left:2px;font-size:8px;opacity:.72}
+      .catalog-panel{width:100%;min-width:0}
+      .catalog-heading{
+        display:flex;flex-direction:column;align-items:flex-start;
+        gap:8px;margin:0 0 15px;
+      }
+      .catalog-heading .eyebrow{font-size:8px}
+      .catalog-title{font-size:clamp(43px,11.8vw,68px);line-height:.9;margin:8px 0 0}
+      .catalog-subtitle{
+        max-width:100%;margin:0;text-align:left;
+        color:#bdb2a6;font-size:12px;line-height:1.5;
+      }
+      .product-grid{grid-template-columns:1fr;gap:11px;min-height:0}
+      .product-card{
+        min-height:unset;padding:16px;gap:11px;
+        border:1px solid rgba(255,255,255,.11);border-radius:19px;
+        background:linear-gradient(145deg,#28221e 0%,#1a1715 100%);
+        box-shadow:0 9px 23px rgba(0,0,0,.16);
+      }
+      .product-top{align-items:center;gap:12px}
+      .product-icon{
+        width:44px;height:44px;border-radius:14px;
+        background:rgba(255,84,43,.16);font-size:24px;
+      }
+      .product-price{font-size:24px}
+      .product-name{font-size:16px;line-height:1.25;margin:1px 0 6px}
+      .product-description{max-width:none;font-size:11px;line-height:1.55}
+      .product-card .product-description{min-height:0}
+      .product-tag{margin-top:10px;padding:6px 9px;font-size:8px}
+      .product-order{
+        min-height:40px;padding-top:11px;
+        font-size:9px;letter-spacing:.1em;
+      }
+      .catalog-bottom{
+        display:flex;flex-direction:column;align-items:flex-start;
+        gap:8px;margin-top:19px;padding-top:14px;
+      }
+      .catalog-note{max-width:100%;font-size:9px;line-height:1.5}
+      .catalog-link{font-size:10px;padding:8px 0}
+
+      /* Barre de navigation tactile fixe, avec zone de sécurité iPhone */
+      .mobile-dock{
+        position:fixed;z-index:80;inset:auto 0 0;
+        height:calc(76px + env(safe-area-inset-bottom));
+        display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:center;
+        gap:7px;padding:8px 13px calc(8px + env(safe-area-inset-bottom));
+        border-top:1px solid rgba(255,255,255,.1);
+        background:rgba(17,16,15,.96);
+        backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+        box-shadow:0 -10px 30px rgba(0,0,0,.22);
+      }
+      .mobile-dock-item,.mobile-dock-order{
+        min-width:0;min-height:51px;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;gap:3px;
+        border:1px solid transparent;border-radius:15px;
+        background:transparent;color:#aaa198;
+        font-size:9px;font-weight:900;letter-spacing:.04em;
+        transition:transform .28s cubic-bezier(.2,1.45,.35,1),background .25s,color .25s,box-shadow .25s;
+      }
+      .mobile-dock-icon{font-size:19px;line-height:1.1}
+      .mobile-dock-item.active{
+        color:var(--orange);background:rgba(255,84,43,.1);
+        border-color:rgba(255,84,43,.15);
+      }
+      .mobile-dock-item:active,.mobile-dock-order:active{transform:scale(.92)}
+      .mobile-dock-order{
+        flex-direction:row;gap:7px;min-height:48px;
+        background:var(--orange);color:#17100d;
+        box-shadow:0 7px 20px rgba(255,84,43,.2);
+        font-size:10px;
+      }
+      .mobile-dock-order .mobile-dock-icon{font-size:16px}
     }
+
     @media(max-width:390px){
-      .brand{font-size:17px}.brand-mark{width:28px;height:28px}
-      .top-nav button{padding:9px 7px;font-size:8px}
-      .top-nav .nav-order{font-size:0;padding:9px 11px}
-      .top-nav .nav-order::after{content:"↗";font-size:13px}
-      .home-layout{padding-inline:12px}
-      .hero-title{font-size:63px}
-      .product-card{min-height:132px}
-      .catalog-subtitle{max-width:125px}
+      .topbar{padding-inline:14px}
+      .brand{font-size:19px}
+      .hero{padding:21px 16px 17px}
+      .hero-title{font-size:clamp(62px,17.5vw,78px)}
+      .hero-actions .btn{font-size:8px;padding-inline:8px}
+      .photo-feature{height:185px;min-height:185px}
+      .hours-mini{gap:8px 9px}
+      .menu-view-layout{padding-inline:11px}
+      .category-sidebar{margin-inline:-11px;padding-inline:11px}
+      .catalog-title{font-size:clamp(40px,11.5vw,56px)}
+      .product-card{min-height:unset;padding:14px}
+      .mobile-dock{padding-inline:9px}
     }
+
     @media(max-height:700px) and (min-width:761px){
       .home-layout{padding-block:18px}
       .hero-title{font-size:clamp(70px,9vw,125px);margin:17px 0}
@@ -486,6 +654,21 @@
     </section>
   </main>
 
+  <nav class="mobile-dock" aria-label="Navigation mobile">
+    <button class="mobile-dock-item active" type="button" data-page="home" aria-current="page">
+      <span class="mobile-dock-icon" aria-hidden="true">⌂</span>
+      <span>Accueil</span>
+    </button>
+    <button class="mobile-dock-item" type="button" data-page="menu">
+      <span class="mobile-dock-icon" aria-hidden="true">☰</span>
+      <span>La carte</span>
+    </button>
+    <a class="mobile-dock-order" href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener noreferrer">
+      <span class="mobile-dock-icon" aria-hidden="true">↗</span>
+      <span>Commander</span>
+    </a>
+  </nav>
+
   <script>
     const menuData = {
       tacos: {
@@ -555,6 +738,7 @@
     };
     const pageButtons = [...document.querySelectorAll('[data-page]')];
     const topButtons = [...document.querySelectorAll('.top-nav [data-page]')];
+    const mobileButtons = [...document.querySelectorAll('.mobile-dock [data-page]')];
     const categoryButtons = [...document.querySelectorAll('[data-category]')];
     const productGrid = document.getElementById('productGrid');
     const catalogTitle = document.getElementById('catalogTitle');
@@ -587,6 +771,12 @@
 
     function updateNavigation(page) {
       topButtons.forEach(button => {
+        const active = button.dataset.page === page;
+        button.classList.toggle('active', active);
+        if (active) button.setAttribute('aria-current','page');
+        else button.removeAttribute('aria-current');
+      });
+      mobileButtons.forEach(button => {
         const active = button.dataset.page === page;
         button.classList.toggle('active', active);
         if (active) button.setAttribute('aria-current','page');
@@ -645,6 +835,9 @@
 
     categoryButtons.forEach(button => button.addEventListener('click', () => {
       renderCategory(button.dataset.category);
+      if (window.matchMedia('(max-width:760px)').matches) {
+        pages.menu.scrollTo({top:0,behavior:'smooth'});
+      }
     }));
 
     // La navigation verticale par molette est volontairement bloquée.
