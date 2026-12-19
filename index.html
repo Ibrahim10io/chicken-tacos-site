@@ -748,20 +748,27 @@
 
   
     
-    /* Garde-fou desktop : aucun bloc ne doit être tronqué */
+    /* PC : les deux écrans défilent librement si leur contenu dépasse */
     @media (min-width:761px){
-      .view{overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,84,43,.45) transparent}
+      .view{
+        overflow-x:hidden;overflow-y:auto;
+        scrollbar-width:thin;scrollbar-color:rgba(255,84,43,.55) transparent;
+        overscroll-behavior-y:contain;
+      }
       .home-layout{
         height:auto;min-height:100%;align-content:center;
-        padding-block:clamp(20px,3vh,48px);
+        padding-block:clamp(24px,3vh,48px);
       }
       .menu-view-layout{
         height:auto;min-height:100%;align-content:start;
-        padding-block:clamp(18px,2.5vh,38px);
+        grid-template-rows:auto;
+        padding-block:clamp(22px,2.5vh,38px);
       }
+      .category-sidebar{align-self:start;position:sticky;top:20px}
       .catalog-panel{min-height:0}
-      .product-grid{grid-auto-rows:minmax(0,1fr)}
-      .product-card{min-height:0}
+      .product-grid{grid-auto-rows:auto;align-content:start}
+      .product-card{min-height:205px}
+      .catalog-bottom{margin-top:22px}
     }
     /* Ordinateurs portables : densité réduite pour faire tenir les sections */
     @media (min-width:761px) and (max-height:850px){
@@ -1045,8 +1052,8 @@
       const outgoingPage = pages[activePage];
       const incomingPage = pages[page];
 
-      // Chaque nouvel écran mobile s'ouvre au début de son contenu.
-      if (window.matchMedia('(max-width:760px)').matches) incomingPage.scrollTop = 0;
+      // Chaque écran s'ouvre au début de son contenu, sur PC comme sur mobile.
+      incomingPage.scrollTop = 0;
 
       // La nouvelle vue est affichée au-dessus avant de lancer les deux animations.
       incomingPage.classList.add('active');
@@ -1097,30 +1104,15 @@
       }
     }));
 
-    // La navigation verticale par molette est volontairement bloquée.
-    // Les visiteurs changent d'écran avec la barre du haut et de catégorie avec la barre latérale.
+    // Mobile : comportement inchangé. PC : laisser la molette défiler naturellement.
     window.addEventListener('wheel', event => {
       if (event.ctrlKey || event.metaKey) return;
-      // Sur téléphone, conserver strictement le comportement précédent.
-      if (window.matchMedia('(max-width:760px)').matches) {
-        event.preventDefault();
-        return;
-      }
-      const activeView = pages[activePage];
-      const hasVerticalOverflow = activeView.scrollHeight > activeView.clientHeight + 2;
-      if (!hasVerticalOverflow) event.preventDefault();
+      if (window.matchMedia('(max-width:760px)').matches) event.preventDefault();
     }, {passive:false});
 
     window.addEventListener('keydown', event => {
       if (event.key === 'Escape' && activePage === 'menu') goToPage('home');
-      if (['ArrowDown','PageDown'].includes(event.key) && activePage === 'home') {
-        event.preventDefault();
-        goToPage('menu');
-      }
-      if (['ArrowUp','PageUp'].includes(event.key) && activePage === 'menu') {
-        event.preventDefault();
-        goToPage('home');
-      }
+      // Sur PC, PageUp/PageDown et les flèches verticales restent disponibles pour défiler.
       if (activePage === 'menu' && event.key === 'ArrowRight') {
         event.preventDefault();
         const keys = Object.keys(menuData);
