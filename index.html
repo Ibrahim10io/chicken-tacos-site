@@ -656,7 +656,97 @@
       .hours-mini span{font-size:11px;margin-top:4px}
       .info-warning{font-size:9px;line-height:1.55;margin-top:14px}
     }
-</style>
+
+    
+    /* Expérience grand écran : composition éditoriale et détails premium */
+    @media (min-width:1100px){
+      :root{--top:86px}
+      .topbar{
+        padding-inline:clamp(42px,6vw,104px);
+        background:rgba(13,12,11,.82);
+        box-shadow:0 12px 45px rgba(0,0,0,.18);
+      }
+      .top-nav{margin-left:auto;gap:14px}
+      .top-nav button{padding:14px 21px;font-size:11px}
+      .top-nav .nav-order{padding:15px 24px}
+      .view::before{
+        background:
+          radial-gradient(ellipse at 82% 30%,rgba(255,84,43,.19),transparent 34%),
+          radial-gradient(ellipse at 12% 90%,rgba(255,132,91,.07),transparent 35%),
+          linear-gradient(125deg,#1b1714 0%,#11100f 54%,#0b0a09 100%);
+      }
+      .home-layout{
+        width:min(1660px,100%);
+        grid-template-columns:1.08fr .92fr;
+        gap:clamp(55px,6vw,104px);
+        padding:clamp(48px,5vw,82px) clamp(55px,7vw,118px);
+      }
+      .hero{position:relative;padding-left:clamp(0px,1vw,18px)}
+      .hero::before{
+        content:"";position:absolute;z-index:-1;left:-42px;top:-48px;
+        width:210px;height:210px;border:1px solid rgba(255,84,43,.16);
+        border-radius:50%;box-shadow:0 0 0 26px rgba(255,84,43,.025),0 0 0 54px rgba(255,84,43,.018);
+      }
+      .eyebrow{font-size:11px;letter-spacing:.27em}
+      .hero-title{font-size:clamp(142px,13.2vw,218px);line-height:.76;margin:35px 0 34px}
+      .hero-copy{max-width:610px;font-size:clamp(17px,1.35vw,21px);line-height:1.75}
+      .hero-actions{gap:15px;margin-top:35px}
+      .btn{min-height:60px;padding-inline:27px;font-size:11px}
+      .mini-proof{margin-top:44px;font-size:11px;gap:16px}
+      .home-info{gap:16px}
+      .photo-feature{height:clamp(220px,19vw,300px);min-height:220px}
+      .info-box{min-height:158px;padding:25px 27px}
+      .info-box.feature{min-height:180px}
+      .box-label{font-size:10px}
+      .box-value{font-size:20px}
+      .rating-number{font-size:76px}
+      .hours-mini{font-size:13px;gap:13px 22px}
+      .hours-mini b{font-size:13px}
+      .hours-mini span{font-size:12px}
+      .info-warning{font-size:10px}
+      .menu-view-layout{
+        width:min(1700px,100%);
+        grid-template-columns:250px minmax(0,1fr);
+        gap:clamp(32px,3.5vw,58px);
+        padding:clamp(35px,3.5vw,58px) clamp(48px,6vw,100px);
+      }
+      .category-sidebar{
+        padding:24px 17px;border-radius:22px;gap:11px;
+        background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+        box-shadow:0 20px 60px rgba(0,0,0,.2);
+      }
+      .sidebar-heading{font-size:10px;padding:8px 13px 20px}
+      .category-btn{min-height:58px;padding-inline:15px;font-size:12px;border-radius:13px}
+      .category-icon{font-size:20px}
+      .catalog-heading{margin:5px 0 28px}
+      .catalog-title{font-size:clamp(78px,7vw,112px)}
+      .catalog-subtitle{max-width:430px;font-size:13px;line-height:1.7}
+      .product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+      .product-card{
+        min-height:235px;padding:23px 22px 19px;border-radius:3px;
+        background:linear-gradient(145deg,rgba(44,37,32,.98),rgba(24,21,19,.98));
+        box-shadow:0 12px 30px rgba(0,0,0,.15);
+      }
+      .product-icon{width:50px;height:50px;font-size:27px;border-radius:15px}
+      .product-price{font-size:26px}
+      .product-name{font-size:19px;margin-top:19px}
+      .product-description{font-size:11px;line-height:1.7}
+      .product-tag{font-size:9px;padding:7px 10px}
+      .product-order{font-size:10px;padding-top:13px}
+      .catalog-bottom{padding-top:22px}
+      .catalog-note{font-size:10px}
+      .catalog-link{font-size:11px}
+    }
+    @media (min-width:1500px){
+      .home-layout{grid-template-columns:1.12fr .88fr}
+      .hero-title{font-size:clamp(190px,13.5vw,245px)}
+      .home-info{gap:19px}
+      .menu-view-layout{grid-template-columns:270px minmax(0,1fr)}
+      .product-grid{gap:21px}
+      .product-card{min-height:250px;padding:26px}
+    }
+
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#homeView">Aller au contenu</a>
