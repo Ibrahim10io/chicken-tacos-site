@@ -628,7 +628,35 @@
       .mobile-dock-order{font-size:12px;padding-inline:9px}
     }
 
-  </style>
+  
+    /* Horaires : bloc plus spacieux et plus lisible */
+    .home-info .info-box.feature:has(.hours-mini){
+      min-height:205px;padding:25px 27px;
+      border-color:rgba(255,132,91,.28);
+      box-shadow:0 14px 34px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.035);
+    }
+    .home-info .info-box.feature:has(.hours-mini) .box-label{
+      font-size:11px;letter-spacing:.22em;margin-bottom:17px;
+    }
+    .hours-mini{gap:13px 25px;font-size:13px;line-height:1.55}
+    .hours-mini div{padding-bottom:9px}
+    .hours-mini b{font-size:13px}
+    .hours-mini span{font-size:12px}
+    .info-warning{font-size:10px;line-height:1.55;margin-top:15px}
+    @media(max-width:760px){
+      .home-info .info-box.feature:has(.hours-mini){
+        min-height:unset;padding:23px 20px 21px;border-radius:21px;
+      }
+      .home-info .info-box.feature:has(.hours-mini) .box-label{
+        font-size:10px;margin-bottom:16px;
+      }
+      .hours-mini{gap:13px 16px;font-size:11px}
+      .hours-mini div{padding-bottom:9px}
+      .hours-mini b{font-size:11px}
+      .hours-mini span{font-size:11px;margin-top:4px}
+      .info-warning{font-size:9px;line-height:1.55;margin-top:14px}
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#homeView">Aller au contenu</a>
