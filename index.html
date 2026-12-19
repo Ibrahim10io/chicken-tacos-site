@@ -88,10 +88,20 @@
     .top-nav .nav-order:hover{background:#ff7959;color:#1a110e;transform:translateY(-2px)}
     .view{
       position:fixed;inset:var(--top) 0 0;display:none;overflow:hidden;
-      background:var(--bg);isolation:isolate
+      background:var(--bg);isolation:isolate;will-change:transform
     }
-    .view.active{display:block;z-index:1}
+    .view.active{display:block;z-index:1;transform:translateY(0)}
+    .view.is-leaving{display:block;z-index:2;animation:page-rise-out 1.05s cubic-bezier(.65,0,.25,1) both}
+    .view.active.is-entering{z-index:1;animation:page-rise-in 1.05s cubic-bezier(.65,0,.25,1) both}
     .view.active .home-layout,.view.active .menu-view-layout{animation:content-settle .65s .12s cubic-bezier(.18,.72,.18,1) both}
+    @keyframes page-rise-out{
+      from{transform:translateY(0)}
+      to{transform:translateY(-100%)}
+    }
+    @keyframes page-rise-in{
+      from{transform:translateY(100%)}
+      to{transform:translateY(0)}
+    }
     @keyframes content-settle{
       from{opacity:.72;filter:blur(5px);transform:translate3d(0,8px,0)}
       to{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
@@ -187,39 +197,6 @@
     .catalog-note{max-width:620px;color:#837c73;font-size:9px;line-height:1.5}
     .catalog-link{color:var(--orange);font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
     .catalog-link:hover{text-decoration:underline;text-underline-offset:4px}
-    .transition-overlay{
-      position:fixed;z-index:100;inset:0;pointer-events:none;
-      background:linear-gradient(132deg,#ff4823 0%,#ff5b30 48%,#ff7848 100%);
-      clip-path:polygon(0 100%,0 100%,0 100%,0 100%);
-      visibility:hidden;will-change:clip-path
-    }
-    .transition-overlay::after{
-      content:"";position:absolute;inset:-20%;
-      background:linear-gradient(132deg,transparent 47.8%,rgba(255,255,255,.24) 49.5%,transparent 51%);
-      opacity:.72;mix-blend-mode:screen
-    }
-    /* Phase 1: the orange curtain grows diagonally from bottom-left to top-right. */
-    .transition-overlay.cover{
-      visibility:visible;
-      animation:orange-cover .82s cubic-bezier(.72,0,.18,1) both
-    }
-    @keyframes orange-cover{
-      0%{clip-path:polygon(0 100%,0 100%,0 100%,0 100%)}
-      34%{clip-path:polygon(0 100%,35% 65%,100% 100%,0 100%)}
-      72%{clip-path:polygon(0 100%,100% 0,100% 100%,0 100%)}
-      100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-    }
-    /* Phase 2: the orange curtain retreats to the top-right, revealing the new page from bottom-left. */
-    .transition-overlay.reveal{
-      visibility:visible;
-      animation:orange-reveal 1.18s cubic-bezier(.2,.72,.18,1) both
-    }
-    @keyframes orange-reveal{
-      0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-      42%{clip-path:polygon(42% 0,100% 0,100% 58%,42% 58%)}
-      76%{clip-path:polygon(76% 0,100% 0,100% 24%,76% 24%)}
-      100%{clip-path:polygon(100% 0,100% 0,100% 0,100% 0)}
-    }
     @media(max-width:1050px){
       .home-layout{grid-template-columns:.9fr 1.1fr;gap:24px;padding-inline:28px}
       .hero-title{font-size:clamp(70px,10.5vw,125px)}
@@ -376,8 +353,6 @@
     </section>
   </main>
 
-  <div class="transition-overlay" id="transitionOverlay" aria-hidden="true"></div>
-
   <script>
     const menuData = {
       tacos: {
@@ -446,7 +421,6 @@
     };
     const pageButtons = [...document.querySelectorAll('[data-page]')];
     const topButtons = [...document.querySelectorAll('.top-nav [data-page]')];
-    const overlay = document.getElementById('transitionOverlay');
     const categoryButtons = [...document.querySelectorAll('[data-category]')];
     const productGrid = document.getElementById('productGrid');
     const catalogTitle = document.getElementById('catalogTitle');
@@ -490,36 +464,30 @@
       if (!pages[page] || page === activePage || transitioning) return;
       transitioning = true;
 
+      const outgoingPage = pages[activePage];
+      const incomingPage = pages[page];
+
       if (reducedMotion) {
-        pages[activePage].classList.remove('active');
-        pages[page].classList.add('active');
+        outgoingPage.classList.remove('active');
+        incomingPage.classList.add('active');
         activePage = page;
         updateNavigation(page);
         transitioning = false;
         return;
       }
 
-      // Phase 1: orange sweeps across the current page from bottom-left to top-right.
-      overlay.className = 'transition-overlay';
-      void overlay.offsetWidth;
-      overlay.classList.add('cover');
+      // Les deux pages sont empilées : l'ancienne monte et révèle la suivante,
+      // qui monte simultanément depuis le bas de l'écran.
+      incomingPage.classList.add('active','is-entering');
+      outgoingPage.classList.add('is-leaving');
+      activePage = page;
+      updateNavigation(page);
 
       window.setTimeout(() => {
-        // The viewport is completely orange. Swap the page underneath the curtain.
-        pages[activePage].classList.remove('active');
-        pages[page].classList.add('active');
-        activePage = page;
-        updateNavigation(page);
-
-        // Phase 2: the orange curtain retreats along the same diagonal.
-        // The new page is revealed progressively, starting at bottom-left.
-        overlay.className = 'transition-overlay reveal';
-
-        window.setTimeout(() => {
-          overlay.className = 'transition-overlay';
-          transitioning = false;
-        }, 1200);
-      }, 830);
+        outgoingPage.classList.remove('active','is-leaving');
+        incomingPage.classList.remove('is-entering');
+        transitioning = false;
+      }, 1080);
     }
 
     pageButtons.forEach(button => button.addEventListener('click', event => {
