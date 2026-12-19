@@ -1101,6 +1101,11 @@
     // Les visiteurs changent d'écran avec la barre du haut et de catégorie avec la barre latérale.
     window.addEventListener('wheel', event => {
       if (event.ctrlKey || event.metaKey) return;
+      // Sur téléphone, conserver strictement le comportement précédent.
+      if (window.matchMedia('(max-width:760px)').matches) {
+        event.preventDefault();
+        return;
+      }
       const activeView = pages[activePage];
       const hasVerticalOverflow = activeView.scrollHeight > activeView.clientHeight + 2;
       if (!hasVerticalOverflow) event.preventDefault();
