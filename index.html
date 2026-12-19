@@ -91,8 +91,8 @@
       background:var(--bg);isolation:isolate;will-change:transform
     }
     .view.active{display:block;z-index:1;transform:translateY(0)}
-    .view.is-leaving{display:block;z-index:2;animation:page-rise-out 1.05s cubic-bezier(.65,0,.25,1) both}
-    .view.active.is-entering{z-index:1;animation:page-rise-in 1.05s cubic-bezier(.65,0,.25,1) both}
+    .view.is-leaving{display:block;z-index:2;animation:page-rise-out 1.55s cubic-bezier(.22,.72,.18,1) both}
+    .view.active.is-entering{z-index:1;animation:page-rise-in 1.55s cubic-bezier(.22,.72,.18,1) both}
     .view.active .home-layout,.view.active .menu-view-layout{animation:content-settle .65s .12s cubic-bezier(.18,.72,.18,1) both}
     @keyframes page-rise-out{
       from{transform:translateY(0)}
@@ -531,7 +531,7 @@
         outgoingPage.classList.remove('active','is-leaving');
         incomingPage.classList.remove('is-entering');
         transitioning = false;
-      }, 1080);
+      }, 1580);
     }
 
     pageButtons.forEach(button => button.addEventListener('click', event => {
