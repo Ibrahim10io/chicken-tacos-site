@@ -551,6 +551,22 @@
       .mobile-dock{padding-inline:9px}
     }
 
+    @media(hover:none) and (max-width:760px){
+      .brand:hover .brand-mark{transform:none;box-shadow:0 5px 18px rgba(255,84,43,.22)}
+      .btn:hover,.btn.ghost:hover{transform:none;box-shadow:none}
+      .btn:active,.btn.ghost:active{transform:scale(.96);box-shadow:0 7px 18px rgba(255,84,43,.2)}
+      .info-box:hover{transform:none;box-shadow:none}
+      .category-btn:hover{transform:none;box-shadow:none;background:rgba(255,255,255,.045)}
+      .category-btn.active:hover{background:var(--orange)}
+      .category-btn:active .category-icon{transform:rotate(-12deg) scale(1.2)}
+      .product-card:hover{transform:none;box-shadow:0 9px 23px rgba(0,0,0,.16)}
+      .product-card:hover .product-icon{transform:none}
+      .product-card:hover .product-price{transform:none}
+      .photo-feature:hover{transform:none}
+      .photo-feature:hover img{transform:none}
+      .mobile-dock-item:active,.mobile-dock-order:active{transform:scale(.93)}
+    }
+
     @media(max-height:700px) and (min-width:761px){
       .home-layout{padding-block:18px}
       .hero-title{font-size:clamp(70px,9vw,125px);margin:17px 0}
@@ -790,6 +806,9 @@
 
       const outgoingPage = pages[activePage];
       const incomingPage = pages[page];
+
+      // Chaque nouvel écran mobile s'ouvre au début de son contenu.
+      if (window.matchMedia('(max-width:760px)').matches) incomingPage.scrollTop = 0;
 
       // La nouvelle vue est affichée au-dessus avant de lancer les deux animations.
       incomingPage.classList.add('active');
