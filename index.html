@@ -208,6 +208,107 @@
     .product-order{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);color:var(--orange);font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;transition:color .2s,transform .2s}
     .product-order:hover{color:#ffb19a;transform:translateX(3px)}
     .product-price{font-size:21px}
+
+    /* Micro-interactions plus expressives */
+    .brand-mark{
+      transition:transform .42s cubic-bezier(.2,1.55,.35,1),box-shadow .3s ease
+    }
+    .brand:hover .brand-mark{
+      transform:translateY(-3px) rotate(-12deg) scale(1.14);
+      box-shadow:0 9px 24px rgba(255,84,43,.38)
+    }
+    .top-nav button{
+      transition:background .3s,color .3s,transform .35s cubic-bezier(.2,1.45,.35,1),box-shadow .3s
+    }
+    .top-nav button:hover{
+      color:#fff;background:rgba(255,255,255,.09);
+      transform:translateY(-4px) scale(1.06);
+      box-shadow:0 7px 18px rgba(0,0,0,.2)
+    }
+    .top-nav button:active,.nav-order:active{transform:translateY(0) scale(.94)}
+    .top-nav .nav-order{
+      transition:background .3s,color .3s,transform .35s cubic-bezier(.2,1.45,.35,1),box-shadow .3s
+    }
+    .top-nav .nav-order:hover{
+      transform:translateY(-5px) scale(1.07) rotate(-1deg);
+      box-shadow:0 10px 24px rgba(255,84,43,.3)
+    }
+    .btn{
+      transition:transform .36s cubic-bezier(.2,1.5,.35,1),background .25s,border-color .25s,box-shadow .3s
+    }
+    .btn:hover{
+      transform:translateY(-7px) scale(1.055) rotate(-.5deg);
+      box-shadow:0 13px 28px rgba(255,84,43,.28)
+    }
+    .btn.ghost:hover{
+      transform:translateY(-6px) scale(1.045);
+      box-shadow:0 10px 24px rgba(255,84,43,.12)
+    }
+    .btn:active{transform:translateY(-1px) scale(.94)}
+    .btn span,.product-order span{
+      display:inline-block;
+      transition:transform .35s cubic-bezier(.2,1.5,.35,1)
+    }
+    .btn:hover span{transform:translate(5px,-4px) rotate(8deg) scale(1.18)}
+    .info-box{
+      transition:transform .38s cubic-bezier(.2,1.35,.35,1),border-color .28s,background .28s,box-shadow .3s
+    }
+    .info-box:hover{
+      transform:translateY(-8px) scale(1.025);
+      box-shadow:0 14px 30px rgba(0,0,0,.23),0 0 22px rgba(255,84,43,.09)
+    }
+    .category-btn{
+      transition:background .28s,border-color .28s,color .28s,transform .34s cubic-bezier(.2,1.4,.35,1),box-shadow .28s
+    }
+    .category-btn:hover{
+      background:rgba(255,255,255,.08);color:#fff;
+      transform:translateX(7px) scale(1.025);
+      box-shadow:0 6px 16px rgba(0,0,0,.16)
+    }
+    .category-btn:active{transform:translateX(3px) scale(.97)}
+    .category-icon{
+      display:inline-block;
+      transition:transform .38s cubic-bezier(.2,1.5,.35,1)
+    }
+    .category-btn:hover .category-icon{transform:rotate(-13deg) scale(1.22)}
+    .product-card{
+      transition:transform .38s cubic-bezier(.2,1.35,.35,1),border-color .28s,box-shadow .32s
+    }
+    .product-card:hover{
+      transform:translateY(-10px) scale(1.025);
+      border-color:rgba(255,84,43,.85);
+      box-shadow:0 20px 46px rgba(0,0,0,.32),0 0 25px rgba(255,84,43,.12)
+    }
+    .product-icon{
+      transition:transform .42s cubic-bezier(.2,1.55,.35,1),background .28s
+    }
+    .product-card:hover .product-icon{
+      transform:rotate(-12deg) scale(1.16);
+      background:rgba(255,84,43,.22)
+    }
+    .product-price{
+      transition:transform .35s cubic-bezier(.2,1.5,.35,1),color .25s
+    }
+    .product-card:hover .product-price{transform:scale(1.12) rotate(-2deg);color:#ff9878}
+    .product-order{
+      transition:color .25s,transform .35s cubic-bezier(.2,1.4,.35,1)
+    }
+    .product-order:hover{transform:translateX(5px)}
+    .product-order:hover span{transform:translate(5px,-4px) rotate(8deg) scale(1.25)}
+    .photo-feature{
+      transition:transform .4s cubic-bezier(.2,1.35,.35,1),box-shadow .35s
+    }
+    .photo-feature:hover{
+      transform:translateY(-6px) scale(1.012);
+      box-shadow:0 24px 54px rgba(0,0,0,.34),0 0 25px rgba(255,84,43,.12)
+    }
+    .photo-feature:hover img{transform:scale(1.085)}
+    .catalog-link{
+      display:inline-block;
+      transition:transform .3s cubic-bezier(.2,1.4,.35,1),color .25s
+    }
+    .catalog-link:hover{transform:translateX(5px);color:#ffad94}
+
     @media(max-width:1050px){
       .photo-feature{height:170px;min-height:170px}
       .product-card{min-height:190px}
