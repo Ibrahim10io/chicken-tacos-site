@@ -43,13 +43,40 @@
 @media(max-width:680px){.offer-particle{font-size:26px!important}.offer-particle:nth-child(n+9){display:none}}
 @media(prefers-reduced-motion:reduce){.offer-fx{display:none}.hero-price{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.floaty{display:none}}
+
+/* Offres spéciales v2 : effet impossible à rater */
+.hero-rays{position:absolute;left:50%;top:44%;width:150vmax;height:150vmax;transform:translate(-50%,-50%);z-index:0;pointer-events:none;background:repeating-conic-gradient(from 0deg,#ffffff14 0 7deg,transparent 7deg 16deg);border-radius:50%;animation:raysSpin 46s linear infinite}
+@keyframes raysSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-word{z-index:1;text-shadow:0 14px 0 #00000018,0 30px 60px #00000030}
+.offer-fx{z-index:6}
+.offer-particle{display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:#ffffff2b;border:2px dashed #ffffff88;box-shadow:0 16px 30px #30140940;opacity:1}
+.floaty{z-index:6;font-size:clamp(34px,5vw,72px);opacity:.95;text-shadow:0 8px 18px #30140955}
+.side-burger{z-index:5;opacity:.85;filter:blur(1px) drop-shadow(0 18px 16px #30140940)}
+.burger-stage{z-index:4}
+.burger-stage:after{content:"";position:absolute;left:50%;bottom:2%;width:74%;height:44px;opacity:.88;transform:translateX(-50%);background:radial-gradient(ellipse at center,#fff 0 58%,#ffffffb8 62%,transparent 72%);border-radius:50%;z-index:-1;filter:drop-shadow(0 18px 18px #30140945)}
+.burger-layer{border:0;box-shadow:inset 0 -10px 0 #00000014,inset 0 8px 12px #ffffff45,0 10px 16px #2810082e}
+.bun-top{--w:72%;--h:112px;background:radial-gradient(ellipse 16px 8px at 22% 34%,#fff3cf 60%,transparent 62%),radial-gradient(ellipse 16px 8px at 42% 20%,#fff3cf 60%,transparent 62%),radial-gradient(ellipse 16px 8px at 62% 30%,#fff3cf 60%,transparent 62%),radial-gradient(ellipse 16px 8px at 80% 44%,#fff3cf 60%,transparent 62%),radial-gradient(ellipse 14px 7px at 32% 52%,#ffe9b8 60%,transparent 62%),radial-gradient(ellipse 14px 7px at 70% 58%,#ffe9b8 60%,transparent 62%),linear-gradient(#fbd38d,#e59a3f 70%,#c97a2b)}
+.lettuce{--w:92%;--h:36px;background:radial-gradient(circle at 18px 0,#8fd14f 17px,transparent 18px) 0 0/38px 26px repeat-x,linear-gradient(#8fd14f,#5da338);border-radius:40% 40% 55% 55%}
+.tomato{--w:82%;--h:32px;background:radial-gradient(circle at 18% 50%,#ff8a70 0 34%,#e94c36 36% 62%,transparent 64%),radial-gradient(circle at 50% 50%,#ff8a70 0 34%,#e94c36 36% 62%,transparent 64%),radial-gradient(circle at 82% 50%,#ff8a70 0 34%,#e94c36 36% 62%,transparent 64%),linear-gradient(#f2604a,#d63c28)}
+.onion{--w:74%;--h:24px;background:repeating-radial-gradient(circle at 20% 50%,#e9c6dd 0 5px,#b66b92 6px 10px,transparent 11px 26px),linear-gradient(#c98bab,#a95d86)}
+.cheese{--w:88%;--h:44px;background:linear-gradient(#ffd94d,#f5a623);clip-path:polygon(0 0,100% 0,100% 42%,93% 42%,90% 100%,84% 42%,70% 42%,66% 82%,60% 42%,45% 42%,41% 100%,35% 42%,20% 42%,16% 76%,11% 42%,0 42%);border-radius:10px}
+.patty{--w:80%;--h:64px;background:radial-gradient(circle at 18% 38%,#8a5638 0 7px,transparent 8px),radial-gradient(circle at 46% 62%,#8a5638 0 8px,transparent 9px),radial-gradient(circle at 74% 34%,#8a5638 0 7px,transparent 8px),linear-gradient(#7c4630,#4a2718 75%)}
+.pickle{--w:66%;--h:22px;background:radial-gradient(circle at 16% 50%,#cfe08a 0 30%,#9fb74a 32% 58%,transparent 60%),radial-gradient(circle at 50% 50%,#cfe08a 0 30%,#9fb74a 32% 58%,transparent 60%),radial-gradient(circle at 84% 50%,#cfe08a 0 30%,#9fb74a 32% 58%,transparent 60%),linear-gradient(#aec95c,#8aa63e)}
+.bun-bottom{--w:74%;--h:60px;background:linear-gradient(#f0b968,#c97a2b)}
+.burger-stack .burger-layer:nth-child(1){--explode:-150px}.burger-stack .burger-layer:nth-child(2){--explode:-104px}.burger-stack .burger-layer:nth-child(3){--explode:-66px}.burger-stack .burger-layer:nth-child(4){--explode:-30px}.burger-stack .burger-layer:nth-child(5){--explode:12px}.burger-stack .burger-layer:nth-child(6){--explode:56px}.burger-stack .burger-layer:nth-child(7){--explode:94px}.burger-stack .burger-layer:nth-child(8){--explode:132px}
+.hero.burst .burger-stack .burger-layer{animation-duration:1.45s}
+@keyframes layerExplode{0%{transform:translateY(var(--float,0)) rotate(var(--rot,0deg))}34%{transform:translateY(var(--explode,0)) rotate(calc(var(--rot,0deg) + var(--spin,0deg))) scale(1.07)}58%{transform:translateY(calc(var(--explode,0)*.82)) rotate(calc(var(--rot,0deg) - var(--spin,0deg))) scale(1.03)}100%{transform:translateY(var(--float,0)) rotate(var(--rot,0deg))}}
+@keyframes offerBurst{0%{transform:translate3d(0,0,0) scale(.1) rotate(-60deg);opacity:0}50%{transform:translate3d(var(--bx,40px),var(--by,-50px),0) scale(1.9) rotate(30deg);opacity:1}100%{transform:translate3d(0,0,0) scale(1) rotate(0);opacity:1}}
+.hero-price{background:#fff;color:#1b1511;padding:8px 22px;border-radius:999px;box-shadow:0 16px 34px #30140945;border:3px dashed #1b151155}
+@media(max-width:680px){.hero-word{top:30%}.burger-stage{top:43%;width:min(92vw,400px)}.bun-top{--h:82px}.lettuce{--h:27px}.tomato{--h:24px}.onion{--h:18px}.cheese{--h:33px}.patty{--h:47px}.pickle{--h:17px}.bun-bottom{--h:44px}.offer-particle{font-size:34px!important}.offer-particle:nth-child(n+7){display:none}.hero-price{padding:5px 15px}}
+@media(prefers-reduced-motion:reduce){.hero-rays{display:none}.offer-fx{display:none}.hero-price{animation:none}}
 </style>
 </head>
 <body>
 <header class="topbar"><a class="brand" href="#accueil"><span class="brand-mark">C</span> CHICKEN TACOS</a><nav class="navlinks" aria-label="Navigation principale"><a href="#carte">La carte</a><a href="#restaurants">Nos restaurants</a><a href="#braise">La braise</a></nav><a class="order-top" href="#contact">Commander ↗</a></header>
 <main>
 <section class="hero" id="accueil" aria-label="Nos burgers à la une">
-<div class="hero-noise"></div><span class="floaty" aria-hidden="true">✦</span><span class="floaty" aria-hidden="true">✿</span><span class="floaty" aria-hidden="true">✧</span><span class="floaty" aria-hidden="true">✦</span>
+<div class="hero-noise"></div><div class="hero-rays" aria-hidden="true"></div><span class="floaty" aria-hidden="true">✦</span><span class="floaty" aria-hidden="true">✿</span><span class="floaty" aria-hidden="true">✧</span><span class="floaty" aria-hidden="true">✦</span>
 <div class="offer-fx" id="offerFx" aria-hidden="true"></div>
 <div class="hero-word" id="heroWord">CHEESE</div>
 <div class="side-burger left" aria-hidden="true"><div class="burger-stack"><i class="burger-layer bun-top"></i><i class="burger-layer lettuce"></i><i class="burger-layer patty"></i><i class="burger-layer bun-bottom"></i></div></div>
@@ -108,7 +135,7 @@ const recipes=[
 const hero=document.querySelector('.hero'),word=document.getElementById('heroWord'),stage=document.getElementById('burgerStage'),stack=document.getElementById('burgerStack'),name=document.getElementById('slideName'),desc=document.getElementById('slideDesc'),price=document.getElementById('slidePrice'),ingredients=document.getElementById('slideIngredients'),count=document.getElementById('slideCount'),bars=[...document.querySelectorAll('#progress button')],layers=[...stack.querySelectorAll('[data-layer]')];
 let index=0,timer=null,busy=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const offerEmojis=[['🍔','🧀','🔥','⭐','🍟','🌶️'],['🍔','🔥','🧀','⭐','🍟','💥'],['🍗','🍔','⭐','🍟','🔥','🌿'],['🍗','🔥','🌶️','⭐','🍔','💥']];
-const offerFx=document.getElementById('offerFx'),offerSpots=[[7,18,44,-30,-60],[16,66,34,36,44],[26,14,30,-18,-42],[72,15,40,30,-55],[86,30,48,42,30],[90,62,34,-36,48],[78,78,30,24,40],[12,84,30,-24,36],[34,82,26,18,30],[62,84,28,-20,34],[45,10,28,14,-36],[55,88,24,-14,28]];
+const offerFx=document.getElementById('offerFx'),offerSpots=[[5,16,62,-46,-80],[14,58,48,52,58],[24,10,44,-26,-58],[70,9,56,44,-74],[87,24,68,58,40],[91,52,50,-52,64],[66,74,42,34,52],[8,80,44,-34,48],[30,86,38,26,40],[52,88,40,-28,44],[37,12,40,20,-50],[58,16,36,-20,-44]];
 const offerParticles=offerSpots.map(([left,top,size,bx,by],n)=>{const el=document.createElement('span');el.className='offer-particle';el.style.left=left+'%';el.style.top=top+'%';el.style.fontSize=size+'px';el.style.setProperty('--bx',bx+'px');el.style.setProperty('--by',by+'px');el.style.setProperty('--dx',(n%2?26:-22)+'px');el.style.setProperty('--dur',(3.2+(n%5)*.7)+'s');el.style.setProperty('--delay',(-n*.45)+'s');offerFx.appendChild(el);return el});
 function updateOfferFx(i){offerParticles.forEach((el,n)=>{el.textContent=offerEmojis[i][n%offerEmojis[i].length]})}
 function burstOffer(){if(reduced)return;hero.classList.remove('burst');void hero.offsetWidth;hero.classList.add('burst');const info=document.querySelector('.hero-info'),details=document.querySelector('.hero-details');[info,details].forEach(el=>{el.classList.remove('offer-enter');void el.offsetWidth;el.classList.add('offer-enter')});setTimeout(()=>hero.classList.remove('burst'),1300)}
@@ -117,7 +144,7 @@ function applyRecipe(i,initial=false){
 const r=recipes[i];hero.style.setProperty('--slide-color',r.color);hero.style.setProperty('--next-color',r.color);
 word.textContent=r.word;word.classList.toggle('long',r.word.length>9);name.textContent=r.name;desc.textContent=r.desc;price.textContent=r.price;count.textContent=String(i+1).padStart(2,'0')+' / 04 · SÉLECTION MAISON';
 ingredients.innerHTML=r.ingredients.map(x=>'<li>'+x+'</li>').join('');
-layers.forEach(img=>{img.src='assets/'+r.folder+'/'+img.dataset.layer+'.png';img.onerror=()=>{img.style.display='none'};img.style.display='block'});
+layers.forEach(img=>{img.removeAttribute('src');img.style.display='none'});
 bars.forEach((b,n)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-current',n===i?'true':'false')});
 stack.classList.remove('assemble');void stack.offsetWidth;stack.classList.add('assemble');
 updateOfferFx(i);burstOffer();
