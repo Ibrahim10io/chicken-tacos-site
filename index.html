@@ -117,6 +117,34 @@
 @keyframes sliceBurst{0%{transform:translateY(0) rotate(0) scale(.94)}38%{transform:translateY(var(--by)) rotate(calc(var(--sr)*1.8)) scale(1.05)}62%{transform:translateY(calc(var(--by)*.7)) rotate(calc(var(--sr)*-.8)) scale(1.02)}100%{transform:translateY(0) rotate(0) scale(1)}}
 @media(max-width:680px){.brand-logo{width:64px;height:64px}}
 @media(prefers-reduced-motion:reduce){.brand-logo,.product-slices,.product-slice,.hero.burst .product-slice{animation:none}}
+
+/* Anim2 : logo plus petit + burgers vraiment animés, même si Windows/Brave signale prefers-reduced-motion
+   (demande explicite du propriétaire pour sa vitrine : on garde le mouvement du hero, on ne fige plus tout) */
+.brand-logo{width:62px;height:62px}
+@media(min-width:681px){.burger-stage{top:48%;height:min(64vh,560px)}}
+@media(max-width:680px){.brand-logo{width:46px;height:46px}}
+.product-wrap{animation:productBounce 2.6s cubic-bezier(.34,1.3,.4,1) infinite}
+@keyframes productBounce{0%,10%{transform:translateY(12px) rotate(-2.2deg) scale(1)}38%{transform:translateY(-24px) rotate(2.2deg) scale(1.04)}54%{transform:translateY(-14px) rotate(-1.2deg) scale(1.02)}66%{transform:translateY(-20px) rotate(1.5deg) scale(1.03)}86%,100%{transform:translateY(12px) rotate(-2.2deg) scale(1)}}
+.product-slices{animation:slicesPulse2 2.6s ease-in-out infinite}
+@keyframes slicesPulse2{0%,10%{transform:scale(1)}38%{transform:scale(1.04)}54%{transform:scale(1.02)}66%{transform:scale(1.035)}86%,100%{transform:scale(1)}}
+.product-slice{animation:sliceLoop2 2.6s cubic-bezier(.34,1.35,.4,1) var(--d,0s) infinite}
+@keyframes sliceLoop2{0%,10%{transform:translateY(0) rotate(0)}38%{transform:translateY(calc(var(--sy)*1.35)) rotate(calc(var(--sr)*1.2))}54%{transform:translateY(calc(var(--sy)*1.1)) rotate(calc(var(--sr)*-.7))}66%{transform:translateY(calc(var(--sy)*1.28)) rotate(calc(var(--sr)*1.05))}86%,100%{transform:translateY(0) rotate(0)}}
+.hero.burst .product-slice{animation:sliceBurst2 1.35s cubic-bezier(.2,1.5,.3,1) both}
+@keyframes sliceBurst2{0%{transform:translateY(0) rotate(0) scale(.92)}38%{transform:translateY(calc(var(--by)*1.25)) rotate(calc(var(--sr)*1.8)) scale(1.05)}62%{transform:translateY(calc(var(--by)*.9)) rotate(calc(var(--sr)*-.8)) scale(1.02)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ .hero .product-slice{animation:sliceLoop2 2.6s cubic-bezier(.34,1.35,.4,1) var(--d,0s) infinite!important}
+ .hero.burst .product-slice{animation:sliceBurst2 1.35s cubic-bezier(.2,1.5,.3,1) both!important}
+ .hero .product-slices{animation:slicesPulse2 2.6s ease-in-out infinite!important}
+ .hero .product-wrap{animation:productBounce 2.6s cubic-bezier(.34,1.3,.4,1) infinite!important}
+ .hero .product-shadow{animation:shadowPulse 2.6s ease-in-out infinite alternate!important}
+ .brand-logo{animation:logoBob 4.5s ease-in-out infinite alternate!important}
+ .hero .hero-price{animation:pricePulse 1.7s ease-in-out infinite!important}
+ .hero .hero-rays{display:block;animation:raysSpin 46s linear infinite!important}
+ .hero .offer-fx{display:block}
+ .hero .offer-particle{animation:offerFloat var(--dur,4s) ease-in-out var(--delay,0s) infinite alternate!important}
+ .hero.burst .offer-particle{animation:offerBurst .85s cubic-bezier(.2,1.6,.3,1) both,offerFloat var(--dur,4s) ease-in-out calc(var(--delay,0s) + .85s) infinite alternate!important}
+ .hero,.hero:before,.hero-word,.burger-stage{transition-duration:.8s!important}
+}
 </style>
 </head>
 <body>
@@ -183,7 +211,7 @@ const offerEmojis=[['🍔','🧀','🔥','⭐','🍟','🌶️'],['🍔','🔥',
 const offerFx=document.getElementById('offerFx'),offerSpots=[[5,16,62,-46,-80],[14,58,48,52,58],[24,10,44,-26,-58],[70,9,56,44,-74],[87,24,68,58,40],[91,52,50,-52,64],[66,74,42,34,52],[8,80,44,-34,48],[30,86,38,26,40],[52,88,40,-28,44],[37,12,40,20,-50],[58,16,36,-20,-44]];
 const offerParticles=offerSpots.map(([left,top,size,bx,by],n)=>{const el=document.createElement('span');el.className='offer-particle';el.style.left=left+'%';el.style.top=top+'%';el.style.fontSize=size+'px';el.style.setProperty('--bx',bx+'px');el.style.setProperty('--by',by+'px');el.style.setProperty('--dx',(n%2?26:-22)+'px');el.style.setProperty('--dur',(3.2+(n%5)*.7)+'s');el.style.setProperty('--delay',(-n*.45)+'s');offerFx.appendChild(el);return el});
 function updateOfferFx(i){offerParticles.forEach((el,n)=>{el.textContent=offerEmojis[i][n%offerEmojis[i].length]})}
-function burstOffer(){if(reduced)return;hero.classList.remove('burst');void hero.offsetWidth;hero.classList.add('burst');const info=document.querySelector('.hero-info'),details=document.querySelector('.hero-details');[info,details].forEach(el=>{el.classList.remove('offer-enter');void el.offsetWidth;el.classList.add('offer-enter')});setTimeout(()=>hero.classList.remove('burst'),1300)}
+function burstOffer(){hero.classList.remove('burst');void hero.offsetWidth;hero.classList.add('burst');const info=document.querySelector('.hero-info'),details=document.querySelector('.hero-details');[info,details].forEach(el=>{el.classList.remove('offer-enter');void el.offsetWidth;el.classList.add('offer-enter')});setTimeout(()=>hero.classList.remove('burst'),1300)}
 
 function applyRecipe(i,initial=false){
 const r=recipes[i];hero.style.setProperty('--slide-color',r.color);hero.style.setProperty('--next-color',r.color);
@@ -196,13 +224,13 @@ updateOfferFx(i);burstOffer();
 if(initial)return;
 }
 function go(next){if(busy||next===index)return;busy=true;const old=index;index=(next+recipes.length)%recipes.length;hero.style.setProperty('--next-color',recipes[index].color);hero.classList.add('changing');stage.classList.add('out');word.classList.remove('enter');
-setTimeout(()=>{applyRecipe(index);hero.style.backgroundColor=recipes[index].color;hero.classList.remove('changing');stage.classList.remove('out');word.classList.add('enter');setTimeout(()=>{busy=false},reduced?30:850)},reduced?20:520);
+setTimeout(()=>{applyRecipe(index);hero.style.backgroundColor=recipes[index].color;hero.classList.remove('changing');stage.classList.remove('out');word.classList.add('enter');setTimeout(()=>{busy=false},850)},520);
 }
-function restart(){clearInterval(timer);if(!reduced)timer=setInterval(()=>go(index+1),4000)}
+function restart(){clearInterval(timer);timer=setInterval(()=>go(index+1),4000)}
 document.getElementById('nextSlide').addEventListener('click',()=>{go(index+1);restart()});document.getElementById('prevSlide').addEventListener('click',()=>{go(index-1);restart()});bars.forEach((b,i)=>b.addEventListener('click',()=>{go(i);restart()}));
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(index+1);restart()}if(e.key==='ArrowLeft'){go(index-1);restart()}});
 let startX=0;hero.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45){go(index+(dx<0?1:-1));restart()}},{passive:true});
-hero.addEventListener('mousemove',e=>{if(reduced)return;const rect=hero.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;stage.style.marginLeft=(x*18)+'px';stage.style.marginTop=(y*14)+'px'});hero.addEventListener('mouseleave',()=>{stage.style.marginLeft='0';stage.style.marginTop='0'});
+hero.addEventListener('mousemove',e=>{const rect=hero.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;stage.style.marginLeft=(x*18)+'px';stage.style.marginTop=(y*14)+'px'});hero.addEventListener('mouseleave',()=>{stage.style.marginLeft='0';stage.style.marginTop='0'});
 document.querySelectorAll('.menu-tabs button').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById(btn.dataset.target).scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});document.querySelectorAll('.menu-tabs button').forEach(b=>b.setAttribute('aria-selected',b===btn?'true':'false'))}));
 applyRecipe(0,true);restart();
 })();
