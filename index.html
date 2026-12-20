@@ -889,12 +889,14 @@
       <div class="menu-view-layout">
         <aside class="category-sidebar" aria-label="Catégories de la carte">
           <div class="sidebar-heading">Explorer la carte</div>
-          <button class="category-btn active" type="button" data-category="tacos"><span class="category-icon">🌮</span> Tacos <span class="category-count">04</span></button>
+          <button class="category-btn active" type="button" data-category="tacos"><span class="category-icon">🌮</span> Tacos <span class="category-count">03</span></button>
           <button class="category-btn" type="button" data-category="sandwichs"><span class="category-icon">🥙</span> Sandwichs <span class="category-count">03</span></button>
+          <button class="category-btn" type="button" data-category="grillades"><span class="category-icon">🍽️</span> Assiettes grillées <span class="category-count">02</span></button>
           <button class="category-btn" type="button" data-category="burgers"><span class="category-icon">🍔</span> Burgers <span class="category-count">04</span></button>
-          <button class="category-btn" type="button" data-category="chicken"><span class="category-icon">🍗</span> Fried chicken <span class="category-count">04</span></button>
-          <button class="category-btn" type="button" data-category="menus"><span class="category-icon">🍟</span> Menus & assiettes <span class="category-count">04</span></button>
-          <button class="category-btn" type="button" data-category="extras"><span class="category-icon">🥤</span> À-côtés <span class="category-count">03</span></button>
+          <button class="category-btn" type="button" data-category="chicken"><span class="category-icon">🍗</span> Fried chicken <span class="category-count">07</span></button>
+          <button class="category-btn" type="button" data-category="bowls"><span class="category-icon">🥣</span> Bowls <span class="category-count">04</span></button>
+          <button class="category-btn" type="button" data-category="offres"><span class="category-icon">⭐</span> Offre spéciale <span class="category-count">01</span></button>
+          <button class="category-btn" type="button" data-category="extras"><span class="category-icon">🥤</span> À-côtés <span class="category-count">09</span></button>
         </aside>
 
         <div class="catalog-panel">
@@ -907,7 +909,7 @@
           </div>
           <div class="product-grid" id="productGrid" aria-live="polite"></div>
           <div class="catalog-bottom">
-            <p class="catalog-note">Prix relevés sur la carte Uber Eats le 19/12/2026. Les tarifs et disponibilités peuvent varier selon le canal de commande. Vérifiez le prix final avant validation.</p>
+            <p class="catalog-note">Prix communiqués pour la carte du restaurant. Les tarifs et disponibilités peuvent évoluer ; vérifiez le prix final au moment de commander.</p>
             <a class="catalog-link" href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener noreferrer">Voir la carte complète ↗</a>
           </div>
         </div>
@@ -932,65 +934,55 @@
 
   <script>
     const menuData = {
-      tacos: {
-        title: 'LES <span>TACOS.</span>',
-        subtitle: 'Choisissez votre format et vos viandes préférées. Menus servis avec frites et boisson.',
-        items: [
-          {icon:'🌯',name:'Menu Tacos 1 viande',price:'14 €',description:'Une viande au choix : kebab, kefta, poulet mariné, tenders, steak, cordon bleu, merguez ou falafel.',tag:'Le classique'},
-          {icon:'🌯',name:'Menu Tacos 2 viandes',price:'16 €',description:'Deux viandes au choix, avec frites et boisson.',tag:'Populaire'},
-          {icon:'🌯',name:'Menu Tacos 3 viandes',price:'18 €',description:'Trois viandes au choix, avec frites et boisson.',tag:'Généreux'},
-          {icon:'🔥',name:'Tacos 2 viandes',price:'13 €',description:'Tacos seul, deux viandes au choix.',tag:'Sans menu'}
-        ]
-      },
-      sandwichs: {
-        title: 'LES <span>SANDWICHS.</span>',
-        subtitle: 'Pain long et galette, avec les viandes proposées par le restaurant.',
-        items: [
-          {icon:'🥙',name:'Menu Sandwich',price:'13 €',description:'Sandwich accompagné selon la formule proposée.',tag:'Formule'},
-          {icon:'🥖',name:'Pain long',price:'14 €',description:'Kebab, kefta, poulet mariné, tenders ou autres viandes au choix.',tag:'Sandwich'},
-          {icon:'🌯',name:'Galette',price:'12,60 €',description:'Galette avec viande au choix. Prix affiché sur la carte en ligne.',tag:'À découvrir'}
-        ]
-      },
-      burgers: {
-        title: 'BURGERS <span>MAISON.</span>',
-        subtitle: 'Burgers maison, avec des formules accompagnées de frites et boisson.',
-        items: [
-          {icon:'🍔',name:'Menu Double Cheeseburger',price:'14 €',description:'Double cheeseburger en formule.',tag:'Populaire'},
-          {icon:'🍗',name:'Menu Chicken Burger',price:'14 €',description:'Chicken burger en formule.',tag:'Poulet'},
-          {icon:'🍔',name:'Menu Cheeseburger',price:'Voir le prix',description:'Cheeseburger avec frites et boisson. Tarif à confirmer.',tag:'Menu'},
-          {icon:'🍔',name:'Double Chicken Burger',price:'Voir le prix',description:'Burger au poulet en version double. Tarif à confirmer.',tag:'À découvrir'}
-        ]
-      },
-      chicken: {
-        title: 'FRIED <span>CHICKEN.</span>',
-        subtitle: 'Wings et tenders maison, seuls ou en menu.',
-        items: [
-          {icon:'🍗',name:'Wings · 6 pièces',price:'10 €',description:'Six wings, en portion seule.',tag:'À partager'},
-          {icon:'🍗',name:'Menu Wings · 9 pièces',price:'17 €',description:'Neuf wings en formule.',tag:'Menu'},
-          {icon:'🔥',name:'Menu Tenders · 6 pièces',price:'15 €',description:'Six tenders en formule.',tag:'Poulet croustillant'},
-          {icon:'🔥',name:'Menu Tenders · 9 pièces',price:'20 €',description:'Neuf tenders en formule.',tag:'Généreux'}
-        ]
-      },
-      menus: {
-        title: 'MENUS <span>& FORMULES.</span>',
-        subtitle: 'Des formules pour les petites faims, les grandes faims et les moments à partager.',
-        items: [
-          {icon:'🎒',name:'Menu Étudiant',price:'11 €',description:'Formule tacos ou sandwich. Disponibilité selon les conditions du restaurant.',tag:'Étudiant'},
-          {icon:'🧒',name:'Menu Enfant',price:'11 €',description:'Cheeseburger, tenders ou wings, avec frites et Capri-Sun.',tag:'Enfant'},
-          {icon:'🍗',name:'Box du Chef',price:'15 €',description:'3 wings maison, 2 tenders maison, 1 cheeseburger, 1 frite et 1 boisson.',tag:'À partager'},
-          {icon:'🌯',name:'Menu XL',price:'18 €',description:'Menu tacos trois viandes, avec frites et boisson.',tag:'Grande faim'}
-        ]
-      },
-      extras: {
-        title: 'DOUCEURS <span>& BOISSONS.</span>',
-        subtitle: 'Quelques extras repérés sur la carte en ligne. Vérifiez les disponibilités avant de commander.',
-        items: [
-          {icon:'🍰',name:'Tarte au Daim',price:'4,50 €',description:'Dessert disponible sur la carte de livraison.',tag:'Dessert'},
-          {icon:'🍮',name:'Tiramisu',price:'4,50 €',description:'Dessert disponible sur la carte de livraison.',tag:'Dessert'},
-          {icon:'🥤',name:'Coca-Cola · 33 cl',price:'2,55 €',description:'Canette individuelle.',tag:'Boisson'},
-          {icon:'💧',name:'Eau minérale · 50 cl',price:'1,80 €',description:'Bouteille individuelle.',tag:'Boisson'}
-        ]
-      }
+      tacos:{title:'LES <span>TACOS</span>',subtitle:'Seul, avec frites ou avec frites et boisson. Choisissez vos viandes.',items:[
+        {icon:'🌮',name:'Tacos · 1 viande',price:'8 € / 9 € / 10,50 €',description:'Seul / avec frites / avec frites et boisson.',tag:'1 viande'},
+        {icon:'🌮',name:'Tacos · 2 viandes',price:'10 € / 11 € / 12,50 €',description:'Seul / avec frites / avec frites et boisson.',tag:'2 viandes'},
+        {icon:'🥩',name:'Viandes au choix',price:'Inclus',description:'Shawarma, kefta, poulet mariné, tenders, steak, cordon bleu, chicken tikka, merguez ou falafel végétarien.',tag:'Composez votre tacos'}
+      ]},
+      sandwichs:{title:'LES <span>SANDWICHS</span>',subtitle:'Pain long ou galette. Option 3 wings : +2 € avec sandwichs et burgers.',items:[
+        {icon:'🥖',name:'Pain long',price:'7,50 € / 8,50 € / 10 €',description:'Seul / avec frites / avec frites et boisson.',tag:'Sandwich'},
+        {icon:'🌯',name:'Galette',price:'7 € / 8 € / 9 €',description:'Seule / avec frites / avec frites et boisson.',tag:'Sandwich'},
+        {icon:'🍗',name:'Option 3 wings',price:'+2 €',description:'Option disponible avec les sandwichs et les burgers.',tag:'Option'}
+      ]},
+      grillades:{title:'ASSIETTES <span>GRILLÉES</span>',subtitle:'Servies avec frites, salade et sauce au choix.',items:[
+        {icon:'🍽️',name:'Assiette grillée',price:'11,50 € / 13 €',description:'Kefta, poulet curry, steak haché, cordon bleu, falafel ou tenders. Seule / menu avec boisson.',tag:'Au choix'},
+        {icon:'🔥',name:'Assiette royale',price:'13 € / 15 €',description:'3 viandes au choix. Seule / menu avec boisson.',tag:'3 viandes'}
+      ]},
+      burgers:{title:'BURGERS <span>MAISON</span>',subtitle:'Seul, avec frites ou avec frites et boisson.',items:[
+        {icon:'🍔',name:'Cheeseburger',price:'7 € / 8 € / 9 €',description:'Seul / avec frites / avec frites et boisson.',tag:'Classique'},
+        {icon:'🍔',name:'Double cheeseburger',price:'8 € / 9 € / 10 €',description:'Seul / avec frites / avec frites et boisson.',tag:'Double'},
+        {icon:'🍗',name:'Chicken burger',price:'7,50 € / 8,50 € / 9,50 €',description:'Seul / avec frites / avec frites et boisson.',tag:'Poulet'},
+        {icon:'🍗',name:'Double chicken burger',price:'8,50 € / 9,50 € / 10,50 €',description:'Seul / avec frites / avec frites et boisson.',tag:'Double poulet'}
+      ]},
+      chicken:{title:'FRIED <span>CHICKEN</span>',subtitle:'Wings, tenders et formules à partager.',items:[
+        {icon:'🍗',name:'Wings · 6 pièces',price:'7 €',description:'Portion seule.',tag:'Wings'},
+        {icon:'🍗',name:'Wings · 9 pièces',price:'10 €',description:'Portion seule.',tag:'Wings'},
+        {icon:'🔥',name:'Tenders · 6 pièces',price:'9 €',description:'Portion seule.',tag:'Tenders'},
+        {icon:'🔥',name:'Tenders · 9 pièces',price:'12 €',description:'Portion seule.',tag:'Tenders'},
+        {icon:'🍟',name:'Formule fried chicken',price:'+3 €',description:'Ajoutez frites et boisson à votre portion.',tag:'Formule'},
+        {icon:'🪣',name:'Bucket',price:'20 €',description:'12 wings, ou 10 tenders, ou 6 tenders et 8 wings. Avec 2 boissons et 2 frites.',tag:'À partager'},
+        {icon:'👨‍👩‍👧‍👦',name:'Formule familiale',price:'28 €',description:'20 wings ou 15 tenders, avec 3 boissons et 3 frites.',tag:'Familial'}
+      ]},
+      bowls:{title:'BOWLS <span>GOURMANDS</span>',subtitle:'Servis avec riz, oignons, frites et leur sauce.',items:[
+        {icon:'🥣',name:'Bowl tenders',price:'9 € / 10,50 €',description:'Seul / en menu.',tag:'Tenders'},
+        {icon:'🥣',name:'Bowl poulet curry ou tikka',price:'9 € / 10,50 €',description:'Poulet curry ou chicken tikka. Seul / en menu.',tag:'Poulet'},
+        {icon:'🥣',name:'Bowl cordon bleu',price:'9 € / 10,50 €',description:'Seul / en menu.',tag:'Cordon bleu'},
+        {icon:'🥣',name:'Bowl steak mariné maison',price:'9 € / 10,50 €',description:'Seul / en menu.',tag:'Maison'}
+      ]},
+      offres:{title:'OFFRE <span>SPÉCIALE</span>',subtitle:'La Box du Chef : une formule complète à prix spécial.',items:[
+        {icon:'⭐',name:'Box du Chef',price:'10 €',description:'2 tenders, 3 wings, un cheeseburger, frites et boisson.',tag:'Offre spéciale'}
+      ]},
+      extras:{title:'À <span>CÔTÉ</span>',subtitle:'Accompagnements, boissons et desserts.',items:[
+        {icon:'🍟',name:'Frites · moyenne',price:'3 €',description:'Barquette moyenne.',tag:'Frites'},
+        {icon:'🍟',name:'Frites · grande',price:'5 €',description:'Grande barquette.',tag:'Frites'},
+        {icon:'🥤',name:'Canette · 33 cl',price:'1,70 €',description:'Boisson en canette.',tag:'Boisson'},
+        {icon:'🥤',name:'Bouteille · 1,5 L',price:'3,50 €',description:'Boisson grand format.',tag:'Boisson'},
+        {icon:'⚡',name:'Red Bull',price:'3 €',description:'Boisson énergisante.',tag:'Boisson'},
+        {icon:'💧',name:'Eau minérale',price:'1,20 €',description:'Bouteille d’eau.',tag:'Boisson'},
+        {icon:'☕',name:'Café',price:'1,50 €',description:'Café.',tag:'Boisson chaude'},
+        {icon:'🍰',name:'Tiramisu',price:'3 €',description:'Dessert.',tag:'Dessert'},
+        {icon:'🍮',name:'Tarte au Daim',price:'3 €',description:'Dessert.',tag:'Dessert'}
+      ]}
     };
 
     const pages = {
