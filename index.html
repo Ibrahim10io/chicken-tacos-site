@@ -179,18 +179,13 @@ body[data-view="contact"] .order-top{background:#1c1713;color:#fff}
  .hero-info{bottom:104px}.hero-details{bottom:108px}.progress{bottom:118px}.slide-arrows{bottom:112px}
 }
 
-/* Boutons commande directe (accueil + Nos restaurants) */
-.hero-order{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px;max-width:340px}
-.hero-order a{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 18px;border-radius:999px;font-weight:900;font-size:12.5px;line-height:1;text-decoration:none;border:3px dashed #ffffffcc;box-shadow:0 14px 28px #30140945;transition:transform .2s,box-shadow .2s}
-.hero-order a:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 18px 34px #30140955}
-.hero-order .order-deliv{background:#00a8b5;color:#fff!important}
-.hero-order .order-uber{background:#111;color:#fff!important;border-color:#06c167}
+/* Boutons commande directe (Nos restaurants) */
 .order-pair{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .order-pair a{flex:1 1 170px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:18px 16px;border-radius:999px;font-weight:900;font-size:15px;line-height:1.15;text-decoration:none!important;border:3px dashed #ffffffcc;box-shadow:0 14px 28px #30140933;transition:transform .2s,box-shadow .2s}
 .order-pair a:hover{transform:translateY(-3px);box-shadow:0 18px 34px #30140944}
 .order-pair .order-deliv{background:#00a8b5;color:#fff!important}
 .order-pair .order-uber{background:#111;color:#fff!important;border-color:#06c167}
-@media(max-width:680px){.slide-arrows,.progress{display:none}.hero-order{max-width:250px;gap:7px;margin-top:11px}.hero-order a{padding:11px 13px;font-size:11px}.order-pair a{flex-basis:140px;padding:16px 10px;font-size:13.5px}}
+@media(max-width:680px){.order-pair a{flex-basis:140px;padding:16px 10px;font-size:13.5px}}
 </style>
 <style>
 /* Couches ingredients entiers v2 : chaque element bouge en entier */
@@ -414,7 +409,7 @@ body.page-transitioning .navlinks a,body.page-transitioning .order-top{pointer-e
 <div class="side-burger left" aria-hidden="true"><div class="burger-stack"><i class="burger-layer bun-top"></i><i class="burger-layer lettuce"></i><i class="burger-layer patty"></i><i class="burger-layer bun-bottom"></i></div></div>
 <div class="side-burger right" aria-hidden="true"><div class="burger-stack"><i class="burger-layer bun-top"></i><i class="burger-layer cheese"></i><i class="burger-layer patty"></i><i class="burger-layer bun-bottom"></i></div></div>
 <div class="burger-stage" id="burgerStage" role="img" aria-label="Produit 3D de l’offre spéciale"><div class="product-shadow" aria-hidden="true"></div><div class="product-wrap"><div class="product-slices" aria-hidden="true"><div class="product-slice" style="--sy:-10%;--by:-14.5%;--sr:-2deg;--d:0.00s;clip-path:inset(0% 0 82% 0)"></div><div class="product-slice" style="--sy:-6.5%;--by:-9.424999999999999%;--sr:1.6deg;--d:0.07s;clip-path:inset(17.4% 0 66% 0)"></div><div class="product-slice" style="--sy:-3%;--by:-4.35%;--sr:-1.2deg;--d:0.14s;clip-path:inset(33.4% 0 52% 0)"></div><div class="product-slice" style="--sy:0%;--by:0.0%;--sr:0deg;--d:0.21s;clip-path:inset(47.4% 0 38% 0)"></div><div class="product-slice" style="--sy:3%;--by:4.35%;--sr:1.2deg;--d:0.28s;clip-path:inset(61.4% 0 22% 0)"></div><div class="product-slice" style="--sy:6.5%;--by:9.424999999999999%;--sr:-1.6deg;--d:0.35s;clip-path:inset(77.4% 0 10% 0)"></div><div class="product-slice" style="--sy:10%;--by:14.5%;--sr:2deg;--d:0.42s;clip-path:inset(89.4% 0 0% 0)"></div></div></div></div>
-<div class="hero-info"><div class="eyebrow" id="slideCount">01 / 04 · SÉLECTION MAISON</div><h2 id="slideName">CHEESEBURGER</h2><p id="slideDesc">Le classique généreux, fondant et plein de caractère.</p><a class="cta" href="#carte">Je le veux ↗</a><div class="hero-order"><a class="order-deliv" href="https://deliveroo.fr/fr/menu/toulouse/saint-orens-de-gameville/chicken-tacos-48-avenue-de-gameville" target="_blank" rel="noopener">Commander sur Deliveroo ↗</a><a class="order-uber" href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener">Commander sur Uber Eats ↗</a></div></div>
+<div class="hero-info"><div class="eyebrow" id="slideCount">01 / 04 · SÉLECTION MAISON</div><h2 id="slideName">CHEESEBURGER</h2><p id="slideDesc">Le classique généreux, fondant et plein de caractère.</p><a class="cta" href="#carte">Je le veux ↗</a></div>
 <div class="hero-details"><div class="hero-price" id="slidePrice">7 €</div><div class="hero-price-note">burger seul</div><ul class="hero-ingredients" id="slideIngredients"><li>Pain brioché</li><li>Salade croquante</li><li>Steak & cheddar</li><li>Sauce maison</li></ul></div>
 <div class="slide-arrows"><button type="button" id="prevSlide" aria-label="Recette précédente">‹</button><button type="button" id="nextSlide" aria-label="Recette suivante">›</button></div>
 <div class="progress" id="progress" aria-label="Choisir une recette"><button class="active" aria-label="Recette 1"></button><button aria-label="Recette 2"></button><button aria-label="Recette 3"></button><button aria-label="Recette 4"></button></div>
