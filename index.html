@@ -340,6 +340,15 @@ body.page-transitioning .navlinks a,body.page-transitioning .order-top{pointer-e
 #composer.wrapped .cp-order{display:grid}
 .cp-order a{text-align:center;background:#1b1511;color:#fff;border-radius:999px;padding:13px;font-weight:900;font-size:13px}
 .cp-order button{background:#fff;border:2px solid #1b1511;color:#1b1511;border-radius:999px;padding:12px;font-weight:900;font-size:13px;cursor:pointer}
+.cp-final-title{font-family:Anton,Impact,sans-serif;font-size:22px;line-height:1.05;text-transform:uppercase;text-align:center;margin:8px 0 2px}
+.cp-recap{width:100%;box-sizing:border-box;resize:none;border:2px dashed #b3541e;border-radius:14px;background:#fff;color:#241611;padding:12px;font:700 13px/1.55 inherit}
+.cp-copy{background:#f36a24!important;border-color:#f36a24!important;color:#fff!important;padding:15px!important;font-size:15px!important;box-shadow:0 12px 24px #f36a2455}
+.cp-copy-ok{display:none;text-align:center;background:#2e7d32;color:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:13px}
+.cp-copy-ok.show{display:block}
+.cp-instruction{margin:4px 0;font-size:12.5px;font-weight:800;line-height:1.55;color:#5b4636;text-align:center}
+.cp-instruction b{color:#b3541e}
+.cp-phone{background:#2e7d32!important}
+.cp-phone-note{margin:-2px 0 2px;font-size:11.5px;font-weight:800;color:#8a6f5c;text-align:center}
 .cp-ticket-toggle{display:none}
 @media(max-width:1150px){.cp-pile{width:min(33vh,400px)}.cp-ing img{height:54px}.cp-guide{padding:8px 14px}}
 @media(max-width:860px){
@@ -588,7 +597,7 @@ ov.innerHTML='<div class="cp-rays"></div><div class="cp-word">COMPOSE</div>'+
  '<div class="cp-head"><button class="cp-back">← La carte</button><div class="cp-title" id="cpTitle"></div><button class="cp-close" aria-label="Fermer">✕</button></div>'+
  '<div class="cp-layout"><div class="cp-main"><div class="cp-stage" id="cpStage"><div class="cp-pile" id="cpPile"><img class="cp-base" id="cpBase" alt="" draggable="false"><img class="cp-lid" id="cpLid" alt="" draggable="false"></div><div class="cp-stamp">C’EST PRÊT !</div><div class="cp-toast" id="cpToast" role="status"></div><div class="cp-hint">Glisse un ingrédient sur la base, ou touche-le pour l’ajouter</div></div>'+
  '<div class="cp-guide" id="cpGuide"></div><div class="cp-steps" id="cpSteps"></div><div class="cp-tray" id="cpTray"></div></div>'+
- '<aside class="cp-ticket" id="cpTicket"><button class="cp-ticket-toggle" id="cpTicketToggle">Voir le ticket</button><h3>Chicken Tacos</h3><div class="cp-sub">Ton ticket</div><div class="cp-compo" id="cpCompo"></div><div class="cp-lines" id="cpLines"></div><div class="cp-total"><span>Total</span><span id="cpTotal"></span></div><p class="cp-note" id="cpNote"></p><button class="cp-finish" id="cpFinish">Emballer</button><div class="cp-order"><a href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener">Commander sur Uber Eats ↗</a><a href="https://deliveroo.fr/fr/menu/toulouse/saint-orens-de-gameville/chicken-tacos-48-avenue-de-gameville" target="_blank" rel="noopener">Commander sur Deliveroo ↗</a><button id="cpReturn">Retour à la carte</button></div></aside></div>';
+ '<aside class="cp-ticket" id="cpTicket"><button class="cp-ticket-toggle" id="cpTicketToggle">Voir le ticket</button><h3>Chicken Tacos</h3><div class="cp-sub">Ton ticket</div><div class="cp-compo" id="cpCompo"></div><div class="cp-lines" id="cpLines"></div><div class="cp-total"><span>Total</span><span id="cpTotal"></span></div><p class="cp-note" id="cpNote"></p><button class="cp-finish" id="cpFinish">Emballer</button><div class="cp-order"><div class="cp-final-title">Ta composition est prête !</div><textarea class="cp-recap" id="cpRecap" rows="6" readonly aria-label="Récapitulatif de ta composition"></textarea><button class="cp-copy" id="cpCopy">Copier ma composition</button><div class="cp-copy-ok" id="cpCopyOk" role="status">Copié !</div><p class="cp-instruction">Sur <b>Uber Eats / Deliveroo</b>, choisis le même produit et <b>colle ta composition dans les instructions / remarques de la commande</b>. En cliquant ci-dessous, ta composition est copiée automatiquement.</p><a id="cpUber" href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener">Commander sur Uber Eats ↗</a><a id="cpDeliveroo" href="https://deliveroo.fr/fr/menu/toulouse/saint-orens-de-gameville/chicken-tacos-48-avenue-de-gameville" target="_blank" rel="noopener">Commander sur Deliveroo ↗</a><a class="cp-phone" href="tel:+33581976915">Commander par téléphone : 05 81 97 69 15</a><p class="cp-phone-note">ou appelle-nous et lis ta composition</p><button id="cpReturn">Retour à la carte</button></div></aside></div>';
 document.body.appendChild(ov);
 const $=id=>document.getElementById(id);
 let prod=null,placed=[],removedIncluded=[],step=0,uid=0;
@@ -612,6 +621,35 @@ function renderTray(){
 function line(p,tag,cls){
  return '<div class="cp-line"><span>'+p.name+(tag?' <small class="'+(cls||'')+'">'+tag+'</small>':'')+'</span><button data-rm="'+p.id+'" aria-label="Retirer '+p.name+'">×</button></div>';
 }
+function compoText(){
+ if(!prod)return '';
+ const names=list=>{const c={};list.forEach(n=>c[n]=(c[n]||0)+1);return Object.entries(c).map(([n,q])=>(q>1?q+'× ':'')+n).join(', ')};
+ const incl=[prod.baseName,...(prod.includedText||[]),...placed.filter(p=>p.included).map(p=>p.name)];
+ const choix=cat=>placed.filter(p=>!p.included&&!p.supp&&p.cat===cat).map(p=>p.name);
+ const supp=placed.filter(p=>p.supp||p.cat==='extra').map(p=>p.name);
+ const parts=[prod.title+' ('+prod.price+' seul)'];
+ if(incl.length)parts.push('Inclus : '+names(incl));
+ const v=choix('viande'); if(v.length)parts.push((v.length>1?'Viandes':'Viande')+' : '+names(v));
+ const g=choix('garniture'); if(g.length)parts.push('Garniture : '+names(g));
+ const sa=choix('sauce'); if(sa.length)parts.push('Sauce : '+names(sa).replace(/^Sauce /,''));
+ if(supp.length)parts.push('Supplément'+(supp.length>1?'s':'')+' : '+names(supp)+' (à confirmer au comptoir)');
+ if(removedIncluded.length)parts.push('Sans : '+removedIncluded.map(n=>n.toLowerCase()).join(', '));
+ parts.push('Total : '+prod.price+(supp.length?' + supplément(s) à confirmer':''));
+ return parts.join(' — ')+'.';
+}
+function refreshRecap(){const r=$('cpRecap');if(r)r.value=compoText()}
+async function copyCompo(){
+ const text=compoText(); refreshRecap();
+ let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+  const r=$('cpRecap');
+  try{r.focus();r.select();r.setSelectionRange(0,r.value.length);ok=document.execCommand('copy')}catch(e2){}
+ }
+ const badge=$('cpCopyOk');
+ if(badge){badge.textContent=ok?'Copié !':'Sélectionne le texte ci-dessus et copie-le';badge.classList.add('show')}
+ if(ok)showMsg('Composition copiée !');
+ return ok;
+}
 function renderTicket(){
  const lines=$('cpLines');
  const incl=placed.filter(p=>p.included), choix=placed.filter(p=>!p.included&&p.cat!=='extra'&&!(p.cat==='viande'&&p.supp)), supp=placed.filter(p=>p.cat==='extra'||p.supp);
@@ -627,6 +665,7 @@ function renderTicket(){
  $('cpTotal').textContent=prod.price;
  $('cpNote').textContent=(supp.length?'Supplément(s) à confirmer au comptoir, non compris dans le total. ':'')+'Total = prix du produit seul, comme sur la carte. Avec frites ou en menu, voir les prix de la carte.';
  $('cpTicketToggle').textContent='Ton ticket · '+placed.length+' ingrédient'+(placed.length>1?'s':'')+' · '+prod.price;
+ refreshRecap();
 }
 let toastTimer=null;
 function showMsg(t){const el=$('cpToast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900)}
@@ -714,9 +753,14 @@ $('cpReturn').addEventListener('click',closeComposer);
 $('cpTicketToggle').addEventListener('click',()=>$('cpTicket').classList.toggle('closed'));
 $('cpFinish').addEventListener('click',()=>{
  if(!placed.length){step=0;renderSteps();renderTray();renderGuide();return}
+ refreshRecap();
+ $('cpCopyOk').classList.remove('show');
  ov.classList.add('wrapped');
  if(innerWidth<860)$('cpTicket').classList.remove('closed');
+ const t=$('cpTicket'); setTimeout(()=>{t.scrollTop=t.scrollHeight},60);
 });
+$('cpCopy').addEventListener('click',copyCompo);
+['cpUber','cpDeliveroo'].forEach(id=>$(id).addEventListener('click',()=>{copyCompo()}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeComposer()});
 })();
 </script>
