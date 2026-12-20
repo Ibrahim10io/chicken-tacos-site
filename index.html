@@ -347,6 +347,15 @@ body.page-transitioning .navlinks a,body.page-transitioning .order-top{pointer-e
 .cp-copy-ok.show{display:block}
 .cp-instruction{margin:4px 0;font-size:12.5px;font-weight:800;line-height:1.55;color:#5b4636;text-align:center}
 .cp-instruction b{color:#b3541e}
+.cp-how{display:flex;gap:11px;align-items:flex-start;background:#fff7;border:2px solid #e6d2bd;border-radius:16px;padding:10px 12px;text-align:left;opacity:.68;transition:opacity .25s,border-color .25s,background .25s,box-shadow .25s}
+.cp-how.on{opacity:1;background:#fff;border-color:#f36a24;box-shadow:0 10px 22px #f36a2433}
+.cp-how.done{opacity:.92;background:#eef7ee;border-color:#2e7d32}
+.cp-num{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#1b1511;color:#ffc53d;font-family:Anton,Impact,sans-serif;font-size:20px;display:flex;align-items:center;justify-content:center}
+.cp-how.on .cp-num{background:#f36a24;color:#fff}
+.cp-how.done .cp-num{background:#2e7d32;color:#fff}
+.cp-how p{margin:2px 0 0;font-size:14px;font-weight:800;line-height:1.45;color:#3a2a1e}
+.cp-how p b{color:#b3541e}
+.cp-how small{display:block;margin-top:5px;font-size:12.5px;font-weight:700;line-height:1.45;color:#7a5f4c}
 .cp-phone{background:#2e7d32!important}
 .cp-phone-note{margin:-2px 0 2px;font-size:11.5px;font-weight:800;color:#8a6f5c;text-align:center}
 .cp-ticket-toggle{display:none}
@@ -359,6 +368,7 @@ body.page-transitioning .navlinks a,body.page-transitioning .order-top{pointer-e
  .cp-ing{flex:1 1 72px;max-width:104px;padding:8px 4px 7px}.cp-ing img{width:min(50px,100%);height:44px}.cp-ing span{font-size:11px}
  .cp-ticket{position:fixed;left:12px;right:12px;bottom:12px;z-index:95;transform:none;max-height:62dvh;transition:transform .45s cubic-bezier(.2,1.2,.3,1)}
  .cp-ticket.closed{transform:translateY(calc(100% - 64px))}
+ #composer.wrapped .cp-ticket{max-height:84dvh}
  .cp-ticket-toggle{display:block;width:100%;background:#1b1511;color:#ffc53d;border:0;border-radius:999px;padding:12px;font-weight:900;margin-bottom:12px;cursor:pointer}
  .cp-main{padding-bottom:76px}
 }
@@ -597,7 +607,7 @@ ov.innerHTML='<div class="cp-rays"></div><div class="cp-word">COMPOSE</div>'+
  '<div class="cp-head"><button class="cp-back">← La carte</button><div class="cp-title" id="cpTitle"></div><button class="cp-close" aria-label="Fermer">✕</button></div>'+
  '<div class="cp-layout"><div class="cp-main"><div class="cp-stage" id="cpStage"><div class="cp-pile" id="cpPile"><img class="cp-base" id="cpBase" alt="" draggable="false"><img class="cp-lid" id="cpLid" alt="" draggable="false"></div><div class="cp-stamp">C’EST PRÊT !</div><div class="cp-toast" id="cpToast" role="status"></div><div class="cp-hint">Glisse un ingrédient sur la base, ou touche-le pour l’ajouter</div></div>'+
  '<div class="cp-guide" id="cpGuide"></div><div class="cp-steps" id="cpSteps"></div><div class="cp-tray" id="cpTray"></div></div>'+
- '<aside class="cp-ticket" id="cpTicket"><button class="cp-ticket-toggle" id="cpTicketToggle">Voir le ticket</button><h3>Chicken Tacos</h3><div class="cp-sub">Ton ticket</div><div class="cp-compo" id="cpCompo"></div><div class="cp-lines" id="cpLines"></div><div class="cp-total"><span>Total</span><span id="cpTotal"></span></div><p class="cp-note" id="cpNote"></p><button class="cp-finish" id="cpFinish">Emballer</button><div class="cp-order"><div class="cp-final-title">Ta composition est prête !</div><textarea class="cp-recap" id="cpRecap" rows="6" readonly aria-label="Récapitulatif de ta composition"></textarea><button class="cp-copy" id="cpCopy">Copier ma composition</button><div class="cp-copy-ok" id="cpCopyOk" role="status">Copié !</div><p class="cp-instruction">Sur <b>Uber Eats / Deliveroo</b>, choisis le même produit et <b>colle ta composition dans les instructions / remarques de la commande</b>. En cliquant ci-dessous, ta composition est copiée automatiquement.</p><a id="cpUber" href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener">Commander sur Uber Eats ↗</a><a id="cpDeliveroo" href="https://deliveroo.fr/fr/menu/toulouse/saint-orens-de-gameville/chicken-tacos-48-avenue-de-gameville" target="_blank" rel="noopener">Commander sur Deliveroo ↗</a><a class="cp-phone" href="tel:+33581976915">Commander par téléphone : 05 81 97 69 15</a><p class="cp-phone-note">ou appelle-nous et lis ta composition</p><button id="cpReturn">Retour à la carte</button></div></aside></div>';
+ '<aside class="cp-ticket" id="cpTicket"><button class="cp-ticket-toggle" id="cpTicketToggle">Voir le ticket</button><h3>Chicken Tacos</h3><div class="cp-sub">Ton ticket</div><div class="cp-compo" id="cpCompo"></div><div class="cp-lines" id="cpLines"></div><div class="cp-total"><span>Total</span><span id="cpTotal"></span></div><p class="cp-note" id="cpNote"></p><button class="cp-finish" id="cpFinish">Emballer</button><div class="cp-order"><div class="cp-final-title">Ta composition est prête !</div><textarea class="cp-recap" id="cpRecap" rows="4" readonly aria-label="Récapitulatif de ta composition"></textarea><div class="cp-how on" id="cpHow1"><span class="cp-num">1</span><p>Appuie sur <b>« Copier ma composition »</b></p></div><button class="cp-copy" id="cpCopy">Copier ma composition</button><div class="cp-copy-ok" id="cpCopyOk" role="status">Copié !</div><div class="cp-how" id="cpHow2"><span class="cp-num">2</span><p>Choisis <b>Uber Eats</b> ou <b>Deliveroo</b> ci-dessous<small>Ta composition est recopiée automatiquement quand tu appuies.</small></p></div><a id="cpUber" href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener">Commander sur Uber Eats ↗</a><a id="cpDeliveroo" href="https://deliveroo.fr/fr/menu/toulouse/saint-orens-de-gameville/chicken-tacos-48-avenue-de-gameville" target="_blank" rel="noopener">Commander sur Deliveroo ↗</a><div class="cp-how" id="cpHow3"><span class="cp-num">3</span><p>Dans l’application, choisis le même produit (<b id="cpHowProd">ton produit</b>), puis <b>colle ta composition</b> dans la case <b>Instructions / Remarques</b> de la commande.<small>Pour coller : appui long dans la case puis « Coller » sur téléphone, Ctrl+V sur ordinateur.</small></p></div><a class="cp-phone" href="tel:+33581976915">Commander par téléphone : 05 81 97 69 15</a><p class="cp-phone-note">ou appelle-nous et lis ta composition</p><button id="cpReturn">Retour à la carte</button></div></aside></div>';
 document.body.appendChild(ov);
 const $=id=>document.getElementById(id);
 let prod=null,placed=[],removedIncluded=[],step=0,uid=0;
@@ -638,7 +648,8 @@ function compoText(){
  return parts.join(' — ')+'.';
 }
 function refreshRecap(){const r=$('cpRecap');if(r)r.value=compoText()}
-async function copyCompo(){
+function setHow(n){[1,2,3].forEach(i=>{const e=$('cpHow'+i);if(!e)return;e.classList.toggle('on',i===n);e.classList.toggle('done',i<n)})}
+async function copyCompo(nextStep){
  const text=compoText(); refreshRecap();
  let ok=false;
  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
@@ -647,7 +658,7 @@ async function copyCompo(){
  }
  const badge=$('cpCopyOk');
  if(badge){badge.textContent=ok?'Copié !':'Sélectionne le texte ci-dessus et copie-le';badge.classList.add('show')}
- if(ok)showMsg('Composition copiée !');
+ if(ok){showMsg('Composition copiée !');setHow(nextStep||2)}
  return ok;
 }
 function renderTicket(){
@@ -755,12 +766,14 @@ $('cpFinish').addEventListener('click',()=>{
  if(!placed.length){step=0;renderSteps();renderTray();renderGuide();return}
  refreshRecap();
  $('cpCopyOk').classList.remove('show');
+ $('cpHowProd').textContent=prod.title;
+ setHow(1);
  ov.classList.add('wrapped');
  if(innerWidth<860)$('cpTicket').classList.remove('closed');
- const t=$('cpTicket'); setTimeout(()=>{t.scrollTop=t.scrollHeight},60);
+ const t=$('cpTicket'); setTimeout(()=>{const o=t.querySelector('.cp-order');t.scrollTop=o?Math.max(0,o.offsetTop-14):t.scrollHeight},60);
 });
-$('cpCopy').addEventListener('click',copyCompo);
-['cpUber','cpDeliveroo'].forEach(id=>$(id).addEventListener('click',()=>{copyCompo()}));
+$('cpCopy').addEventListener('click',()=>copyCompo(2));
+['cpUber','cpDeliveroo'].forEach(id=>$(id).addEventListener('click',()=>{copyCompo(3)}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeComposer()});
 })();
 </script>
