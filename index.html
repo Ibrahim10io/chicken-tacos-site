@@ -181,6 +181,12 @@
     .product-card:hover{transform:translateY(-5px);border-color:rgba(255,84,43,.7);box-shadow:0 15px 40px rgba(0,0,0,.24)}
     .product-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
     .product-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(255,84,43,.13);font-size:23px}
+    .product-prices{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:78%}
+    .price-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:66px;padding:7px 9px;border:1px solid rgba(255,132,91,.34);border-radius:9px;background:rgba(255,84,43,.075)}
+    .price-option strong{font:20px var(--display);line-height:1;color:var(--orange);white-space:nowrap}
+    .price-option small{font-size:8px;line-height:1.15;color:#b9aea2;text-align:center;white-space:nowrap}
+    .product-prices.single{max-width:none}
+    @media(max-width:760px){.product-prices{gap:5px;max-width:80%}.price-option{min-width:58px;padding:6px 7px}.price-option strong{font-size:17px}.price-option small{font-size:7px}}
     .product-price{font:23px var(--display);color:var(--orange);white-space:nowrap}
     .product-name{font-size:16px;font-weight:900;line-height:1.22;margin:16px 0 7px}
     .product-description{font-size:10px;line-height:1.55;color:#a8a095;max-width:330px}
@@ -1007,11 +1013,15 @@
       categoryButtons.forEach(button => button.classList.toggle('active', button.dataset.category === category));
       catalogTitle.innerHTML = data.title;
       catalogSubtitle.textContent = data.subtitle;
-      productGrid.innerHTML = data.items.map(item => `
+      productGrid.innerHTML = data.items.map(item => {
+        const prices = String(item.price).split(' / ');
+        const labels = prices.length === 3 ? ['Seul','Avec frites','Menu'] : prices.length === 2 ? ['Seul','Menu'] : ['Prix'];
+        const priceBoxes = prices.map((price,index) => `<span class="price-option"><strong>${price}</strong><small>${labels[index]}</small></span>`).join('');
+        return `
         <article class="product-card">
           <div class="product-top">
             <span class="product-icon" aria-hidden="true">${item.icon}</span>
-            <span class="product-price">${item.price}</span>
+            <div class="product-prices ${prices.length===1?'single':''}">${priceBoxes}</div>
           </div>
           <div>
             <h3 class="product-name">${item.name}</h3>
@@ -1019,7 +1029,8 @@
             <span class="product-tag">${item.tag}</span>
           </div>
           <a class="product-order" href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener noreferrer" aria-label="Commander ${item.name} sur Uber Eats">Commander <span aria-hidden="true">↗</span></a>
-        </article>`).join('');
+        </article>`;
+      }).join('');
     }
 
     function updateNavigation(page) {
