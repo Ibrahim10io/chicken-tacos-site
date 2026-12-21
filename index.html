@@ -299,8 +299,9 @@ body.page-transitioning .navlinks a,body.page-transitioning .order-top{pointer-e
 .cp-back:hover,.cp-close:hover{transform:translateY(-2px)}
 .cp-title{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,4vw,46px);line-height:.95;text-transform:uppercase;text-shadow:0 6px 0 #00000018;flex:1;text-align:center}
 .cp-layout{position:relative;z-index:2;display:grid;grid-template-columns:1fr 308px;gap:10px;height:calc(100dvh - 84px);padding:6px clamp(16px,3vw,40px) 18px}
-.cp-main{display:flex;flex-direction:column;min-width:0}
-.cp-stage{position:relative;flex:1;min-height:0;display:grid;place-items:center}
+.cp-main{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%}
+.cp-stage{position:relative;flex:1 1 0;min-height:0;width:100%;display:grid;place-items:center}
+.cp-guide,.cp-steps,.cp-tray{flex:0 0 auto}
 .cp-pile{position:relative;width:min(42vh,460px);aspect-ratio:1;max-width:92%}
 .cp-pile .cp-base{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 34px 34px #30140966)}
 .cp-placed{position:absolute;left:50%;top:50%;object-fit:contain;filter:drop-shadow(0 12px 12px #30140955);cursor:pointer;animation:cpDrop .55s cubic-bezier(.2,1.6,.3,1) both}
@@ -378,8 +379,8 @@ body.page-transitioning .navlinks a,body.page-transitioning .order-top{pointer-e
  .cp-layout{grid-template-columns:1fr;height:calc(100dvh - 76px);padding-bottom:10px}
  .cp-title{font-size:24px}
  .cp-pile{width:min(25vh,300px)}
- .cp-tray{gap:8px}.cp-guide{font-size:13px;padding:8px 12px}.cp-step{padding:7px 12px;font-size:11px}
- .cp-ing{flex:1 1 72px;max-width:104px;padding:8px 4px 7px}.cp-ing img{width:min(50px,100%);height:44px}.cp-ing span{font-size:11px}
+ .cp-tray{gap:7px;padding:4px 2px 8px}.cp-guide{font-size:12.5px;padding:7px 11px;margin-bottom:6px}.cp-steps{padding:2px 0 7px}.cp-step{padding:6px 11px;font-size:11px}
+ .cp-ing{flex:1 1 72px;max-width:104px;padding:7px 4px 6px}.cp-ing img{width:min(46px,100%);height:38px}.cp-ing span{font-size:10.5px}
  .cp-ticket{position:fixed;left:12px;right:12px;bottom:12px;z-index:95;transform:none;max-height:62dvh;transition:transform .45s cubic-bezier(.2,1.2,.3,1)}
  .cp-ticket.closed{transform:translateY(calc(100% - 64px))}
  #composer.wrapped .cp-ticket{max-height:84dvh}
@@ -748,10 +749,12 @@ document.body.appendChild(ov);
 const $=id=>document.getElementById(id);
 let prod=null,placed=[],removedIncluded=[],step=0,uid=0;
 const pile=$('cpPile'),stage=$('cpStage');
+function fitPile(){const r=stage.getBoundingClientRect();if(r.height<40)return;const cap=innerWidth<=860?300:460;const vhCap=innerHeight*(innerWidth<=860?.25:innerWidth<=1150?.33:.42);pile.style.width=Math.max(90,Math.min(r.width*.92,r.height,cap,vhCap))+'px'}
+addEventListener('resize',()=>requestAnimationFrame(fitPile));
 
 function meatCount(){return placed.filter(p=>p.cat==='viande'&&!p.included).length}
 function extraCount(){return placed.filter(p=>!p.included&&EXTRAS.some(e=>e[0]===p.key)).length}
-function renderGuide(){$('cpGuide').innerHTML=STEPS[step].guide()}
+function renderGuide(){$('cpGuide').innerHTML=STEPS[step].guide();requestAnimationFrame(fitPile)}
 function renderSteps(){
  $('cpSteps').innerHTML=STEPS.map((st,i)=>{
   const done=placed.some(p=>p.cat===st.cat&&!p.included);
@@ -887,7 +890,7 @@ function openComposer(p){
  $('cpFinish').textContent=p.type==='bowl'?'Terminer':'Emballer';
  $('cpTicket').classList.toggle('closed',innerWidth<860);
  renderSteps();renderTray();renderTicket();renderGuide();
- ov.scrollTop=0;ov.classList.add('open');
+ ov.scrollTop=0;ov.classList.add('open');requestAnimationFrame(fitPile);
  (p.included||[]).forEach(([k,n],i)=>setTimeout(()=>addPlaced(k,0,0,true,n),350+i*260));
 }
 function closeComposer(){ov.classList.remove('open','wrapped')}
