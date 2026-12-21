@@ -604,7 +604,7 @@ hero.classList.remove('wheel-jump');hero.classList.add('wheel-in');word.classLis
 stage.style.setProperty('--swipe-x','0px');stage.style.setProperty('--wheel-rot','0deg');stage.style.setProperty('--wheel-scale','1');word.style.translate='0 0';word.style.rotate='0deg';offerFx.style.transform='translateX(0)';
 setTimeout(()=>{hero.classList.remove('wheel-in');busy=false},500)},310);return true;
 }
-function restart(){clearInterval(timer);timer=setInterval(()=>go(index+1),4000)}
+function restart(){clearInterval(timer);timer=setInterval(()=>go(index+1),7000)}
 document.getElementById('nextSlide').addEventListener('click',()=>{go(index+1);restart()});document.getElementById('prevSlide').addEventListener('click',()=>{go(index-1);restart()});bars.forEach((b,i)=>b.addEventListener('click',()=>{go(i);restart()}));
 document.addEventListener('keydown',e=>{if(document.body.dataset.view&&document.body.dataset.view!=='accueil')return;if(e.key==='ArrowRight'){go(index+1);restart()}if(e.key==='ArrowLeft'){go(index-1);restart()}});
 /* Swipe tactile (mobile) : le burger suit le doigt, seuil 50 px, tap et boutons intacts */
@@ -1113,4 +1113,16 @@ $('ctTrackForm').addEventListener('submit',async e=>{
 render();
 })();
 </script>
+<style>
+/* Rythme lent comme la video : cycle 6s, pause ferme, ouverture lente, pause ouvert, fermeture douce complete */
+@keyframes sliceLoop2{0%,18%{transform:translateY(var(--cy,0%)) rotate(0)}45%{transform:translateY(calc(var(--sy)*1.35)) rotate(calc(var(--sr)*1.2))}55%{transform:translateY(calc(var(--sy)*1.22)) rotate(calc(var(--sr)*-.7))}63%{transform:translateY(calc(var(--sy)*1.32)) rotate(calc(var(--sr)*1.05))}88%,100%{transform:translateY(var(--cy,0%)) rotate(0)}}
+@keyframes slicesPulse2{0%,18%{transform:translate(-50%,-50%) scale(1.12)}45%{transform:translate(-50%,-50%) scale(1)}55%{transform:translate(-50%,-50%) scale(1.015)}63%{transform:translate(-50%,-50%) scale(1.005)}88%,100%{transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes productBounce{0%,18%{transform:translateY(12px) rotate(-2.2deg) scale(1)}45%{transform:translateY(-24px) rotate(2.2deg) scale(1.04)}55%{transform:translateY(-16px) rotate(-1.2deg) scale(1.02)}63%{transform:translateY(-20px) rotate(1.5deg) scale(1.03)}88%,100%{transform:translateY(12px) rotate(-2.2deg) scale(1)}}
+.hero .product-slice{animation:sliceLoop2 6s cubic-bezier(.45,.05,.35,1) var(--d,0s) infinite!important}
+.hero .product-slices{animation:slicesPulse2 6s ease-in-out infinite!important}
+.hero .product-wrap{animation:productBounce 6s ease-in-out infinite!important}
+.hero .product-shadow{animation:shadowPulse 6s ease-in-out infinite alternate!important}
+.hero.burst .product-slice{animation:sliceBurst2 1.8s cubic-bezier(.2,1.5,.3,1) both!important}
+@media(max-width:680px){.hero .product-slices{scale:.86}}
+</style>
 </body></html>
