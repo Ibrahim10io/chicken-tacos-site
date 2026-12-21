@@ -972,8 +972,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);
 </script>
 <style>
 .top-actions{justify-self:end;display:flex;align-items:center;gap:12px}
-#ctCartBtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:264px;background:linear-gradient(180deg,#ffa04d,#f36a24 55%,#d94f16);color:#fff;border:5px solid #1b1511;outline:3px solid #fff8ed;outline-offset:2px;border-radius:999px;padding:15px 30px;font:900 17px 'DM Sans',Arial,sans-serif;letter-spacing:.02em;text-shadow:0 1px 2px #7a2b00aa;box-shadow:0 18px 38px #30140988,0 6px 0 #1b1511,inset 0 2px 0 #ffffffaa,inset 0 -3px 0 #00000033;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s}
-#ctCartBtn:hover{transform:translateY(-2px);box-shadow:0 22px 44px #30140999,0 7px 0 #1b1511,inset 0 2px 0 #ffffffaa,inset 0 -3px 0 #00000033}
+#ctCartBtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:264px;background:linear-gradient(180deg,#ffa04d,#f36a24 55%,#d94f16);color:#fff;border:0;outline:none;border-radius:999px;padding:15px 30px;font:900 17px 'DM Sans',Arial,sans-serif;letter-spacing:.02em;text-shadow:0 1px 2px #7a2b00aa;box-shadow:0 18px 42px #30140977,inset 0 2px 0 #ffffffaa,inset 0 -3px 0 #00000022;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+#ctCartBtn:hover{transform:translateY(-2px);box-shadow:0 24px 50px #30140988,inset 0 2px 0 #ffffffaa,inset 0 -3px 0 #00000033}
 #ctCartBtn b{background:#1b1511;color:#ffc53d;border-radius:999px;padding:2px 10px}
 #ctBtnTotal{font-weight:900}
 #ctCart{position:fixed;inset:0;z-index:130;background:#1b151199;display:none;align-items:flex-end;justify-content:center}
@@ -997,11 +997,11 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);
 .ct-err{color:#b3261e;font-weight:800}
 @media(max-width:680px){.topbar{display:flex!important;flex-wrap:wrap;align-items:center;row-gap:8px}.brand{order:1}.top-actions{display:contents}.order-top{order:2;margin-left:auto;padding:11px 16px!important}#ctCartBtn{order:3;flex:1 1 100%;min-width:0;padding:13px 18px;font-size:15px}.swipe-hint{bottom:170px!important}}
 
-/* Je le veux : contour bien marque, couleur assortie au fond du burger (demande Ibrahim) */
-.hero-info .cta{background:linear-gradient(180deg,color-mix(in srgb,var(--slide-color,#f36a24) 72%,#fff8ed),color-mix(in srgb,var(--slide-color,#f36a24) 62%,#1b1511))!important;color:#fff8ed!important;border:5px solid #fff8ed!important;outline:4px solid #1b1511;outline-offset:2px;border-radius:999px;padding:20px 42px;font-size:18px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;text-shadow:0 2px 3px #00000088;box-shadow:0 20px 42px #30140988,0 7px 0 #1b1511,0 0 0 9px color-mix(in srgb,var(--slide-color,#f36a24) 55%,transparent),inset 0 2px 0 #ffffffaa,inset 0 -3px 0 #00000033!important;animation:jeLeVeuxPulse 1.6s ease-in-out infinite;transition:background .6s,transform .2s,box-shadow .2s}
-.hero-info .cta:hover{background:#fff8ed!important;color:color-mix(in srgb,var(--slide-color,#f36a24) 62%,#1b1511)!important;border-color:#1b1511!important;outline-color:#fff8ed;transform:translateY(-3px) scale(1.04);box-shadow:0 26px 48px #30140999,0 8px 0 #1b1511,inset 0 2px 0 #ffffffaa!important}
+/* Je le veux : aucun contour, couleur assortie au fond du burger (demande Ibrahim) */
+.hero-info .cta{background:linear-gradient(180deg,color-mix(in srgb,var(--slide-color,#f36a24) 72%,#fff8ed),color-mix(in srgb,var(--slide-color,#f36a24) 62%,#1b1511))!important;color:#fff8ed!important;border:0!important;outline:none;border-radius:999px;padding:20px 42px;font-size:18px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;text-shadow:0 2px 3px #00000088;box-shadow:0 22px 48px #30140977,inset 0 2px 0 #ffffffaa,inset 0 -3px 0 #00000022!important;animation:jeLeVeuxPulse 1.6s ease-in-out infinite;transition:background .6s,transform .2s,box-shadow .2s}
+.hero-info .cta:hover{background:#fff8ed!important;color:color-mix(in srgb,var(--slide-color,#f36a24) 62%,#1b1511)!important;border:0!important;outline:none;transform:translateY(-3px) scale(1.04);box-shadow:0 28px 54px #30140988,inset 0 2px 0 #ffffffaa!important}
 @keyframes jeLeVeuxPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-@media(max-width:680px){.hero-info .cta{padding:17px 32px;font-size:16px;border-width:4px!important;outline-width:3px}#ctCartBtn{border-width:4px;outline-width:2px;padding:14px 18px;font-size:16px}}
+@media(max-width:680px){.hero-info .cta{padding:17px 32px;font-size:16px}#ctCartBtn{padding:14px 18px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.hero-info .cta{animation:jeLeVeuxPulse 1.6s ease-in-out infinite!important}}
 </style>
 <div id="ctCart" role="dialog" aria-label="Panier et commande"><div class="ct-panel">
