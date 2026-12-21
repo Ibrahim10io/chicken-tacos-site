@@ -986,7 +986,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);
 .ct-qty{display:flex;align-items:center;gap:6px}.ct-qty button{width:32px;height:32px;border-radius:999px;border:2px solid #1b1511;background:#fff;font-weight:900;cursor:pointer}
 .ct-total{display:flex;justify-content:space-between;font:900 20px 'DM Sans',Arial,sans-serif;padding:14px 0}
 .ct-note{background:#fff3cf;border:2px dashed #b3541e;border-radius:14px;padding:10px 12px;font-size:13px}
-.ct-form{display:grid;gap:10px;margin-top:14px}.ct-form label{font-weight:900;font-size:13px}
+.ct-form{display:grid;gap:10px;margin-top:14px}.ct-form label{font-weight:900;font-size:13px}.ct-mode{border:0;padding:0;margin:2px 0}.ct-mode legend{font-weight:900;font-size:13px;margin-bottom:8px}.ct-mode-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ct-mode-options label{display:block;cursor:pointer}.ct-mode-options input{position:absolute;opacity:0;pointer-events:none}.ct-mode-options span{display:flex;align-items:center;justify-content:center;min-height:58px;padding:14px 10px;border-radius:999px;background:#fff;color:#1b1511;font-size:16px;font-weight:900;box-shadow:0 10px 24px #30140922;transition:background .2s,color .2s,transform .2s}.ct-mode-options input:checked+span{background:#f36a24;color:#fff;box-shadow:0 14px 30px #b3541e55}.ct-mode-options input:focus-visible+span{outline:3px solid #1b1511;outline-offset:2px}
 .ct-form input,.ct-form textarea{width:100%;box-sizing:border-box;padding:13px;border:2px solid #1b151133;border-radius:14px;font:inherit;background:#fff}
 .ct-send{background:#f36a24;color:#fff;border:3px solid #1b1511;border-radius:999px;padding:16px;font:900 16px 'DM Sans',Arial,sans-serif;cursor:pointer;width:100%}
 .ct-send:disabled{opacity:.55}
@@ -1039,13 +1039,14 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);
 </style>
 <div id="ctCart" role="dialog" aria-label="Panier et commande"><div class="ct-panel">
 <button class="ct-close" id="ctClose" aria-label="Fermer">✕</button>
-<div id="ctMain"><h2>Mon panier</h2><p>Retrait sur place, paiement au comptoir. Aucun paiement en ligne.</p>
+<div id="ctMain"><h2>Mon panier</h2><p>Sur place ou à emporter, paiement au comptoir. Aucun paiement en ligne.</p>
 <div id="ctLines"></div><div class="ct-total"><span>Total</span><span id="ctTotal">0,00 €</span></div>
 <p class="ct-note" id="ctSuppNote" hidden>Supplément(s) à confirmer au comptoir : ils ne sont pas compris dans le total.</p>
 <form class="ct-form" id="ctForm">
 <label>Nom<input id="ctNom" required maxlength="80" autocomplete="name" placeholder="Ton nom"></label>
 <label>Téléphone<input id="ctTel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 00"></label>
-<label>Heure de retrait<input id="ctRetrait" type="time"></label>
+<fieldset class="ct-mode"><legend>Sur place ou à emporter ?</legend><div class="ct-mode-options"><label><input type="radio" name="ctMode" value="Sur place" required><span>Sur place</span></label><label><input type="radio" name="ctMode" value="À emporter" required><span>À emporter</span></label></div></fieldset>
+<label>Heure souhaitée<input id="ctRetrait" type="time"></label>
 <label>Remarque<textarea id="ctNote" rows="2" maxlength="300" placeholder="Sans oignons, bien cuit…"></textarea></label>
 <p class="ct-err" id="ctErr" role="alert"></p>
 <button class="ct-send" id="ctSend" type="submit">Envoyer ma commande</button>
@@ -1115,11 +1116,14 @@ $('ctForm').addEventListener('submit',async e=>{
  const err=$('ctErr'); err.textContent='';
  if(!cart.length){err.textContent='Ton panier est vide.';return}
  const nom=$('ctNom').value.trim(), tel=$('ctTel').value.trim();
+ const modeEl=document.querySelector('input[name="ctMode"]:checked');
+ if(!modeEl){err.textContent='Choisis sur place ou à emporter.';return}
+ const mode=modeEl.value, heure=$('ctRetrait').value||'';
  if(nom.length<2||tel.replace(/\D/g,'').length<6){err.textContent='Nom et téléphone valides requis.';return}
  const btn=$('ctSend'); btn.disabled=true; btn.textContent='Envoi…';
  try{
   const r=await fetch(SB+'/rest/v1/rpc/creer_commande',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},
-   body:JSON.stringify({p_client_nom:nom,p_client_tel:tel,p_retrait:$('ctRetrait').value||'',p_note:$('ctNote').value.trim(),
+   body:JSON.stringify({p_client_nom:nom,p_client_tel:tel,p_retrait:mode+(heure?' · '+heure:''),p_note:$('ctNote').value.trim(),
     p_articles:cart.map(i=>({nom:i.nom,quantite:i.qte,prix:i.prix,detail:i.detail||''})),p_total:+total().toFixed(2)})});
   if(!r.ok)throw new Error('HTTP '+r.status);
   const rows=await r.json(), o=Array.isArray(rows)?rows[0]:rows;
@@ -1127,7 +1131,7 @@ $('ctForm').addEventListener('submit',async e=>{
   cart=[];save();render();
   $('ctMain').hidden=true;
   $('ctDone').hidden=false;
-  $('ctDone').innerHTML='<div class="ct-ok"><h2>Commande envoyée !</h2><div class="big">'+(o.numero||'')+'</div><p>Code de suivi : <b>'+(o.code_suivi||'')+'</b></p><p>Total à payer au comptoir : <b>'+eur(+o.total||0)+'</b>'+(supp?'<br>Supplément(s) à confirmer au comptoir, non compris dans le total.':'')+'</p><p>Retrait sur place : 48 avenue de Gameville, 31650 Saint-Orens-de-Gameville.<br>On te confirme par téléphone si besoin.</p><button class="ct-send" onclick="document.getElementById(\'ctCart\').classList.remove(\'open\')">Fermer</button></div>';
+  $('ctDone').innerHTML='<div class="ct-ok"><h2>Commande envoyée !</h2><div class="big">'+(o.numero||'')+'</div><p>Code de suivi : <b>'+(o.code_suivi||'')+'</b></p><p>Total à payer au comptoir : <b>'+eur(+o.total||0)+'</b>'+(supp?'<br>Supplément(s) à confirmer au comptoir, non compris dans le total.':'')+'</p><p><b>'+mode+(heure?' · '+heure:'')+'</b><br>48 avenue de Gameville, 31650 Saint-Orens-de-Gameville.<br>On te confirme par téléphone si besoin.</p><button class="ct-send" onclick="document.getElementById(\'ctCart\').classList.remove(\'open\')">Fermer</button></div>';
  }catch(ex){err.textContent='Envoi impossible pour le moment. Appelle-nous au 05 81 97 69 15, ton panier est conservé.'}
  btn.disabled=false; btn.textContent='Envoyer ma commande';
 });
@@ -1177,15 +1181,15 @@ render();
 /* Panier logo qui se deroule + prix admin synchronises */
 #ctCartBtn{position:relative!important;width:62px;min-width:62px!important;height:58px;padding:7px!important;justify-content:flex-start!important;gap:0!important;overflow:visible;border-radius:999px!important;background:#fff!important;color:#1b1511!important;border:0!important;outline:none!important;box-shadow:0 18px 42px #30140955,inset 0 -3px 0 #00000014!important;transition:width .58s cubic-bezier(.22,.9,.24,1),transform .25s,box-shadow .25s!important}
 #ctCartBtn:hover{transform:translateY(-2px);box-shadow:0 24px 50px #30140966,inset 0 -3px 0 #0000001a!important}
-#ctCartBtn.ct-expanded{width:276px}
+#ctCartBtn.ct-expanded{width:322px;padding-right:42px!important}
 .ct-cart-logo{flex:0 0 48px;width:48px;height:44px;display:grid;place-items:center;border-radius:999px;background:#fff8ed;transition:transform .58s cubic-bezier(.22,.9,.24,1)}
 .ct-cart-logo svg{width:36px;height:36px;display:block}
 #ctCartBtn.ct-expanded .ct-cart-logo{transform:rotate(-7deg) scale(1.05)}
 .ct-cart-roll{display:flex;align-items:center;gap:9px;white-space:nowrap;overflow:hidden;max-width:0;opacity:0;transform:translateX(-14px);transition:max-width .58s cubic-bezier(.22,.9,.24,1),opacity .3s ease .08s,transform .58s cubic-bezier(.22,.9,.24,1);font:900 16px 'DM Sans',Arial,sans-serif}
-#ctCartBtn.ct-expanded .ct-cart-roll{max-width:214px;opacity:1;transform:translateX(4px)}
+#ctCartBtn.ct-expanded .ct-cart-roll{max-width:252px;opacity:1;transform:translateX(4px)}
 #ctBtnTotal{color:#d94f16;font-weight:900}
 .ct-cart-open{background:#f36a24;color:#fff;border-radius:999px;padding:7px 12px;font-size:13px}
-#ctCartBtn #ctCount{position:absolute;top:-7px;right:-5px;z-index:2;min-width:27px;height:27px;display:grid;place-items:center;padding:0 7px;background:#f36a24!important;color:#fff!important;border-radius:999px;font-size:14px;box-shadow:0 8px 18px #30140955}
+#ctCartBtn #ctCount{position:absolute;top:-10px;right:8px;z-index:2;min-width:27px;height:27px;display:grid;place-items:center;padding:0 7px;background:#f36a24!important;color:#fff!important;border-radius:999px;font-size:14px;box-shadow:0 8px 18px #30140955}
 #ctCart.open .ct-panel{animation:ctPanelUp .48s cubic-bezier(.22,.9,.24,1) both}
 @keyframes ctPanelUp{from{transform:translateY(54px);opacity:.35}to{transform:translateY(0);opacity:1}}
 .ct-unavailable-card{opacity:.58;filter:saturate(.45)}
@@ -1194,7 +1198,7 @@ render();
 .hero-info .cta.ct-cta-unavailable{opacity:.55;pointer-events:none;filter:saturate(.4)}
 @media(max-width:680px){
  #ctCartBtn{order:3!important;flex:0 0 auto!important;margin-left:auto!important;margin-top:8px!important;width:60px;min-width:60px!important;height:56px}
- #ctCartBtn.ct-expanded{width:min(276px,calc(100vw - 28px))}
+ #ctCartBtn.ct-expanded{width:min(322px,calc(100vw - 28px))}
  .ct-cart-logo{flex-basis:46px;width:46px;height:42px}
  .swipe-hint{top:150px!important}
 }
@@ -1303,7 +1307,7 @@ new MutationObserver(()=>{applyCompose();applyComposer()}).observe(document.body
 // Panier logo : premier clic deroule, deuxieme clic ouvre le panneau, puis replie
 const cartBtn=document.getElementById('ctCartBtn');let collapseTimer=null;
 function collapse(){if(cartBtn){cartBtn.classList.remove('ct-expanded');cartBtn.setAttribute('aria-expanded','false')}clearTimeout(collapseTimer)}
-function expand(){if(!cartBtn)return;cartBtn.classList.add('ct-expanded');cartBtn.setAttribute('aria-expanded','true');clearTimeout(collapseTimer);collapseTimer=setTimeout(()=>{if(!document.getElementById('ctCart').classList.contains('open'))collapse()},4500)}
+function expand(){if(!cartBtn)return;cartBtn.classList.add('ct-expanded');cartBtn.setAttribute('aria-expanded','true');clearTimeout(collapseTimer)}
 if(cartBtn)cartBtn.addEventListener('click',e=>{
  if(!cartBtn.classList.contains('ct-expanded')){e.preventDefault();e.stopPropagation();expand()}
  else{clearTimeout(collapseTimer);setTimeout(()=>{if(!document.getElementById('ctCart').classList.contains('open'))collapse()},600)}
