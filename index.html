@@ -529,7 +529,7 @@ body.page-transitioning .navlinks a.view-current,body.page-transitioning .navlin
 <div class="menu-category" id="tacos"><div class="category-heading"><h2>TACOS</h2><span>01 / LES INCONTOURNABLES</span></div><div class="menu-grid">
 <article class="menu-card"><h3>Une viande</h3><p>Une viande au choix parmi notre sélection.</p><div class="prices"><span class="price"><strong>8 €</strong><small>Seul</small></span><span class="price"><strong>9 €</strong><small>Avec frites</small></span><span class="price"><strong>10,50 €</strong><small>Frites + boisson</small></span></div></article>
 <article class="menu-card"><h3>Deux viandes</h3><p>Deux viandes au choix parmi notre sélection.</p><div class="prices"><span class="price"><strong>10 €</strong><small>Seul</small></span><span class="price"><strong>11 €</strong><small>Avec frites</small></span><span class="price"><strong>12,50 €</strong><small>Frites + boisson</small></span></div></article>
-<article class="menu-card"><h3>Viandes au choix</h3><p>Shawarma, kefta, poulet mariné, tenders, steak, cordon bleu, chicken tikka, merguez, falafel (végétarien).</p></article></div></div>
+<article class="menu-card"><h3>Viandes au choix</h3><p>Kebab, kefta, poulet mariné, tenders, steak, cordon bleu, chicken tikka, merguez, falafel (végétarien).</p></article></div></div>
 <div class="menu-category" id="sandwichs"><div class="category-heading"><h2>SANDWICHS</h2><span>02 / À EMPORTER</span></div><div class="menu-grid">
 <article class="menu-card"><h3>Pain long</h3><div class="prices"><span class="price"><strong>7,50 €</strong><small>Seul</small></span><span class="price"><strong>8,50 €</strong><small>Avec frites</small></span><span class="price"><strong>10 €</strong><small>Frites + boisson</small></span></div></article>
 <article class="menu-card"><h3>Galette</h3><div class="prices"><span class="price"><strong>7 €</strong><small>Seul</small></span><span class="price"><strong>8 €</strong><small>Avec frites</small></span><span class="price"><strong>9 €</strong><small>Frites + boisson</small></span></div></article>
@@ -704,8 +704,8 @@ Object.entries(conf).forEach(([id,c])=>{
 (()=>{ // Configurateur Compose : compositions réelles de la carte Chicken Tacos
 const C=window.CT_COMPOSER||{}, S=window.CT_SPRITES||{};
 const img=k=>C[k]||S[k]||'';
-// Viandes au choix — liste exacte de la carte (rubrique Tacos) : Shawarma, kefta, poulet mariné, tenders, steak, cordon bleu, chicken tikka, merguez, falafel (végétarien).
-const VIANDES=[['shawarma','Shawarma','poulet'],['kefta','Kefta','steak'],['pouletmarine','Poulet mariné','poulet'],['tenders','Tenders','tenders'],['steakv','Steak','steak'],['cordonbleu','Cordon bleu','tenders'],['chickentikka','Chicken tikka','poulet'],['merguez','Merguez','steak'],['falafel','Falafel (végétarien)','tenders']];
+// Viandes au choix — liste exacte de la carte (rubrique Tacos) : Kebab, kefta, poulet mariné, tenders, steak, cordon bleu, chicken tikka, merguez, falafel (végétarien).
+const VIANDES=[['kebab','Kebab','poulet'],['kefta','Kefta','steak'],['pouletmarine','Poulet mariné','poulet'],['tenders','Tenders','tenders'],['steakv','Steak','steak'],['cordonbleu','Cordon bleu','tenders'],['chickentikka','Chicken tikka','poulet'],['merguez','Merguez','steak'],['falafel','Falafel (végétarien)','tenders']];
 // Bowls — carte + flyer Crousty Bowls : tenders, poulet curry ou tikka massala, cordon bleu, steak mariné maison ; riz, oignons frits, sauce crousty.
 const BOWL_VIANDES=[['tenders','Tenders','tenders'],['pouletcurry','Poulet curry','poulet'],['poulettikka','Poulet tikka massala','poulet'],['cordonbleu','Cordon bleu','tenders'],['steakmaison','Steak mariné maison','steak']];
 const GARNITURE=[['saladeem','Salade','saladeem'],['tomatedes','Tomate','tomatedes'],['oignons','Oignons','oignons'],['cornichons','Cornichons','cornichons'],['fritespile','Frites','fritespile']];
