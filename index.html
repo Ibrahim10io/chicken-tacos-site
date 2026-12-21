@@ -1003,6 +1003,39 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);
 @keyframes jeLeVeuxPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @media(max-width:680px){.hero-info .cta{padding:17px 32px;font-size:16px}#ctCartBtn{padding:14px 18px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.hero-info .cta{animation:jeLeVeuxPulse 1.6s ease-in-out infinite!important}}
+/* Passe beaute mobile (demande Ibrahim : mobile 100 fois plus beau) */
+@media(max-width:680px){
+ .topbar{padding:10px 14px 8px!important;background:linear-gradient(180deg,#00000038,transparent)}
+ .brand{font-size:12px!important;letter-spacing:.06em}
+ .order-top{box-shadow:0 12px 28px #30140955!important;border:0!important;font-size:13px}
+ #ctCartBtn{min-height:54px;border-radius:999px;box-shadow:0 16px 36px #30140966,inset 0 2px 0 #ffffffaa}
+ .hero{min-height:100svh}
+ .hero-word{top:34%!important}
+ .burger-stage{top:37%!important}
+ .hero-info{left:18px!important;right:18px;bottom:96px!important;max-width:none!important}
+ .hero-info h2{font-size:34px!important;line-height:.92;text-shadow:0 4px 18px #00000044}
+ .hero-info p{font-size:12.5px!important;max-width:230px}
+ .hero-info .cta{min-height:58px;min-width:210px;justify-content:center}
+ .hero-details{right:18px!important;bottom:262px!important;width:auto!important}
+ .hero-price{font-size:34px!important;padding:5px 18px!important}
+ .swipe-hint{bottom:auto!important;top:132px!important;font-size:10px!important;padding:6px 12px!important;background:#1b151155!important;border:0!important}
+ .progress{bottom:86px!important;left:18px!important}
+ .section{padding:148px 16px 110px!important}
+ .section-title{font-size:64px!important;line-height:.9}
+ .section-intro{font-size:14px!important;line-height:1.55}
+ .menu-card{border-radius:26px!important;padding:22px 18px!important;box-shadow:0 20px 44px #00000044!important}
+ .ct-add{min-height:48px;padding:12px 18px!important;font-size:14px;border-radius:999px}
+ .compose-hero{border-radius:28px!important;padding:28px 18px 24px!important}
+ .cp-head{padding:14px 12px 0!important;gap:8px!important}
+ .cp-title{font-size:22px!important;line-height:1!important}
+ .cp-back,.cp-close{min-height:46px;border:0!important;box-shadow:0 12px 26px #30140955}
+ .ct-panel{border-radius:28px 28px 0 0;padding:24px 18px 30px}
+ .ct-line{gap:6px}.ct-line b{white-space:nowrap;font-size:14px}
+ .ct-qty button{width:36px;height:36px}
+ .ct-form input,.ct-form textarea{min-height:52px;font-size:16px;border-radius:16px}
+ .ct-send{border:0!important;min-height:60px;font-size:17px;box-shadow:0 18px 38px #b3541e66,inset 0 2px 0 #ffffff88}
+ .glass-nav,.bottom-nav{backdrop-filter:blur(18px) saturate(1.4)}
+}
 </style>
 <div id="ctCart" role="dialog" aria-label="Panier et commande"><div class="ct-panel">
 <button class="ct-close" id="ctClose" aria-label="Fermer">✕</button>
