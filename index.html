@@ -465,6 +465,36 @@ body.page-transitioning .navlinks a,body.page-transitioning .order-top{pointer-e
  .hero-word.enter{animation:wordIn .55s var(--ease) both!important}
 }
 </style>
+<style>
+/* Barre de navigation verre : pilule active liquide qui glisse et rebondit d'un onglet a l'autre */
+.topbar{z-index:90!important}
+.navlinks{position:relative;gap:2px;padding:6px;border-radius:999px;background:rgba(23,16,12,.44);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.38);box-shadow:0 18px 40px rgba(30,12,4,.35),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12)}
+.navlinks .nav-glass-pill{position:absolute;z-index:0;left:6px;top:6px;width:80px;height:calc(100% - 12px);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,244,230,.88));border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 24px rgba(30,12,4,.35),inset 0 1px 0 #fff,inset 0 -8px 14px rgba(243,106,36,.22);pointer-events:none;will-change:left,width,transform}
+.navlinks a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;color:#fff;opacity:.92;transition:color .3s ease,opacity .25s ease,transform .3s cubic-bezier(.2,1.6,.3,1)}
+.navlinks a svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,1.8,.3,1)}
+.navlinks a:hover{opacity:1}
+.navlinks a:hover svg{transform:translateY(-2px) scale(1.12)}
+.navlinks a.view-current,.navlinks a.nav-target{background:transparent!important;color:#1b1511;opacity:1}
+.navlinks.nav-moving a.view-current:not(.nav-target){color:#fff;opacity:.92}
+.navlinks a.view-current svg,.navlinks a.nav-target svg{transform:translateY(-1px) scale(1.18)}
+.navlinks a.nav-pop{animation:navTabPop .55s cubic-bezier(.2,1.7,.3,1)}
+@keyframes navTabPop{0%{transform:scale(.92)}45%{transform:scale(1.09) translateY(-2px)}75%{transform:scale(.98)}100%{transform:scale(1)}}
+body.page-transitioning .navlinks a{opacity:.92}
+body.page-transitioning .navlinks a.view-current,body.page-transitioning .navlinks a.nav-target{opacity:1}
+@media(max-width:680px){
+ .navlinks{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;width:auto;gap:2px;padding:6px;background:rgba(23,16,12,.55)}
+ .navlinks a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:7px 2px 6px;font-size:9.5px;line-height:1.05;text-align:center}
+ .navlinks a svg{width:18px;height:18px}
+ .navlinks .nav-glass-pill{background:linear-gradient(180deg,#ff8a3d,#f36a24);border-color:rgba(255,255,255,.65);box-shadow:0 10px 24px rgba(243,106,36,.5),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 14px rgba(120,40,0,.25)}
+ .navlinks a.view-current,.navlinks a.nav-target{color:#fff}
+ .swipe-hint{bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){
+ .navlinks a{transition:color .3s ease,opacity .25s ease,transform .3s cubic-bezier(.2,1.6,.3,1)!important}
+ .navlinks a svg{transition:transform .35s cubic-bezier(.2,1.8,.3,1)!important}
+ .navlinks a.nav-pop{animation:navTabPop .55s cubic-bezier(.2,1.7,.3,1)!important}
+}
+</style>
 </head>
 <body>
 <header class="topbar"><a class="brand" href="#accueil"><span class="brand-logo" role="img" aria-label="Logo Chicken Tacos"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><path id="ctArcTop" d="M38,100 A62,62 0 0 1 162,100"/><path id="ctArcBottom" d="M10,74 A90,90 0 0 0 190,74"/></defs><circle cx="100" cy="100" r="97" fill="#101010"/><circle cx="100" cy="100" r="96" fill="none" stroke="#2a2a2a" stroke-width="2"/><path d="M15,70 A90,90 0 0 1 185,70" fill="none" stroke="#a8d93a" stroke-width="6" stroke-linecap="round"/><path d="M15,130 A90,90 0 0 0 185,130" fill="none" stroke="#a8d93a" stroke-width="6" stroke-linecap="round"/><text font-family="Anton,Impact,sans-serif" font-size="21" letter-spacing="3" fill="#ffffff"><textPath href="#ctArcTop" startOffset="50%" text-anchor="middle">FAIT MAISON</textPath></text><g><ellipse cx="88" cy="52" rx="7" ry="11" fill="#e63950" transform="rotate(-18 88 52)"/><ellipse cx="99" cy="47" rx="7" ry="12" fill="#f2547a"/><ellipse cx="110" cy="52" rx="7" ry="11" fill="#e63950" transform="rotate(18 110 52)"/><path d="M84,86 C80,68 86,56 99,55 C112,56 118,68 114,86 C110,94 88,94 84,86 Z" fill="#f4f1ea"/><path d="M86,84 C90,72 94,66 99,64 C95,74 94,84 95,92 C90,92 87,89 86,84 Z" fill="#2a9d8f"/><path d="M104,64 C110,70 112,78 111,88 C107,82 104,73 104,64 Z" fill="#f4a259"/><circle cx="103" cy="68" r="3" fill="#101010"/><path d="M112,70 L126,75 L112,81 Z" fill="#f59e0b"/><path d="M104,82 C108,88 107,95 101,97 C97,93 98,86 104,82 Z" fill="#e63950"/></g><text x="100" y="122" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="31" letter-spacing="1" fill="#ffffff" textLength="174" lengthAdjust="spacingAndGlyphs">CHICKEN TACOS</text><g fill="#ffffff"><circle cx="100" cy="126" r="2.8"/><path d="M82,138 A18,10 0 0 1 118,138 Z"/><rect x="76" y="140.5" width="48" height="4" rx="2"/></g><text font-family="Anton,Impact,sans-serif" font-size="15.5" letter-spacing="3" fill="#a8d93a"><textPath href="#ctArcBottom" startOffset="50%" text-anchor="middle">SAVEURS UNIQUE</textPath></text></svg></span> CHICKEN TACOS</a><nav class="navlinks" aria-label="Navigation principale"><a href="#accueil" data-view="accueil">Accueil</a><a href="#carte" data-view="carte">La carte</a><a href="#restaurants" data-view="contact">Nos restaurants</a><a href="#braise" data-view="braise">La braise</a></nav><a class="order-top" href="#contact">Commander ↗</a></header>
@@ -877,6 +907,40 @@ $('cpFinish').addEventListener('click',()=>{
 $('cpCopy').addEventListener('click',()=>copyCompo(2));
 ['cpUber','cpDeliveroo'].forEach(id=>$(id).addEventListener('click',()=>{copyCompo(3)}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeComposer()});
+})();
+</script>
+<script>
+(()=>{ // Pilule verre liquide de la barre de navigation
+const nav=document.querySelector('.navlinks'); if(!nav)return;
+const icons={accueil:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',carte:'<path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>',contact:'<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',braise:'<path d="M12 3c1 3.2-3.4 4.8-3.4 8a3.6 3.6 0 0 0 7.2 0c0-1.4-.7-2.4-1.4-3.4 2.3 1.2 3.6 3.2 3.6 5.6A6 6 0 0 1 6 13.2C6 8.6 10.8 6.8 12 3z"/>'};
+const links=[...nav.querySelectorAll('a[data-view]')];
+links.forEach(a=>{const ic=icons[a.dataset.view]; if(ic&&!a.querySelector('svg'))a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg>')});
+const pill=document.createElement('span'); pill.className='nav-glass-pill'; pill.setAttribute('aria-hidden','true'); nav.prepend(pill);
+let cur=null,anim=null,pending=null;
+function rectOf(a){return{left:a.offsetLeft,top:a.offsetTop,width:a.offsetWidth,height:a.offsetHeight}}
+function place(a){const r=rectOf(a);pill.style.left=r.left+'px';pill.style.top=r.top+'px';pill.style.width=r.width+'px';pill.style.height=r.height+'px';cur=a}
+function moveTo(a,animate=true){
+ if(!a)return;
+ links.forEach(l=>l.classList.toggle('nav-target',l===a)); nav.classList.add('nav-moving');
+ if(!cur||cur===a||!animate){place(a);return}
+ const from=rectOf(cur),to=rectOf(a),dir=to.left>=from.left?1:-1;
+ const stretchLeft=Math.min(from.left,to.left),stretchWidth=Math.abs(to.left-from.left)+Math.max(from.width,to.width)*.72;
+ if(anim)anim.cancel();
+ place(a);
+ anim=pill.animate([
+  {left:from.left+'px',width:from.width+'px',transform:'scaleY(1)'},
+  {left:stretchLeft+'px',width:stretchWidth+'px',transform:'scaleY(.82)',offset:.42},
+  {left:(to.left+dir*7)+'px',width:(to.width*.93)+'px',transform:'scaleY(1.1)',offset:.74},
+  {left:(to.left-dir*3)+'px',width:(to.width*1.03)+'px',transform:'scaleY(.97)',offset:.88},
+  {left:to.left+'px',width:to.width+'px',transform:'scaleY(1)'}
+ ],{duration:720,easing:'cubic-bezier(.35,.85,.25,1)'});
+ a.classList.remove('nav-pop'); void a.offsetWidth; a.classList.add('nav-pop');
+}
+links.forEach(a=>a.addEventListener('click',()=>{pending=a;moveTo(a)}));
+new MutationObserver(()=>{const on=nav.querySelector('a.view-current'); if(!on)return; if(pending&&on!==pending)return; if(pending&&on===pending){pending=null;nav.classList.remove('nav-moving');links.forEach(l=>l.classList.toggle('nav-target',l===on));return} if(on!==cur)moveTo(on)}).observe(nav,{attributes:true,subtree:true,attributeFilter:['class']});
+function sync(){const on=nav.querySelector('a.view-current')||links[0]; if(anim)anim.cancel(); place(on)}
+requestAnimationFrame(sync); addEventListener('load',sync); addEventListener('resize',sync);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);
 })();
 </script>
 </body></html>
