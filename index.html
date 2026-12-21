@@ -781,7 +781,7 @@ function compoText(){
  const names=list=>{const c={};list.forEach(n=>c[n]=(c[n]||0)+1);return Object.entries(c).map(([n,q])=>(q>1?q+'× ':'')+n).join(', ')};
  const incl=[prod.baseName,...(prod.includedText||[]),...placed.filter(p=>p.included).map(p=>p.name)];
  const choix=cat=>placed.filter(p=>!p.included&&!p.supp&&p.cat===cat).map(p=>p.name);
- const supp=placed.filter(p=>p.supp||p.cat==='extra').map(p=>p.name);
+ const supp=placed.filter(p=>!p.included&&(p.supp||p.cat==='extra')).map(p=>p.name);
  const parts=[prod.title+' ('+prod.price+' seul)'];
  if(incl.length)parts.push('Inclus : '+names(incl));
  const v=choix('viande'); if(v.length)parts.push((v.length>1?'Viandes':'Viande')+' : '+names(v));
@@ -808,7 +808,7 @@ async function copyCompo(nextStep){
 }
 function renderTicket(){
  const lines=$('cpLines');
- const incl=placed.filter(p=>p.included), choix=placed.filter(p=>!p.included&&p.cat!=='extra'&&!(p.cat==='viande'&&p.supp)), supp=placed.filter(p=>p.cat==='extra'||p.supp);
+ const incl=placed.filter(p=>p.included), choix=placed.filter(p=>!p.included&&p.cat!=='extra'&&!(p.cat==='viande'&&p.supp)), supp=placed.filter(p=>!p.included&&(p.cat==='extra'||p.supp));
  let h='<div class="cp-line"><span>'+prod.title+'</span><span>'+prod.price+'</span></div>';
  h+='<div class="cp-sec">Composition incluse</div><div class="cp-line"><span>'+prod.baseName+' <small>inclus</small></span></div>';
  (prod.includedText||[]).forEach(n=>{h+='<div class="cp-line"><span>'+n+' <small>inclus</small></span></div>'});
@@ -835,6 +835,7 @@ function addPlaced(key,ox=0,oy=0,included=false,nameOverride){
    removePlaced(same.id);showMsg(dispName+' retiré');return;
   }
   if(EXTRAS.some(e=>e[0]===key)&&extraCount()>=2){showMsg('2 suppléments max');return}
+  if(meta.cat==='viande'&&prod.viandes&&meatCount()>=prod.meats){showMsg(prod.meats+' viande'+(prod.meats>1?'s':'')+' max dans ce produit');return}
  }
  if(meta.cat==='sauce'&&!included)placed.filter(p=>p.cat==='sauce').forEach(p=>removePlaced(p.id,true));
  removedIncluded=removedIncluded.filter(n=>n!==dispName);
@@ -887,6 +888,8 @@ function openComposer(p){
  prod=p;placed=[];removedIncluded=[];step=0;STEPS=stepsFor(p);
  pile.querySelectorAll('.cp-placed').forEach(e=>e.remove());
  ov.classList.remove('wrapped');
+ const _ok=$('cpCopyOk'); if(_ok)_ok.classList.remove('show');
+ const _t=$('cpToast'); if(_t)_t.classList.remove('show');
  ov.style.background=p.color;
  $('cpTitle').textContent='Compose ton '+p.title.toLowerCase();
  $('cpCompo').textContent=p.compo;
@@ -955,6 +958,140 @@ new MutationObserver(()=>{const on=nav.querySelector('a.view-current'); if(!on)r
 function sync(){const on=nav.querySelector('a.view-current')||links[0]; if(anim)anim.cancel(); place(on)}
 requestAnimationFrame(sync); addEventListener('load',sync); addEventListener('resize',sync);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);
+})();
+</script>
+<style>
+#ctCartBtn{position:fixed;right:18px;bottom:18px;z-index:120;background:#f36a24;color:#fff;border:3px solid #1b1511;border-radius:999px;padding:14px 20px;font:900 15px 'DM Sans',Arial,sans-serif;box-shadow:0 14px 30px #30140955;cursor:pointer}
+#ctCartBtn b{background:#1b1511;color:#ffc53d;border-radius:999px;padding:2px 9px;margin-left:6px}
+#ctCart{position:fixed;inset:0;z-index:130;background:#1b151199;display:none;align-items:flex-end;justify-content:center}
+#ctCart.open{display:flex}
+.ct-panel{background:#fff8ed;color:#1b1511;width:min(560px,96vw);max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:22px;box-shadow:0 -20px 60px #0008}
+.ct-panel h2{font-family:Anton,Impact,sans-serif;font-size:34px;margin:0 0 4px;text-transform:uppercase}
+.ct-close{float:right;background:#1b1511;color:#fff;border:0;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer}
+.ct-line{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:2px dashed #1b151122;padding:12px 0}
+.ct-line small{display:block;color:#8a6f5c}
+.ct-qty{display:flex;align-items:center;gap:6px}.ct-qty button{width:32px;height:32px;border-radius:999px;border:2px solid #1b1511;background:#fff;font-weight:900;cursor:pointer}
+.ct-total{display:flex;justify-content:space-between;font:900 20px 'DM Sans',Arial,sans-serif;padding:14px 0}
+.ct-note{background:#fff3cf;border:2px dashed #b3541e;border-radius:14px;padding:10px 12px;font-size:13px}
+.ct-form{display:grid;gap:10px;margin-top:14px}.ct-form label{font-weight:900;font-size:13px}
+.ct-form input,.ct-form textarea{width:100%;box-sizing:border-box;padding:13px;border:2px solid #1b151133;border-radius:14px;font:inherit;background:#fff}
+.ct-send{background:#f36a24;color:#fff;border:3px solid #1b1511;border-radius:999px;padding:16px;font:900 16px 'DM Sans',Arial,sans-serif;cursor:pointer;width:100%}
+.ct-send:disabled{opacity:.55}
+.ct-add{margin-top:10px;background:#1b1511;color:#ffc53d;border:0;border-radius:999px;padding:9px 14px;font-weight:900;cursor:pointer}
+.ct-adds{display:flex;flex-wrap:wrap;gap:6px}
+#cpAddCart{width:100%;background:#2e7d32;color:#fff;border:3px solid #1b1511;border-radius:999px;padding:15px;font:900 16px 'DM Sans',Arial,sans-serif;cursor:pointer;margin:10px 0}
+.ct-ok{text-align:center;padding:16px 0}.ct-ok .big{font-family:Anton,Impact,sans-serif;font-size:42px}
+.ct-err{color:#b3261e;font-weight:800}
+@media(max-width:680px){#ctCartBtn{bottom:86px;right:12px;padding:12px 16px}}
+</style>
+<button id="ctCartBtn" type="button">Mon panier<b id="ctCount">0</b> <span id="ctBtnTotal">0,00 €</span></button>
+<div id="ctCart" role="dialog" aria-label="Panier et commande"><div class="ct-panel">
+<button class="ct-close" id="ctClose" aria-label="Fermer">✕</button>
+<div id="ctMain"><h2>Mon panier</h2><p>Retrait sur place, paiement au comptoir. Aucun paiement en ligne.</p>
+<div id="ctLines"></div><div class="ct-total"><span>Total</span><span id="ctTotal">0,00 €</span></div>
+<p class="ct-note" id="ctSuppNote" hidden>Supplément(s) à confirmer au comptoir : ils ne sont pas compris dans le total.</p>
+<form class="ct-form" id="ctForm">
+<label>Nom<input id="ctNom" required maxlength="80" autocomplete="name" placeholder="Ton nom"></label>
+<label>Téléphone<input id="ctTel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 00"></label>
+<label>Heure de retrait<input id="ctRetrait" type="time"></label>
+<label>Remarque<textarea id="ctNote" rows="2" maxlength="300" placeholder="Sans oignons, bien cuit…"></textarea></label>
+<p class="ct-err" id="ctErr" role="alert"></p>
+<button class="ct-send" id="ctSend" type="submit">Envoyer ma commande</button>
+</form>
+<hr><h3>Suivre ma commande</h3>
+<form class="ct-form" id="ctTrackForm"><label>Code de suivi à 6 chiffres<input id="ctCode" inputmode="numeric" maxlength="6" placeholder="123456"></label>
+<button class="ct-send" type="submit">Voir le statut</button><p id="ctTrackOut" role="status"></p></form>
+</div><div id="ctDone" hidden></div>
+</div></div>
+<script>
+(()=>{ // Panier + commande Supabase (clé publishable publique, RLS insertion pending uniquement)
+const SB='https://dlozopqhyppvtnmdhlte.supabase.co', KEY='sb_publishable_DaltCRjF7uJW-a6nT4Dd1w_D5XiaYvp';
+let cart=[]; try{cart=JSON.parse(localStorage.getItem('ct_cart')||'[]')}catch(e){cart=[]}
+const $=id=>document.getElementById(id), eur=n=>n.toFixed(2).replace('.',',')+' €';
+const parsePrice=t=>parseFloat(String(t).replace(',','.').replace(/[^0-9.]/g,''))||0;
+const total=()=>cart.reduce((a,i)=>a+i.prix*i.qte,0), count=()=>cart.reduce((a,i)=>a+i.qte,0);
+const hasSupp=()=>cart.some(i=>/à confirmer/i.test(i.detail||''));
+function save(){try{localStorage.setItem('ct_cart',JSON.stringify(cart))}catch(e){}}
+function render(){
+ $('ctCount').textContent=count(); $('ctBtnTotal').textContent=eur(total()); $('ctTotal').textContent=eur(total());
+ $('ctSuppNote').hidden=!hasSupp();
+ $('ctLines').innerHTML=cart.length?cart.map((i,x)=>'<div class="ct-line"><div><b>'+i.nom+'</b>'+(i.detail?'<small>'+i.detail+'</small>':'')+'<small>'+eur(i.prix)+'</small></div><div class="ct-qty"><button type="button" data-d="-1" data-x="'+x+'" aria-label="Retirer">−</button><b>'+i.qte+'</b><button type="button" data-d="1" data-x="'+x+'" aria-label="Ajouter">+</button></div><b>'+eur(i.prix*i.qte)+'</b></div>').join(''):'<p>Ton panier est vide. Compose un produit ou ajoute un article de la carte.</p>';
+ document.querySelectorAll('#ctLines [data-x]').forEach(b=>b.addEventListener('click',()=>{const i=cart[+b.dataset.x];i.qte+=+b.dataset.d;if(i.qte<=0)cart.splice(+b.dataset.x,1);save();render()}));
+}
+function add(nom,prix,detail){
+ const ex=cart.find(i=>i.nom===nom&&(i.detail||'')===(detail||''));
+ if(ex)ex.qte++; else cart.push({nom,prix,qte:1,detail:detail||''});
+ save();render();
+ const btn=$('ctCartBtn'); btn.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:350});
+}
+window.CT_ADD_CART=add;
+// Articles simples de la carte : un bouton par prix affiché (hors suppléments +)
+document.querySelectorAll('.menu-card').forEach(card=>{
+ const h=card.querySelector('h3'); if(!h)return;
+ const prices=[...card.querySelectorAll('.price')].filter(p=>!p.querySelector('strong').textContent.trim().startsWith('+'));
+ if(!prices.length)return;
+ const wrap=document.createElement('div'); wrap.className='ct-adds';
+ prices.forEach(p=>{
+  const prix=parsePrice(p.querySelector('strong').textContent), lab=(p.querySelector('small')||{}).textContent||'';
+  const b=document.createElement('button'); b.type='button'; b.className='ct-add';
+  b.textContent='+ Panier'+(prices.length>1?' · '+lab:'');
+  b.addEventListener('click',()=>add(h.textContent.trim()+(lab&&!/^seul/i.test(lab)?' ('+lab.toLowerCase()+')':''),prix,''));
+  wrap.appendChild(b);
+ });
+ card.appendChild(wrap);
+});
+// Depuis le configurateur, après Emballer
+function hookComposer(){
+ const order=document.querySelector('.cp-order'); if(!order||$('cpAddCart'))return;
+ const b=document.createElement('button'); b.type='button'; b.id='cpAddCart'; b.textContent='Ajouter au panier et commander ici';
+ const recap=$('cpRecap'); order.insertBefore(b,recap?recap.nextSibling:order.firstChild);
+ b.addEventListener('click',()=>{
+  const text=($('cpRecap')||{}).value||'', prix=parsePrice(($('cpTotal')||{}).textContent||'0');
+  const nom=(text.split(' (')[0]||'Produit composé').trim();
+  add(nom,prix,text);
+  document.getElementById('composer').classList.remove('open','wrapped');
+  openCart();
+ });
+}
+new MutationObserver(hookComposer).observe(document.body,{childList:true,subtree:true}); hookComposer();
+function openCart(){$('ctDone').hidden=true;$('ctMain').hidden=false;render();$('ctCart').classList.add('open')}
+$('ctCartBtn').addEventListener('click',openCart);
+$('ctClose').addEventListener('click',()=>$('ctCart').classList.remove('open'));
+$('ctCart').addEventListener('click',e=>{if(e.target.id==='ctCart')$('ctCart').classList.remove('open')});
+$('ctForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const err=$('ctErr'); err.textContent='';
+ if(!cart.length){err.textContent='Ton panier est vide.';return}
+ const nom=$('ctNom').value.trim(), tel=$('ctTel').value.trim();
+ if(nom.length<2||tel.replace(/\D/g,'').length<6){err.textContent='Nom et téléphone valides requis.';return}
+ const btn=$('ctSend'); btn.disabled=true; btn.textContent='Envoi…';
+ try{
+  const r=await fetch(SB+'/rest/v1/commandes',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=representation'},
+   body:JSON.stringify({client_nom:nom,client_tel:tel,retrait:$('ctRetrait').value||'',note:$('ctNote').value.trim(),statut:'pending',
+    articles:cart.map(i=>({nom:i.nom,quantite:i.qte,prix:i.prix,detail:i.detail||''})),total:+total().toFixed(2)})});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const rows=await r.json(), o=Array.isArray(rows)?rows[0]:rows;
+  const supp=hasSupp();
+  cart=[];save();render();
+  $('ctMain').hidden=true;
+  $('ctDone').hidden=false;
+  $('ctDone').innerHTML='<div class="ct-ok"><h2>Commande envoyée !</h2><div class="big">'+(o.numero||'')+'</div><p>Code de suivi : <b>'+(o.code_suivi||'')+'</b></p><p>Total à payer au comptoir : <b>'+eur(+o.total||0)+'</b>'+(supp?'<br>Supplément(s) à confirmer au comptoir, non compris dans le total.':'')+'</p><p>Retrait sur place : 48 avenue de Gameville, 31650 Saint-Orens-de-Gameville.<br>On te confirme par téléphone si besoin.</p><button class="ct-send" onclick="document.getElementById(\'ctCart\').classList.remove(\'open\')">Fermer</button></div>';
+ }catch(ex){err.textContent='Envoi impossible pour le moment. Appelle-nous au 05 81 97 69 15, ton panier est conservé.'}
+ btn.disabled=false; btn.textContent='Envoyer ma commande';
+});
+const STATUTS={pending:'Reçue, en attente de confirmation',accepted:'Acceptée',preparing:'En préparation',ready:'Prête à retirer !',done:'Terminée',refused:'Refusée, appelle-nous'};
+$('ctTrackForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const out=$('ctTrackOut'), code=$('ctCode').value.trim();
+ if(!/^\d{6}$/.test(code)){out.textContent='Entre ton code à 6 chiffres.';return}
+ out.textContent='Recherche…';
+ try{
+  const r=await fetch(SB+'/rest/v1/rpc/suivi_commande',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});
+  const rows=await r.json();
+  out.innerHTML=r.ok&&rows&&rows[0]?('Commande <b>'+rows[0].numero+'</b> : <b>'+(STATUTS[rows[0].statut]||rows[0].statut)+'</b> · '+eur(+rows[0].total||0)):'Aucune commande avec ce code.';
+ }catch(ex){out.textContent='Suivi indisponible, réessaie.'}
+});
+render();
 })();
 </script>
 </body></html>
