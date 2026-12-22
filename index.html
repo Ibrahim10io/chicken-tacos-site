@@ -528,6 +528,20 @@ body.page-transitioning .navlinks a.view-current,body.page-transitioning .navlin
 #progress button{border:1px solid #f5e6cb99!important;box-shadow:0 4px 10px #30140944;transition:background .6s}
 #progress button.active{background:var(--slide-color,#f36a24)!important}
 @media(max-width:680px){.progress{bottom:84px!important;left:20px!important}}
+.cp-price-pill{position:absolute;left:4%;top:12%;z-index:5;background:#1b1511;color:#ffc53d;border-radius:999px;padding:12px 20px;font-family:Anton,Impact,sans-serif;font-size:clamp(20px,3vw,30px);box-shadow:0 16px 32px #30140955;pointer-events:none}
+.cp-price-pill small{display:block;font-family:'DM Sans',Arial,sans-serif;font-size:11px;font-weight:800;color:#fdf0d8;text-align:center}
+.cp-added{position:absolute;inset:0;z-index:80;display:none;place-items:center;background:#1b1511b8;padding:18px}
+.cp-added.show{display:grid}
+.cp-added-card{background:#f5e6cb;color:#1b1511;border-radius:30px;padding:30px 26px;max-width:460px;width:100%;text-align:center;box-shadow:0 30px 60px #0008;max-height:92dvh;overflow:auto}
+.cp-added-card h2{font-family:Anton,Impact,sans-serif;font-size:40px;margin:0 0 6px;text-transform:uppercase;color:#7a1f2b}
+.cp-added-card p{font-weight:800;line-height:1.5}
+.cp-added-card button{width:100%;border:0;border-radius:999px;padding:16px;margin-top:12px;background:#f36a24;color:#fdf0d8;font:inherit;font-weight:900;cursor:pointer}
+.cp-added-card button.ghost{background:#fbf0da;color:#1b1511;border:2px solid #eed9b4}
+.cp-suggest{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.cp-suggest button{background:#fbf0da;color:#1b1511;border:2px solid #eed9b4;padding:13px 6px;font-size:14px}
+.cp-suggest button small{display:block;color:#b3541e;margin-top:3px}
+.cp-finish-mobile{display:none;width:100%;border:0;border-radius:999px;padding:16px;margin:2px 0 10px;background:#2e7d32;color:#fdf0d8;font:inherit;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 14px 28px #2e7d3255}
+@media(max-width:860px){.cp-price-pill{left:auto;right:2%;top:9%;padding:9px 15px}.cp-finish-mobile{display:block}.cp-suggest{grid-template-columns:1fr 1fr 1fr}}
 </style>
 
 <style>
@@ -772,6 +786,17 @@ const PRODUCTS=[
  {cat:'bowls',key:'bowl',title:'Bowl au choix',btn:'Composez votre bol',price:'9 €',base:'bol',baseName:'Bol',color:'#1f7a6d',meats:1,type:'bowl',viandes:BOWL_VIANDES,compo:'Composition Crousty Bowl : riz, oignons frits, frites et sauce crousty inclus, + 1 viande au choix : tenders, poulet curry ou tikka massala, cordon bleu, steak mariné maison.',included:[['fritespile','Frites','fritespile'],['oignons','Oignons frits','oignons'],['saucecrousty','Sauce crousty','sauceorange']],includedText:['Riz']}
 ];
 function stepsFor(p){
+ if(p.type==='burger'&&p.key!=='painlong'){
+  const meat=(p.included||[]).find(i=>ALL[i[0]]&&ALL[i[0]].cat==='viande');
+  const meatName=meat?meat[1]:'Viande', meatKey=meat?meat[0]:'steakv';
+  return [
+   {name:'1 · Pain',cat:'pain',size:84,items:[['painburger','Pain burger']],guide:()=>'<b>Étape 1 · Pain</b> : touche le pain burger pour commencer ta composition. Il est inclus dans le prix.'},
+   {name:'2 · Viande',cat:'viande',size:82,items:[[meatKey,meatName]],guide:()=>'<b>Étape 2 · Viande</b> : touche '+meatName.toLowerCase()+' pour le poser sur le pain'+(p.meats>1?' — touche-le '+p.meats+' fois pour les '+p.meats+' pièces incluses':'')+'. Inclus dans le prix.'},
+   {name:'3 · Fromage',cat:'extra',size:86,items:EXTRAS,guide:()=>'<b>Étape 3 · Fromage</b> : touche le cheddar inclus pour le poser, puis ajoute jusqu\'à 2 suppléments si tu veux. Suppléments : <b>prix à confirmer au comptoir</b>.'},
+   {name:'4 · Garniture',cat:'garniture',size:56,items:GARNITURE,guide:()=>'<b>Étape 4 · Garniture</b> : touche chaque ingrédient, il se pose sur le précédent. 1 portion de chaque max, re-touche pour retirer.'},
+   {name:'5 · Sauce',cat:'sauce',size:34,items:SAUCES,guide:()=>'<b>Étape 5 · Sauce</b> : choisis 1 sauce, puis appuie sur <b>Ajouter à la commande</b>.'}
+  ];
+ }
  const steps=[];
  if(p.viandes)steps.push({name:'1 · Viande',cat:'viande',size:64,items:p.viandes,
   guide:()=>'<b>Choisis '+(p.meats>1?'tes '+p.meats+' viandes':'ta viande')+' ('+p.meats+' au choix, inclus'+(p.meats>1?'es':'e')+')</b> : '+p.viandes.map(v=>v[1].toLowerCase()).join(', ')+'. Chaque viande 1 fois max, re-touche-la pour la retirer.'+(meatCount()>=p.meats?' Tu as tes '+p.meats+' viande'+(p.meats>1?'s':'')+' — une de plus = supplément à confirmer au comptoir, et pas deux fois la même viande.':'')});
@@ -790,6 +815,7 @@ GARNITURE.forEach(([k,n,s])=>ALL[k]={name:n,sprite:s,cat:'garniture'});
 EXTRAS.forEach(([k,n,s])=>ALL[k]={name:n,sprite:s,cat:'extra'});
 SAUCES.forEach(([k,n,s])=>ALL[k]={name:n,sprite:s,cat:'sauce'});
 ALL.saucecrousty={name:'Sauce crousty',sprite:'sauceorange',cat:'sauce'};
+ALL.painburger={name:'Pain burger',sprite:'bunbas',cat:'pain'};
 const srcOf=k=>img((ALL[k]||{}).sprite||k);
 // Empilement par contact : [sprite, largeur %, ecrasement vertical, ratio hauteur/largeur, surface d'appui, enfoncement]
 const BURGER_VIS={steakv:['steakpatty',82,1,.367,.60,.30],tenders:['chickenfillet',84,1,.441,.55,.30],cheddartr:['cheddarslice',86,1,.293,.52,.45],saladeem:['saladleaf',88,1,.291,.40,.38],tomatedes:['tomatoslice',76,1,.266,.55,.30],oignons:['oignons',52,.38,1.02,.50,.06],fritespile:['fritespile',70,.48,.923,.46,.08],sauceblanche:['sauceblanche',46,.32,.997,.28,.04],sauceorange:['sauceorange',46,.32,.98,.28,.04],saucecheddar:['saucecheddar',50,.34,.997,.28,.04],fromagerape:['fromagerape',64,.48,1.017,.42,.08],raclette:['cheddarslice',86,1,.293,.52,.45],chevre:['fromagerape',60,.48,1.017,.42,.08],onionrings:['onionrings',58,.48,.777,.45,.08],cornichons:['cornichons',52,.42,.704,.45,.08]};
@@ -830,7 +856,8 @@ ov.innerHTML='<div class="cp-rays"></div><div class="cp-word">COMPOSE</div>'+
  [['tomate',3,16,104],['frites',90,14,116],['salade',92,62,96],['cheddar',2,66,88]].filter(([n])=>S[n]).map(([n,l,t,w],i)=>'<img class="cp-float" alt="" draggable="false" src="'+S[n]+'" style="left:'+l+'%;top:'+t+'%;width:'+w+'px;--dur:'+(3.8+i*.7)+'s;--delay:'+(-i*.5)+'s;--dx:'+(i%2?24:-20)+'px">').join('')+
  '<div class="cp-head"><button class="cp-back">La carte</button><div class="cp-title" id="cpTitle"></div><button class="cp-close" aria-label="Fermer">✕</button></div>'+
  '<div class="cp-layout"><div class="cp-main"><div class="cp-stage" id="cpStage"><div class="cp-pile" id="cpPile"><img class="cp-base" id="cpBase" alt="" draggable="false"><img class="cp-lid" id="cpLid" alt="" draggable="false"></div><div class="cp-stamp">C’EST PRÊT !</div><div class="cp-toast" id="cpToast" role="status"></div><div class="cp-hint">Glisse un ingrédient sur la base, ou touche-le pour l’ajouter</div></div>'+
- '<div class="cp-guide" id="cpGuide"></div><div class="cp-steps" id="cpSteps"></div><div class="cp-tray" id="cpTray"></div></div>'+
+ '<div class="cp-price-pill" id="cpPricePill"></div><div class="cp-added" id="cpAdded"><div class="cp-added-card"><h2>Ajouté !</h2><p id="cpAddedText"></p><button type="button" id="cpMakeAnother">En faire un autre</button><button type="button" class="ghost" id="cpViewOrder">Voir ma commande</button><p style="margin-top:22px">Et avec ça ?</p><div class="cp-suggest"><button type="button" data-suggest="Frites moyennes|3">Frites moyennes<small>3,00 €</small></button><button type="button" data-suggest="Canette|1.7">Canette<small>1,70 €</small></button><button type="button" data-suggest="Tiramisu|3">Tiramisu<small>3,00 €</small></button></div></div></div>'+
+ '<div class="cp-guide" id="cpGuide"></div><div class="cp-steps" id="cpSteps"></div><div class="cp-tray" id="cpTray"></div><button type="button" class="cp-finish-mobile" id="cpFinishMobile">Ajouter à la commande</button></div>'+
  '<aside class="cp-ticket" id="cpTicket"><button class="cp-ticket-toggle" id="cpTicketToggle">Voir le ticket</button><h3>Chicken Tacos</h3><div class="cp-sub">Ton ticket</div><div class="cp-compo" id="cpCompo"></div><div class="cp-lines" id="cpLines"></div><div class="cp-total"><span>Total</span><span id="cpTotal"></span></div><p class="cp-note" id="cpNote"></p><button class="cp-finish" id="cpFinish">Emballer</button><div class="cp-order"><div class="cp-final-title">Ta composition est prête !</div><textarea class="cp-recap" id="cpRecap" rows="4" readonly aria-label="Récapitulatif de ta composition"></textarea><p class="cp-call-lead"><b>À emporter (retrait sur place) :</b> appelle-nous, lis ta composition ci-dessus, on la prépare exactement comme tu l’as composée, puis tu viens la chercher au restaurant : <b>48 avenue de Gameville, 31650 Saint-Orens-de-Gameville</b>.</p><a class="cp-phone" href="tel:+33581976915">Appelle-nous pour commander à emporter : 05 81 97 69 15</a><div class="cp-secondary"><p class="cp-secondary-title"><b>Tu veux être livré ?</b> Commande directement sur <b>Uber Eats</b> ou <b>Deliveroo</b> ci-dessous. Copie ta composition et colle-la dans les instructions du produit :</p><div class="cp-how on" id="cpHow1"><span class="cp-num">1</span><p>Appuie sur <b>« Copier ma composition »</b></p></div><button class="cp-copy" id="cpCopy">Copier ma composition</button><div class="cp-copy-ok" id="cpCopyOk" role="status">Copié !</div><div class="cp-how" id="cpHow2"><span class="cp-num">2</span><p>Choisis <b>Uber Eats</b> ou <b>Deliveroo</b> ci-dessous<small>Ta composition est recopiée automatiquement quand tu appuies.</small></p></div><a id="cpUber" href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener">Commander sur Uber Eats</a><a id="cpDeliveroo" href="https://deliveroo.fr/fr/menu/toulouse/saint-orens-de-gameville/chicken-tacos-48-avenue-de-gameville" target="_blank" rel="noopener">Commander sur Deliveroo</a><div class="cp-how" id="cpHow3"><span class="cp-num">3</span><div class="cp-where"><p>Colle ta composition <b>dans la page du produit</b> (<b id="cpHowProd">ton produit</b>), <b>avant</b> d’appuyer sur « Ajouter au panier » :</p><div class="cp-plat cp-plat-uber"><b>Sur Uber Eats</b><span>Ouvre le produit, <b>descends tout en bas</b> de la page du produit, cherche la case <b>« Instructions spéciales »</b> ou <b>« Ajouter une note »</b>, appuie dedans et <b>colle</b> ta composition.</span></div><div class="cp-plat cp-plat-deliv"><b>Sur Deliveroo</b><span>Ouvre le produit, <b>descends en bas</b>, cherche <b>« Instructions spéciales »</b> / remarques, appuie dedans et <b>colle</b> ta composition.</span></div><p class="cp-nocase"><b>Pas de case ?</b> Colle-la dans la note de la commande au moment de payer, ou appelle-nous au <b>05 81 97 69 15</b> et lis ta composition.</p><small>Pour coller : appui long dans la case puis « Coller » sur téléphone, Ctrl+V sur ordinateur.</small></div></div></div><button id="cpReturn">Retour à la carte</button></div></aside></div>';
 document.body.appendChild(ov);
 const $=id=>document.getElementById(id);
@@ -844,14 +871,14 @@ function extraCount(){return placed.filter(p=>!p.included&&EXTRAS.some(e=>e[0]==
 function renderGuide(){$('cpGuide').innerHTML=STEPS[step].guide();requestAnimationFrame(fitPile)}
 function renderSteps(){
  $('cpSteps').innerHTML=STEPS.map((st,i)=>{
-  const done=placed.some(p=>p.cat===st.cat&&!p.included);
+  const done=st.cat==='pain'?step>0:placed.some(p=>p.cat===st.cat);
   return '<button class="cp-step'+(i===step?' on':done?' done':'')+'" data-step="'+i+'">'+st.name+'</button>'}).join('');
  document.querySelectorAll('.cp-step').forEach(b=>b.addEventListener('click',()=>{step=+b.dataset.step;renderSteps();renderTray();renderGuide()}));
 }
 function renderTray(){
  const st=STEPS[step];
  const extraFull=st.cat==='extra'&&extraCount()>=2;
-  $('cpTray').innerHTML=st.items.map(([k,n])=>'<button class="cp-ing'+(placed.some(p=>p.key===k)?' picked':extraFull?' maxed':'')+'" data-ing="'+k+'"><img alt="'+n+'" draggable="false" src="'+srcOf(k)+'"><span>'+n+'</span>'+(st.cat==='extra'?'<span class="tag">Supplément</span>':'')+'</button>').join('');
+  $('cpTray').innerHTML=st.items.map(([k,n])=>'<button class="cp-ing'+((k==='painburger'||placed.some(p=>p.key===k))?' picked':extraFull?' maxed':'')+'" data-ing="'+k+'"><img alt="'+n+'" draggable="false" src="'+(prod&&prod.type==='burger'&&BURGER_VIS[k]?img(BURGER_VIS[k][0]):srcOf(k))+'"><span>'+n+'</span>'+(st.cat==='extra'?'<span class="tag">Supplément</span>':'')+'</button>').join('');
  document.querySelectorAll('.cp-ing').forEach(el=>attachDrag(el));
 }
 function line(p,tag,cls){
@@ -900,6 +927,7 @@ function renderTicket(){
  lines.innerHTML=h;
  lines.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>removePlaced(+b.dataset.rm)));
  $('cpTotal').textContent=prod.price;
+ const _pp=$('cpPricePill'); if(_pp){const _supp=placed.filter(x=>x.supp||x.cat==='extra'&&!x.included).length;_pp.innerHTML=prod.price+(_supp?'<small>+ '+_supp+' supplément'+(_supp>1?'s':'')+' à confirmer</small>':'<small>prix en direct</small>');_pp.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:320})}
  $('cpNote').textContent=(supp.length?'Supplément(s) à confirmer au comptoir, non compris dans le total. ':'')+'Total = prix du produit seul, comme sur la carte. Avec frites ou en menu, voir les prix de la carte.';
  $('cpTicketToggle').textContent='Ton ticket · '+placed.length+' ingrédient'+(placed.length>1?'s':'')+' · '+prod.price;
  refreshRecap();
@@ -908,11 +936,19 @@ let toastTimer=null;
 function showMsg(t){const el=$('cpToast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900)}
 function addPlaced(key,ox=0,oy=0,included=false,nameOverride){
  const meta=ALL[key]; if(!meta)return;
- const dispName=nameOverride||meta.name;
+ let dispName=nameOverride||meta.name;
+ const isBurger=prod&&prod.type==='burger'&&prod.key!=='painlong';
+ if(isBurger&&key==='painburger'){step=1;renderSteps();renderTray();renderGuide();showMsg('Pain burger posé');return}
+ if(isBurger&&!included){
+  // Viande et cheddar inclus : chaque tap empile la pièce incluse suivante
+  const inclList=(prod.included||[]).filter(i=>i[0]===key);
+  const already=placed.filter(x=>x.key===key&&x.included).length;
+  if(inclList.length&&already<inclList.length){included=true;dispName=inclList[already][1]}
+ }
  if(!included){
   const same=placed.find(p=>p.key===key);
   if(same){
-   if(same.included){showMsg(dispName+' : déjà inclus');return}
+   if(same.included){if(isBurger&&meta.cat==='extra'){removePlaced(same.id);showMsg(dispName+' retiré')}else showMsg(dispName+' : déjà inclus');return}
    removePlaced(same.id);showMsg(dispName+' retiré');return;
   }
   if(EXTRAS.some(e=>e[0]===key)&&extraCount()>=2){showMsg('2 suppléments max');return}
@@ -936,6 +972,11 @@ function addPlaced(key,ox=0,oy=0,included=false,nameOverride){
  placed.push({id,key,name:dispName,cat:meta.cat,included,supp}); restackBurger();
  renderTicket(); renderSteps(); renderTray(); renderGuide();
  if(meta.cat==='viande'&&!included&&meatCount()>=prod.meats&&STEPS[step].cat==='viande'&&step<STEPS.length-1){step++;renderSteps();renderTray();renderGuide()}
+ if(isBurger&&included&&meta.cat==='viande'){
+  const need=(prod.included||[]).filter(i=>i[0]===key).length;
+  if(placed.filter(x=>x.key===key&&x.included).length>=need&&step<2){step=2;renderSteps();renderTray();renderGuide()}
+ }
+ if(isBurger&&included&&key==='cheddartr'&&step<3){step=3;renderSteps();renderTray();renderGuide()}
 }
 function removePlaced(id,silent){
  const gone=placed.find(p=>p.id===id);
@@ -979,11 +1020,12 @@ function openComposer(p){
  $('cpBase').src=img(p.base); $('cpBase').alt=p.baseName; $('cpLid').alt='Dessus du '+p.title.toLowerCase();
  $('cpLid').src=p.lid?img(p.lid):p.type==='burger'?img('painhaut'):p.type==='tacos'?img('tortilla'):'';
  $('cpLid').style.display=p.type==='bowl'?'none':'block';
- $('cpFinish').textContent=p.type==='bowl'?'Terminer':'Emballer';
+ $('cpFinish').textContent=p.type==='bowl'?'Terminer':(p.type==='burger'&&p.key!=='painlong')?'Ajouter à la commande':'Emballer';
+ const _ad=$('cpAdded'); if(_ad)_ad.classList.remove('show'); const _fm=$('cpFinishMobile'); if(_fm)_fm.textContent=$('cpFinish').textContent;
  $('cpTicket').classList.toggle('closed',innerWidth<860);
  renderSteps();renderTray();renderTicket();renderGuide();
  ov.scrollTop=0;ov.classList.add('open');requestAnimationFrame(fitPile);
- (p.included||[]).forEach(([k,n],i)=>setTimeout(()=>addPlaced(k,0,0,true,n),350+i*260));
+ if(!(p.type==='burger'&&p.key!=='painlong'))(p.included||[]).forEach(([k,n],i)=>setTimeout(()=>addPlaced(k,0,0,true,n),350+i*260));
 }
 function closeComposer(){ov.classList.remove('open','wrapped')}
 document.querySelectorAll('[data-compose]').forEach(b=>b.addEventListener('click',()=>{
@@ -994,6 +1036,20 @@ ov.querySelector('.cp-close').addEventListener('click',closeComposer);
 $('cpReturn').addEventListener('click',closeComposer);
 $('cpTicketToggle').addEventListener('click',()=>$('cpTicket').classList.toggle('closed'));
 $('cpFinish').addEventListener('click',()=>{
+ const isBurger=prod&&prod.type==='burger'&&prod.key!=='painlong';
+ if(isBurger){
+  const meatIncl=(prod.included||[]).filter(i=>ALL[i[0]]&&ALL[i[0]].cat==='viande');
+  const meatPlaced=placed.filter(x=>x.included&&x.cat==='viande').length;
+  if(meatPlaced<meatIncl.length&&!removedIncluded.length){step=meatPlaced?1:0;renderSteps();renderTray();renderGuide();showMsg('Pose d\'abord le pain et la viande');return}
+  refreshRecap(); ov.classList.add('wrapped');
+  const text=compoText(), prix=parseFloat(String(prod.price).replace(',','.').replace(/[^0-9.]/g,''))||0;
+  setTimeout(()=>{
+   if(window.CT_ADD_CART)window.CT_ADD_CART(prod.title,prix,text);
+   $('cpAddedText').textContent=prod.title+' ajouté à ta commande · '+prod.price;
+   $('cpAdded').classList.add('show');
+  },650);
+  return;
+ }
  if(!placed.length){step=0;renderSteps();renderTray();renderGuide();return}
  refreshRecap();
  $('cpCopyOk').classList.remove('show');
@@ -1004,6 +1060,14 @@ $('cpFinish').addEventListener('click',()=>{
  const t=$('cpTicket'); setTimeout(()=>{const o=t.querySelector('.cp-order');t.scrollTop=o?Math.max(0,o.offsetTop-14):t.scrollHeight},60);
 });
 $('cpCopy').addEventListener('click',()=>copyCompo(2));
+$('cpFinishMobile').addEventListener('click',()=>$('cpFinish').click());
+$('cpMakeAnother').addEventListener('click',()=>{const p=prod;$('cpAdded').classList.remove('show');if(p)openComposer(p)});
+$('cpViewOrder').addEventListener('click',()=>{$('cpAdded').classList.remove('show');closeComposer();if(window.CT_OPEN_CART)window.CT_OPEN_CART()});
+document.querySelectorAll('[data-suggest]').forEach(b=>b.addEventListener('click',()=>{
+ const [nom,prix]=b.dataset.suggest.split('|');
+ if(window.CT_ADD_CART)window.CT_ADD_CART(nom,parseFloat(prix),'');
+ b.textContent='Ajouté ✓'; b.disabled=true;
+}));
 ['cpUber','cpDeliveroo'].forEach(id=>$(id).addEventListener('click',()=>{copyCompo(3)}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeComposer()});
 })();
@@ -1150,7 +1214,7 @@ function add(nom,prix,detail){
  save();render();
  const btn=$('ctCartBtn'); btn.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:350});
 }
-window.CT_ADD_CART=add;
+window.CT_ADD_CART=add; window.CT_OPEN_CART=()=>openCart();
 // Articles simples de la carte : un bouton par prix affiché (hors suppléments +)
 document.querySelectorAll('.menu-card').forEach(card=>{
  const h=card.querySelector('h3'); if(!h)return;
