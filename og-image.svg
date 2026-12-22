@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Chicken Tacos, tacos et burgers à Saint-Orens-de-Gameville">
+  <rect width="1200" height="630" fill="#f36a24"/>
+  <g opacity="0.14" fill="#f5e6cb">
+    <path d="M600 315 L0 0 L180 0 Z"/><path d="M600 315 L420 0 L600 0 Z"/><path d="M600 315 L840 0 L1020 0 Z"/>
+    <path d="M600 315 L1200 120 L1200 300 Z"/><path d="M600 315 L1200 510 L1020 630 Z"/>
+    <path d="M600 315 L600 630 L420 630 Z"/><path d="M600 315 L180 630 L0 630 Z"/><path d="M600 315 L0 300 L0 120 Z"/>
+  </g>
+  <g transform="translate(600 252)">
+    <ellipse cx="0" cy="118" rx="250" ry="34" fill="#301409" opacity="0.25"/>
+    <path d="M-230 78 Q0 138 230 78 L218 38 Q0 82 -218 38 Z" fill="#e9aa56"/>
+    <path d="M-238 42 Q-160 8 -80 34 Q0 4 80 34 Q160 8 238 42 Q160 76 80 52 Q0 80 -80 52 Q-160 76 -238 42 Z" fill="#5b2d16"/>
+    <path d="M-244 20 Q-170 -18 -86 10 Q0 -20 86 10 Q170 -18 244 20 Q170 52 86 28 Q0 56 -86 28 Q-170 52 -244 20 Z" fill="#ffc53d"/>
+    <path d="M-252 -8 Q-190 -52 -120 -18 Q-60 -58 0 -24 Q60 -58 120 -18 Q190 -52 252 -8 Q190 26 120 0 Q60 30 0 2 Q-60 30 -120 0 Q-190 26 -252 -8 Z" fill="#7dbb47"/>
+    <path d="M-232 -34 Q0 -178 232 -34 Q0 6 -232 -34 Z" fill="#f0b45c"/>
+    <g fill="#fdf0d8"><ellipse cx="-130" cy="-86" rx="12" ry="6" transform="rotate(-18 -130 -86)"/><ellipse cx="-48" cy="-112" rx="12" ry="6" transform="rotate(12 -48 -112)"/><ellipse cx="42" cy="-116" rx="12" ry="6" transform="rotate(-10 42 -116)"/><ellipse cx="128" cy="-88" rx="12" ry="6" transform="rotate(18 128 -88)"/><ellipse cx="0" cy="-78" rx="12" ry="6"/></g>
+  </g>
+  <text x="600" y="468" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="92" font-weight="900" letter-spacing="2" fill="#fdf0d8">CHICKEN TACOS</text>
+  <text x="600" y="532" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#1b1511">Tacos · Burgers · Bowls — Saint-Orens-de-Gameville</text>
+  <text x="600" y="582" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#fdf0d8">48 avenue de Gameville · 05 81 97 69 15</text>
+</svg>
