@@ -306,22 +306,17 @@ body.page-transitioning .navlinks a,body.page-transitioning .order-top{pointer-e
 
 .cp-guide{position:relative;z-index:3;max-width:760px;margin:0 auto 8px;background:#1b1511d9;color:#fdf0d8;border:2px solid #ffc53d;border-radius:18px;padding:10px 18px;font-size:14px;font-weight:700;line-height:1.45;text-align:center;box-shadow:0 14px 30px #30140955}
 .cp-guide b{color:#ffc53d}
-.cp-compo{font-size:12px;font-weight:800;color:#8a6f5c;line-height:1.5;border-bottom:2px dashed #1b151133;padding-bottom:10px;margin-bottom:4px}
-.cp-sec{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#b3541e;margin:10px 0 2px}
-.cp-line small{font-size:10px;font-weight:900;color:#2e7d32;text-transform:uppercase;letter-spacing:.06em}
-.cp-line small.supp{color:#b3541e}
-.cp-line.sans{color:#a33;text-decoration:line-through}
 .cp-ing .tag{display:block;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#b3541e;margin-top:2px}
 #composer{position:fixed;inset:0;z-index:90;overflow:hidden;color:#fdf0d8;opacity:0;visibility:hidden;transform:translateY(60px) scale(.98);transition:opacity .45s ease,transform .5s cubic-bezier(.2,1.3,.3,1),visibility 0s .5s}
 #composer.open{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .5s cubic-bezier(.2,1.3,.3,1)}
-#composer .cp-rays{position:absolute;left:42%;top:46%;width:150vmax;height:150vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,#f5e6cb14 0 7deg,transparent 7deg 16deg);border-radius:50%;animation:raysSpin 52s linear infinite;pointer-events:none}
-#composer .cp-word{position:absolute;left:42%;top:44%;transform:translate(-50%,-50%);font-family:Anton,Impact,sans-serif;font-size:clamp(90px,17vw,280px);line-height:.8;color:#f5e6cb17;letter-spacing:-.02em;pointer-events:none;white-space:nowrap}
+#composer .cp-rays{position:absolute;left:50%;top:46%;width:150vmax;height:150vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,#f5e6cb14 0 7deg,transparent 7deg 16deg);border-radius:50%;animation:raysSpin 52s linear infinite;pointer-events:none}
+#composer .cp-word{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-family:Anton,Impact,sans-serif;font-size:clamp(90px,17vw,280px);line-height:.8;color:#f5e6cb17;letter-spacing:-.02em;pointer-events:none;white-space:nowrap}
 #composer .cp-float{position:absolute;pointer-events:none;filter:drop-shadow(0 16px 16px #30140955);animation:offerFloat var(--dur,4.5s) ease-in-out var(--delay,0s) infinite alternate}
 .cp-head{position:relative;z-index:3;display:flex;align-items:center;gap:14px;padding:18px clamp(16px,3vw,40px) 0}
 .cp-back,.cp-close{background:#f5e6cb;color:#1b1511;border:0;border-radius:999px;padding:12px 20px;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 10px 22px #30140940;transition:transform .2s}
 .cp-back:hover,.cp-close:hover{transform:translateY(-2px)}
 .cp-title{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,4vw,46px);line-height:.95;text-transform:uppercase;text-shadow:0 6px 0 #00000018;flex:1;text-align:center}
-.cp-layout{position:relative;z-index:2;display:grid;grid-template-columns:1fr 308px;gap:10px;height:calc(100dvh - 84px);padding:6px clamp(16px,3vw,40px) 18px}
+.cp-layout{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,980px);justify-content:center;gap:10px;height:calc(100dvh - 84px);padding:6px clamp(16px,3vw,40px) 18px}
 .cp-main{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%}
 .cp-stage{position:relative;flex:1 1 0;min-height:0;width:100%;display:grid;place-items:center}
 .cp-guide,.cp-steps,.cp-tray{flex:0 0 auto}
@@ -353,50 +348,6 @@ body.page-transitioning .navlinks a,body.page-transitioning .order-top{pointer-e
 .cp-toast{position:absolute;left:50%;top:9%;transform:translate(-50%,-16px) scale(.92);background:#1b1511;color:#ffc53d;border-radius:999px;padding:12px 24px;font-size:15px;font-weight:900;opacity:0;pointer-events:none;z-index:60;box-shadow:0 18px 36px #30140966;transition:all .3s cubic-bezier(.2,1.6,.3,1);white-space:nowrap}
 .cp-toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
 .cp-ghost{position:fixed;z-index:120;width:130px;pointer-events:none;transform:translate(-50%,-60%) rotate(-8deg);filter:drop-shadow(0 22px 22px #30140966)}
-.cp-ticket{align-self:start;margin-top:14px;background:#f5e6cb;color:#241611;border-radius:6px;padding:24px 22px 20px;box-shadow:0 26px 50px #30140955;transform:rotate(1.2deg);max-height:100%;overflow-y:auto;position:relative}
-.cp-ticket:before,.cp-ticket:after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 8px 0,transparent 7px,#f5e6cb 7.5px);background-size:16px 10px}
-.cp-ticket:before{top:-9px;transform:rotate(180deg)}
-.cp-ticket:after{bottom:-9px}
-.cp-ticket h3{font-family:Anton,Impact,sans-serif;font-size:24px;margin:0;text-transform:uppercase;text-align:center}
-.cp-ticket .cp-sub{text-align:center;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a6f5c;margin:4px 0 14px}
-.cp-lines{border-top:2px dashed #1b151133;border-bottom:2px dashed #1b151133;padding:12px 0;min-height:90px}
-.cp-line{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:5px 0;animation:cpLine .35s ease both}
-@keyframes cpLine{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
-.cp-line button{background:#f36a24;color:#fdf0d8;border:0;width:22px;height:22px;border-radius:50%;font-weight:900;cursor:pointer;line-height:1;flex:0 0 auto}
-.cp-empty{color:#8a6f5c;font-size:13px;text-align:center;padding:16px 0}
-.cp-total{display:flex;justify-content:space-between;font-family:Anton,Impact,sans-serif;font-size:26px;padding:14px 0 2px}
-.cp-note{font-size:11px;color:#8a6f5c;line-height:1.5}
-.cp-finish{width:100%;margin-top:16px;background:#f36a24;color:#fdf0d8;border:0;border-radius:999px;padding:16px;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 14px 28px #f36a2455;transition:transform .2s}
-.cp-finish:hover{transform:translateY(-2px) scale(1.02)}
-.cp-order{display:none;gap:8px;margin-top:10px}
-#composer.wrapped .cp-order{display:grid}
-.cp-order a{text-align:center;background:#1b1511;color:#fdf0d8;border-radius:999px;padding:13px;font-weight:900;font-size:13px}
-.cp-order button{background:#f5e6cb;border:2px solid #1b1511;color:#1b1511;border-radius:999px;padding:12px;font-weight:900;font-size:13px;cursor:pointer}
-.cp-final-title{font-family:Anton,Impact,sans-serif;font-size:22px;line-height:1.05;text-transform:uppercase;text-align:center;margin:8px 0 2px}
-.cp-recap{width:100%;box-sizing:border-box;resize:none;border:2px dashed #b3541e;border-radius:14px;background:#f5e6cb;color:#241611;padding:12px;font:700 13px/1.55 inherit}
-.cp-copy{background:#f36a24!important;border-color:#f36a24!important;color:#fdf0d8!important;padding:15px!important;font-size:15px!important;box-shadow:0 12px 24px #f36a2455}
-.cp-copy-ok{display:none;text-align:center;background:#2e7d32;color:#fdf0d8;border-radius:999px;padding:9px;font-weight:900;font-size:13px}
-.cp-copy-ok.show{display:block}
-.cp-instruction{margin:4px 0;font-size:12.5px;font-weight:800;line-height:1.55;color:#5b4636;text-align:center}
-.cp-instruction b{color:#b3541e}
-.cp-how{display:flex;gap:11px;align-items:flex-start;background:#f5e6cb77;border:2px solid #e6d2bd;border-radius:16px;padding:10px 12px;text-align:left;opacity:.68;transition:opacity .25s,border-color .25s,background .25s,box-shadow .25s}
-.cp-how.on{opacity:1;background:#f5e6cb;border-color:#f36a24;box-shadow:0 10px 22px #f36a2433}
-.cp-how.done{opacity:.92;background:#eef7ee;border-color:#2e7d32}
-.cp-num{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#1b1511;color:#ffc53d;font-family:Anton,Impact,sans-serif;font-size:20px;display:flex;align-items:center;justify-content:center}
-.cp-how.on .cp-num{background:#f36a24;color:#fdf0d8}
-.cp-how.done .cp-num{background:#2e7d32;color:#fdf0d8}
-.cp-how p{margin:2px 0 0;font-size:14px;font-weight:800;line-height:1.45;color:#3a2a1e}
-.cp-how p b{color:#b3541e}
-.cp-how small{display:block;margin-top:5px;font-size:12.5px;font-weight:700;line-height:1.45;color:#7a5f4c}
-.cp-where{min-width:0}.cp-where>p{margin:2px 0 8px}.cp-plat{display:block;border-radius:12px;padding:9px 11px;margin:0 0 8px;font-size:13.5px;font-weight:700;line-height:1.5;color:#3a2a1e}.cp-plat>b{display:block;font-size:14.5px;margin-bottom:2px}.cp-plat-uber{background:#e7f6ec;border:2px solid #06c167}.cp-plat-deliv{background:#e6f7f7;border:2px solid #00a8b5}.cp-nocase{font-size:13.5px!important;background:#fff3e0;border:2px dashed #f36a24;border-radius:12px;padding:9px 11px}.cp-where small{display:block;margin-top:5px;font-size:12.5px;font-weight:700;line-height:1.45;color:#7a5f4c}
-.cp-call-lead{margin:6px 0 0;font-size:14.5px;font-weight:800;line-height:1.5;color:#3a2a1e;text-align:center}
-.cp-call-lead b{color:#2e7d32}
-.cp-phone{background:#2e7d32!important;padding:20px 16px!important;font-size:17px!important;line-height:1.35;box-shadow:0 16px 32px #2e7d3255}
-.cp-secondary{margin-top:12px;border-top:2px dashed #1b151133;padding-top:12px;display:grid;gap:8px}
-.cp-secondary-title{margin:0;font-size:14px;font-weight:900;line-height:1.5;color:#3a2a1e;text-align:center}
-.cp-secondary-title b{color:#b3541e}
-.cp-phone-note{margin:-2px 0 2px;font-size:11.5px;font-weight:800;color:#8a6f5c;text-align:center}
-.cp-ticket-toggle{display:none}
 @media(max-width:1150px){.cp-pile{width:min(33vh,400px)}.cp-ing img{height:54px}.cp-guide{padding:8px 14px}}
 @media(max-width:860px){
  .cp-layout{grid-template-columns:1fr;height:calc(100dvh - 76px);padding-bottom:10px}
@@ -404,12 +355,6 @@ body.page-transitioning .navlinks a,body.page-transitioning .order-top{pointer-e
  .cp-pile{width:min(25vh,300px)}
  .cp-tray{gap:7px;padding:4px 2px 8px}.cp-guide{font-size:12.5px;padding:7px 11px;margin-bottom:6px}.cp-steps{padding:2px 0 7px}.cp-step{padding:6px 11px;font-size:11px}
  .cp-ing{flex:1 1 72px;max-width:104px;padding:7px 4px 6px}.cp-ing img{width:min(46px,100%);height:38px}.cp-ing span{font-size:10.5px}
- .cp-ticket{position:fixed;left:12px;right:12px;bottom:12px;z-index:95;transform:none;max-height:62dvh;transition:transform .45s cubic-bezier(.2,1.2,.3,1)}
- .cp-ticket.closed{transform:translateY(calc(100% - 64px))}
- #composer.wrapped .cp-ticket{max-height:84dvh}
- .cp-ticket-toggle{display:block;width:100%;background:#1b1511;color:#ffc53d;border:0;border-radius:999px;padding:12px;font-weight:900;margin-bottom:12px;cursor:pointer}
- .cp-main{padding-bottom:76px}
-}
 @media(prefers-reduced-motion:reduce){
  #composer,#composer.open{transition:opacity .45s ease,transform .5s cubic-bezier(.2,1.3,.3,1),visibility 0s .5s!important}
  #composer .cp-rays{animation:raysSpin 52s linear infinite!important}
@@ -544,8 +489,8 @@ body.page-transitioning .navlinks a.view-current,body.page-transitioning .navlin
 #ctAddedPopup .ct-added-close{position:absolute;top:14px;right:14px;width:44px;height:44px;padding:0;margin:0;border-radius:999px;background:#fbf0da;color:#1b1511;font-size:18px}
 #ctAddedPopup .cp-added-card{position:relative}
 .cp-suggest button:disabled{opacity:.65}
-.cp-finish-mobile{display:none;width:100%;border:0;border-radius:999px;padding:16px;margin:2px 0 10px;background:#2e7d32;color:#fdf0d8;font:inherit;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 14px 28px #2e7d3255}
-@media(max-width:860px){.cp-price-pill{left:auto;right:2%;top:9%;padding:9px 15px}.cp-finish-mobile{display:block}.cp-suggest{grid-template-columns:1fr 1fr}}
+.cp-finish-mobile{display:block;width:min(560px,100%);margin-left:auto!important;margin-right:auto!important;border:0;border-radius:999px;padding:16px;margin:2px 0 10px;background:#2e7d32;color:#fdf0d8;font:inherit;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 14px 28px #2e7d3255}
+@media(max-width:860px){.cp-price-pill{left:auto;right:2%;top:9%;padding:9px 15px}.cp-suggest{grid-template-columns:1fr 1fr}}
 </style>
 
 <style>
@@ -880,8 +825,8 @@ ov.innerHTML='<div class="cp-rays"></div><div class="cp-word">COMPOSE</div>'+
  '<div class="cp-head"><button class="cp-back">La carte</button><div class="cp-title" id="cpTitle"></div><button class="cp-close" aria-label="Fermer">✕</button></div>'+
  '<div class="cp-layout"><div class="cp-main"><div class="cp-stage" id="cpStage"><div class="cp-pile" id="cpPile"><img class="cp-base" id="cpBase" alt="" draggable="false"><img class="cp-lid" id="cpLid" alt="" draggable="false"></div><div class="cp-stamp">C’EST PRÊT !</div><div class="cp-toast" id="cpToast" role="status"></div><div class="cp-hint">Glisse un ingrédient sur la base, ou touche-le pour l’ajouter</div></div>'+
  '<div class="cp-price-pill" id="cpPricePill"></div><div class="cp-added" id="cpAdded"><div class="cp-added-card"><h2>Ajouté !</h2><p id="cpAddedText"></p><button type="button" id="cpMakeAnother">En faire un autre</button><button type="button" class="ghost" id="cpViewOrder">Voir ma commande</button><p style="margin-top:22px">Et avec ça ?</p><div class="cp-suggest"><button type="button" data-suggest="Frites moyennes|3">Frites moyennes<small>3,00 €</small></button><button type="button" data-suggest="Canette|1.7">Canette<small>1,70 €</small></button><button type="button" data-suggest="Tiramisu|3">Tiramisu<small>3,00 €</small></button><button type="button" data-suggest="Tarte au Daim|3">Tarte au Daim<small>3,00 €</small></button></div></div></div>'+
- '<div class="cp-guide" id="cpGuide"></div><div class="cp-steps" id="cpSteps"></div><div class="cp-tray" id="cpTray"></div><button type="button" class="cp-finish-mobile" id="cpFinishMobile">Ajouter à la commande</button></div>'+
- '<aside class="cp-ticket" id="cpTicket"><button class="cp-ticket-toggle" id="cpTicketToggle">Voir le ticket</button><h3>Chicken Tacos</h3><div class="cp-sub">Ton ticket</div><div class="cp-compo" id="cpCompo"></div><div class="cp-lines" id="cpLines"></div><div class="cp-total"><span>Total</span><span id="cpTotal"></span></div><p class="cp-note" id="cpNote"></p><button class="cp-finish" id="cpFinish">Emballer</button><div class="cp-order"><div class="cp-final-title">Ta composition est prête !</div><textarea class="cp-recap" id="cpRecap" rows="4" readonly aria-label="Récapitulatif de ta composition"></textarea><p class="cp-call-lead"><b>À emporter (retrait sur place) :</b> appelle-nous, lis ta composition ci-dessus, on la prépare exactement comme tu l’as composée, puis tu viens la chercher au restaurant : <b>48 avenue de Gameville, 31650 Saint-Orens-de-Gameville</b>.</p><a class="cp-phone" href="tel:+33581976915">Appelle-nous pour commander à emporter : 05 81 97 69 15</a><div class="cp-secondary"><p class="cp-secondary-title"><b>Tu veux être livré ?</b> Commande directement sur <b>Uber Eats</b> ou <b>Deliveroo</b> ci-dessous. Copie ta composition et colle-la dans les instructions du produit :</p><div class="cp-how on" id="cpHow1"><span class="cp-num">1</span><p>Appuie sur <b>« Copier ma composition »</b></p></div><button class="cp-copy" id="cpCopy">Copier ma composition</button><div class="cp-copy-ok" id="cpCopyOk" role="status">Copié !</div><div class="cp-how" id="cpHow2"><span class="cp-num">2</span><p>Choisis <b>Uber Eats</b> ou <b>Deliveroo</b> ci-dessous<small>Ta composition est recopiée automatiquement quand tu appuies.</small></p></div><a id="cpUber" href="https://www.ubereats.com/fr/store/chicken-tacos/LzHUbM9ZXF2lHDnYFOZuhQ" target="_blank" rel="noopener">Commander sur Uber Eats</a><a id="cpDeliveroo" href="https://deliveroo.fr/fr/menu/toulouse/saint-orens-de-gameville/chicken-tacos-48-avenue-de-gameville" target="_blank" rel="noopener">Commander sur Deliveroo</a><div class="cp-how" id="cpHow3"><span class="cp-num">3</span><div class="cp-where"><p>Colle ta composition <b>dans la page du produit</b> (<b id="cpHowProd">ton produit</b>), <b>avant</b> d’appuyer sur « Ajouter au panier » :</p><div class="cp-plat cp-plat-uber"><b>Sur Uber Eats</b><span>Ouvre le produit, <b>descends tout en bas</b> de la page du produit, cherche la case <b>« Instructions spéciales »</b> ou <b>« Ajouter une note »</b>, appuie dedans et <b>colle</b> ta composition.</span></div><div class="cp-plat cp-plat-deliv"><b>Sur Deliveroo</b><span>Ouvre le produit, <b>descends en bas</b>, cherche <b>« Instructions spéciales »</b> / remarques, appuie dedans et <b>colle</b> ta composition.</span></div><p class="cp-nocase"><b>Pas de case ?</b> Colle-la dans la note de la commande au moment de payer, ou appelle-nous au <b>05 81 97 69 15</b> et lis ta composition.</p><small>Pour coller : appui long dans la case puis « Coller » sur téléphone, Ctrl+V sur ordinateur.</small></div></div></div><button id="cpReturn">Retour à la carte</button></div></aside></div>';
+ '<div class="cp-guide" id="cpGuide"></div><div class="cp-steps" id="cpSteps"></div><div class="cp-tray" id="cpTray"></div><button type="button" class="cp-finish-mobile" id="cpFinish">Ajouter à la commande</button></div>'+
+ '</div>';
 document.body.appendChild(ov);
 const $=id=>document.getElementById(id);
 let prod=null,placed=[],removedIncluded=[],step=0,uid=0;
@@ -903,9 +848,6 @@ function renderTray(){
  const extraFull=st.cat==='extra'&&extraCount()>=2;
   $('cpTray').innerHTML=st.items.map(([k,n])=>'<button class="cp-ing'+((k==='painburger'||placed.some(p=>p.key===k))?' picked':extraFull?' maxed':'')+'" data-ing="'+k+'"><img alt="'+n+'" draggable="false" src="'+(prod&&prod.type==='burger'&&BURGER_VIS[k]?img(BURGER_VIS[k][0]):srcOf(k))+'"><span>'+n+'</span>'+(st.cat==='extra'?'<span class="tag">Supplément</span>':'')+'</button>').join('');
  document.querySelectorAll('.cp-ing').forEach(el=>attachDrag(el));
-}
-function line(p,tag,cls){
- return '<div class="cp-line"><span>'+p.name+(tag?' <small class="'+(cls||'')+'">'+tag+'</small>':'')+'</span><button data-rm="'+p.id+'" aria-label="Retirer '+p.name+'">×</button></div>';
 }
 function compoText(){
  if(!prod)return '';
@@ -937,22 +879,8 @@ async function copyCompo(nextStep){
  if(ok){showMsg('Composition copiée !');setHow(nextStep||2)}
  return ok;
 }
-function renderTicket(){
- const lines=$('cpLines');
- const incl=placed.filter(p=>p.included), choix=placed.filter(p=>!p.included&&p.cat!=='extra'&&!(p.cat==='viande'&&p.supp)), supp=placed.filter(p=>!p.included&&(p.cat==='extra'||p.supp));
- let h='<div class="cp-line"><span>'+prod.title+'</span><span>'+prod.price+'</span></div>';
- h+='<div class="cp-sec">Composition incluse</div><div class="cp-line"><span>'+prod.baseName+' <small>inclus</small></span></div>';
- (prod.includedText||[]).forEach(n=>{h+='<div class="cp-line"><span>'+n+' <small>inclus</small></span></div>'});
- h+=incl.map(p=>line(p,'inclus')).join('');
- if(choix.length)h+='<div class="cp-sec">Tes choix</div>'+choix.map(p=>line(p,p.cat==='viande'?'au choix':'')).join('');
- if(supp.length)h+='<div class="cp-sec">Suppléments</div>'+supp.map(p=>line(p,'à confirmer','supp')).join('');
- if(removedIncluded.length)h+='<div class="cp-sec">Sans</div>'+removedIncluded.map(n=>'<div class="cp-line sans"><span>Sans '+n.toLowerCase()+'</span></div>').join('');
- lines.innerHTML=h;
- lines.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>removePlaced(+b.dataset.rm)));
- $('cpTotal').textContent=prod.price;
+function renderPrice(){
  const _pp=$('cpPricePill'); if(_pp){const _supp=placed.filter(x=>x.supp||x.cat==='extra'&&!x.included).length;_pp.innerHTML=prod.price+(_supp?'<small>+ '+_supp+' supplément'+(_supp>1?'s':'')+' à confirmer</small>':'<small>prix en direct</small>');_pp.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:320})}
- $('cpNote').textContent=(supp.length?'Supplément(s) à confirmer au comptoir, non compris dans le total. ':'')+'Total = prix du produit seul, comme sur la carte. Avec frites ou en menu, voir les prix de la carte.';
- $('cpTicketToggle').textContent='Ton ticket · '+placed.length+' ingrédient'+(placed.length>1?'s':'')+' · '+prod.price;
  refreshRecap();
 }
 let toastTimer=null;
@@ -993,7 +921,7 @@ function addPlaced(key,ox=0,oy=0,included=false,nameOverride){
  el.addEventListener('click',()=>removePlaced(id));
  pile.insertBefore(el,$('cpLid'));
  placed.push({id,key,name:dispName,cat:meta.cat,included,supp}); restackBurger();
- renderTicket(); renderSteps(); renderTray(); renderGuide();
+ renderPrice(); renderSteps(); renderTray(); renderGuide();
  if(meta.cat==='viande'&&!included&&meatCount()>=prod.meats&&STEPS[step].cat==='viande'&&step<STEPS.length-1){step++;renderSteps();renderTray();renderGuide()}
  if(isBurger&&included&&meta.cat==='viande'){
   const need=(prod.included||[]).filter(i=>i[0]===key).length;
@@ -1006,7 +934,7 @@ function removePlaced(id,silent){
  placed=placed.filter(p=>p.id!==id);
  if(gone&&gone.included&&!placed.some(p=>p.name===gone.name))removedIncluded.push(gone.name);
  const el=pile.querySelector('.cp-placed[data-id="'+id+'"]'); if(el)el.remove(); restackBurger();
- if(!silent){renderTicket();renderSteps();renderTray();renderGuide()}
+ if(!silent){renderPrice();renderSteps();renderTray();renderGuide()}
 }
 function attachDrag(el){
  el.addEventListener('click',e=>{if(e.detail===0)addPlaced(el.dataset.ing)});
@@ -1035,18 +963,15 @@ function openComposer(p){
  prod=p;placed=[];removedIncluded=[];step=0;pileCrushed=false;STEPS=stepsFor(p);
  pile.querySelectorAll('.cp-placed').forEach(e=>e.remove()); pile.classList.toggle('burger-mode',p.type==='burger'&&p.key!=='painlong'); pile.classList.toggle('long-mode',p.key==='painlong');
  ov.classList.remove('wrapped');
- const _ok=$('cpCopyOk'); if(_ok)_ok.classList.remove('show');
  const _t=$('cpToast'); if(_t)_t.classList.remove('show');
  ov.style.background=p.color;
  $('cpTitle').textContent='Compose ton '+p.title.toLowerCase();
- $('cpCompo').textContent=p.compo;
  $('cpBase').src=img(p.base); $('cpBase').alt=p.baseName; $('cpLid').alt='Dessus du '+p.title.toLowerCase();
  $('cpLid').src=p.lid?img(p.lid):p.type==='burger'?img('painhaut'):p.type==='tacos'?img('tortilla'):'';
  $('cpLid').style.display=p.type==='bowl'?'none':'block';
  $('cpFinish').textContent='Ajouter à la commande';
- const _ad=$('cpAdded'); if(_ad)_ad.classList.remove('show'); const _fm=$('cpFinishMobile'); if(_fm)_fm.textContent=$('cpFinish').textContent;
- $('cpTicket').classList.toggle('closed',innerWidth<860);
- renderSteps();renderTray();renderTicket();renderGuide();
+ const _ad=$('cpAdded'); if(_ad)_ad.classList.remove('show');
+ renderSteps();renderTray();renderPrice();renderGuide();
  ov.scrollTop=0;ov.classList.add('open');requestAnimationFrame(fitPile);
  if(!(p.type==='burger'&&p.key!=='painlong'))(p.included||[]).forEach(([k,n],i)=>setTimeout(()=>addPlaced(k,0,0,true,n),350+i*260));
 }
@@ -1056,8 +981,6 @@ document.querySelectorAll('[data-compose]').forEach(b=>b.addEventListener('click
 }));
 ov.querySelector('.cp-back').addEventListener('click',closeComposer);
 ov.querySelector('.cp-close').addEventListener('click',closeComposer);
-$('cpReturn').addEventListener('click',closeComposer);
-$('cpTicketToggle').addEventListener('click',()=>$('cpTicket').classList.toggle('closed'));
 $('cpFinish').addEventListener('click',()=>{
  const isBurger=prod&&prod.type==='burger'&&prod.key!=='painlong';
  if(isBurger){
@@ -1084,8 +1007,6 @@ $('cpFinish').addEventListener('click',()=>{
   $('cpAdded').classList.add('show');
  },650);
 });
-$('cpCopy').addEventListener('click',()=>copyCompo(2));
-$('cpFinishMobile').addEventListener('click',()=>$('cpFinish').click());
 $('cpMakeAnother').addEventListener('click',()=>{const p=prod;$('cpAdded').classList.remove('show');if(p)openComposer(p)});
 window.addEventListener('ct-make-another',e=>{const t=String(e.detail||'').toLowerCase();const p=PRODUCTS.find(x=>x.title.toLowerCase()===t)||PRODUCTS.find(x=>t.includes(x.title.toLowerCase()));if(p)openComposer(p)});
 $('cpViewOrder').addEventListener('click',()=>{$('cpAdded').classList.remove('show');closeComposer();if(window.CT_OPEN_CART)window.CT_OPEN_CART()});
@@ -1094,7 +1015,6 @@ document.querySelectorAll('[data-suggest]').forEach(b=>b.addEventListener('click
  if(window.CT_ADD_CART)window.CT_ADD_CART(nom,parseFloat(prix),'',{popup:false});
  b.textContent='Ajouté ✓'; b.disabled=true;
 }));
-['cpUber','cpDeliveroo'].forEach(id=>$(id).addEventListener('click',()=>{copyCompo(3)}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeComposer()});
 })();
 </script>
@@ -1463,12 +1383,11 @@ render();
  .cp-tray{gap:7px!important;padding:2px 0 8px!important}
  .cp-ing{border-radius:16px!important}
  .cp-price-pill{top:74px!important;right:12px!important;padding:8px 14px!important}
- .cp-ticket{margin-top:6px!important}
- .cp-added-card{padding:24px 18px!important;border-radius:24px!important}
+  .cp-added-card{padding:24px 18px!important;border-radius:24px!important}
  .cp-added-card h2{font-size:34px!important}
  .cp-guide{font-size:11.5px!important;line-height:1.35!important}
 }
-.cp-order,.cp-stamp{display:none!important}
+.cp-stamp{display:none!important}
 </style>
 <script id="ct-sync-logo-script">
 (()=>{ // Prix/disponibilite admin Supabase + panier logo deroulant
@@ -1526,13 +1445,15 @@ function applyHero(){
 }
 function currentComposer(){const t=document.getElementById('cpTitle');return t?mapped(t.textContent):null}
 function applyComposer(){
- const m=currentComposer();if(!m)return;const total=document.getElementById('cpTotal');
- if(total&&total.textContent!==fmt(m.prix))total.textContent=fmt(m.prix);
- const lines=document.getElementById('cpLines');
- if(lines&&lines.children.length){const first=lines.querySelector('.cp-line span:last-child');if(first&&first.textContent!==fmt(m.prix))first.textContent=fmt(m.prix)}
- const tog=document.getElementById('cpTicketToggle');
- if(tog&&/·/.test(tog.textContent)){const nt=tog.textContent.replace(/·\s*[^·]+$/,'· '+fmt(m.prix));if(tog.textContent!==nt)tog.textContent=nt}
- const add=document.getElementById('cpAddCart');if(add){add.disabled=!m.disponible;const at=m.disponible?'Ajouter au panier et commander ici':'Indisponible';if(add.textContent!==at)add.textContent=at}
+ const m=currentComposer();if(!m)return;
+ const pill=document.getElementById('cpPricePill');
+ if(pill&&document.getElementById('composer').classList.contains('open')){
+  const small=pill.querySelector('small');
+  const html=fmt(m.prix)+(small?small.outerHTML:'<small>prix en direct</small>');
+  if(pill.innerHTML!==html)pill.innerHTML=html;
+ }
+ const fin=document.getElementById('cpFinish');
+ if(fin){fin.disabled=!m.disponible;const ft=m.disponible?'Ajouter à la commande':'Indisponible';if(fin.textContent!==ft)fin.textContent=ft}
 }
 function applyAll(){applyMenu();applyCompose();applyHero();applyComposer()}
 async function syncPrices(){
