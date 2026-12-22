@@ -540,6 +540,10 @@ body.page-transitioning .navlinks a.view-current,body.page-transitioning .navlin
 .cp-suggest{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .cp-suggest button{background:#fbf0da;color:#1b1511;border:2px solid #eed9b4;padding:13px 6px;font-size:14px}
 .cp-suggest button small{display:block;color:#b3541e;margin-top:3px}
+#ctAddedPopup{position:fixed;z-index:160}
+#ctAddedPopup .ct-added-close{position:absolute;top:14px;right:14px;width:44px;height:44px;padding:0;margin:0;border-radius:999px;background:#fbf0da;color:#1b1511;font-size:18px}
+#ctAddedPopup .cp-added-card{position:relative}
+.cp-suggest button:disabled{opacity:.65}
 .cp-finish-mobile{display:none;width:100%;border:0;border-radius:999px;padding:16px;margin:2px 0 10px;background:#2e7d32;color:#fdf0d8;font:inherit;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 14px 28px #2e7d3255}
 @media(max-width:860px){.cp-price-pill{left:auto;right:2%;top:9%;padding:9px 15px}.cp-finish-mobile{display:block}.cp-suggest{grid-template-columns:1fr 1fr 1fr}}
 </style>
@@ -551,7 +555,7 @@ body.page-transitioning .navlinks a.view-current,body.page-transitioning .navlin
 @keyframes cpDropLayer{0%{transform:translate(-50%,-90px) scale(1.08,calc(var(--sy,1)*1.05));opacity:0}55%{opacity:1}78%{transform:translate(-50%,3px) scale(1.02,calc(var(--sy,1)*.94));opacity:1}100%{transform:translate(-50%,0) scale(1,var(--sy,1));opacity:1}}
 .cp-pile.burger-mode .cp-lid{top:auto;width:84%;transform:translate(-50%,-190%);transition:bottom .5s cubic-bezier(.2,1.2,.3,1)}
 #composer.wrapped .cp-pile.burger-mode .cp-lid{animation:cpLidBurger .8s cubic-bezier(.2,1.4,.3,1) both}
-@keyframes cpLidBurger{to{transform:translate(-50%,0) rotate(-2deg)}}
+@keyframes cpLidBurger{0%{transform:translate(-50%,-190%) scale(1,1)}72%{transform:translate(-50%,2%) scale(1.015,.93) rotate(-1deg)}100%{transform:translate(-50%,0) scale(1,.97) rotate(-2deg)}}
 .cp-pile.long-mode .cp-base{object-fit:contain}
 .cp-pile.long-mode .cp-placed{filter:drop-shadow(0 4px 4px #30140940);animation:cpDropLong .55s cubic-bezier(.2,1.4,.3,1) both}
 @keyframes cpDropLong{0%{transform:translate(-50%,calc(-50% + var(--oy,0%) - 90px)) scale(1.2,.75);opacity:0}75%{transform:translate(-50%,calc(-50% + var(--oy,0%) + 4px)) scale(1.37,.6);opacity:1}100%{transform:translate(-50%,calc(-50% + var(--oy,0%))) scale(1.35,.62);opacity:1}}
@@ -793,7 +797,7 @@ function stepsFor(p){
    {name:'1 · Pain',cat:'pain',size:84,items:[['painburger','Pain burger']],guide:()=>'<b>Étape 1 · Pain</b> : touche le pain burger pour commencer ta composition. Il est inclus dans le prix.'},
    {name:'2 · Viande',cat:'viande',size:82,items:[[meatKey,meatName]],guide:()=>'<b>Étape 2 · Viande</b> : touche '+meatName.toLowerCase()+' pour le poser sur le pain'+(p.meats>1?' — touche-le '+p.meats+' fois pour les '+p.meats+' pièces incluses':'')+'. Inclus dans le prix.'},
    {name:'3 · Fromage',cat:'extra',size:86,items:EXTRAS,guide:()=>'<b>Étape 3 · Fromage</b> : touche le cheddar inclus pour le poser, puis ajoute jusqu\'à 2 suppléments si tu veux. Suppléments : <b>prix à confirmer au comptoir</b>.'},
-   {name:'4 · Garniture',cat:'garniture',size:56,items:GARNITURE,guide:()=>'<b>Étape 4 · Garniture</b> : touche chaque ingrédient, il se pose sur le précédent. 1 portion de chaque max, re-touche pour retirer.'},
+   {name:'4 · Garniture',cat:'garniture',size:56,items:GARNITURE,guide:()=>'<b>Étape 4 · Garniture</b> : touche chaque ingrédient, il se range automatiquement à sa place dans la pile, bien compact. 1 portion de chaque max, re-touche pour retirer.'},
    {name:'5 · Sauce',cat:'sauce',size:34,items:SAUCES,guide:()=>'<b>Étape 5 · Sauce</b> : choisis 1 sauce, puis appuie sur <b>Ajouter à la commande</b>.'}
   ];
  }
@@ -818,12 +822,30 @@ ALL.saucecrousty={name:'Sauce crousty',sprite:'sauceorange',cat:'sauce'};
 ALL.painburger={name:'Pain burger',sprite:'bunbas',cat:'pain'};
 const srcOf=k=>img((ALL[k]||{}).sprite||k);
 // Empilement par contact : [sprite, largeur %, ecrasement vertical, ratio hauteur/largeur, surface d'appui, enfoncement]
-const BURGER_VIS={steakv:['steakpatty',82,1,.367,.60,.30],tenders:['chickenfillet',84,1,.441,.55,.30],cheddartr:['cheddarslice',86,1,.293,.52,.45],saladeem:['saladleaf',88,1,.291,.40,.38],tomatedes:['tomatoslice',76,1,.266,.55,.30],oignons:['oignons',52,.38,1.02,.50,.06],fritespile:['fritespile',70,.48,.923,.46,.08],sauceblanche:['sauceblanche',46,.32,.997,.28,.04],sauceorange:['sauceorange',46,.32,.98,.28,.04],saucecheddar:['saucecheddar',50,.34,.997,.28,.04],fromagerape:['fromagerape',64,.48,1.017,.42,.08],raclette:['cheddarslice',86,1,.293,.52,.45],chevre:['fromagerape',60,.48,1.017,.42,.08],onionrings:['onionrings',58,.48,.777,.45,.08],cornichons:['cornichons',52,.42,.704,.45,.08]};
+const BURGER_VIS={steakv:['steakpatty',82,1,.367,.52,.38],tenders:['chickenfillet',84,1,.441,.48,.36],cheddartr:['cheddarslice',86,1,.293,.46,.40],saladeem:['saladleaf',90,1,.291,.34,.20],tomatedes:['tomatoslice',74,1,.266,.44,.36],oignons:['oignons',56,.30,1.02,.34,.30],fritespile:['fritespile',68,.38,.923,.36,.30],sauceblanche:['sauceblanche',74,.20,.997,.30,.26],sauceorange:['sauceorange',74,.20,.98,.30,.26],saucecheddar:['saucecheddar',74,.20,.997,.30,.26],fromagerape:['fromagerape',62,.34,1.017,.34,.30],raclette:['cheddarslice',86,1,.293,.46,.40],chevre:['fromagerape',58,.34,1.017,.34,.30],onionrings:['onionrings',56,.36,.777,.34,.30],cornichons:['cornichons',52,.32,.704,.34,.30]}
+// Ordre visuel fixe, du bas vers le haut, quel que soit l'ordre des taps :
+// viande, fromage en tranche, sauce sur la viande/fromage, tomate plate,
+// frites, petits elements enfonces au centre, salade en dernier par-dessus.
+// Les oignons/cornichons ne sont donc jamais au-dessus de la salade.
+function stackRank(p){const k=p.key;
+ if(p.cat==='viande')return 10;
+ if(k==='cheddartr'||k==='raclette')return 20;
+ if(p.cat==='sauce')return 30;
+ if(k==='tomatedes')return 40;
+ if(k==='fritespile')return 50;
+ if(k==='fromagerape'||k==='chevre')return 55;
+ if(k==='oignons'||k==='cornichons'||k==='onionrings')return 60;
+ if(k==='saladeem')return 70;
+ if(p.cat==='extra')return 55;
+ if(p.cat==='garniture')return 60;
+ return 45}
+const stackOrder=list=>[...list].sort((a,b)=>stackRank(a)-stackRank(b)||a.id-b.id);
+let pileCrushed=false;
 function restackBurger(){
  if(!prod)return;
  const burgerMode=prod.type==='burger'&&prod.key!=='painlong', longMode=prod.key==='painlong';
  if(!burgerMode){ // tacos, galette, bowl, pain long : pile centree, chaque couche posee sur la precedente
-  placed.forEach((p,i)=>{const el=pile.querySelector('.cp-placed[data-id="'+p.id+'"]');if(!el)return;
+  stackOrder(placed).forEach((p,i)=>{const el=pile.querySelector('.cp-placed[data-id="'+p.id+'"]');if(!el)return;
    el.style.zIndex=10+i;
    el.style.setProperty('--ox',(((i%3)-1)*2.2)+'%');
    el.style.setProperty('--oy',(longMode?-i*2.4:-i*1.5)+'%');
@@ -832,13 +854,14 @@ function restackBurger(){
  }
  // Burger : le bas de chaque ingredient touche la surface du precedent, legerement enfonce dedans
  const baseContact=32.7; let contact=baseContact; const rows=[];
- placed.forEach(p=>{const v=BURGER_VIS[p.key]||['steakpatty',70,.5,.6,.45,.1];
+ stackOrder(placed).forEach(p=>{const v=BURGER_VIS[p.key]||['steakpatty',70,.5,.6,.45,.1];
   const h=v[1]*v[3]*v[2]; const bottom=contact-v[5]*h;
   rows.push({p,bottom,top:bottom+h}); contact=bottom+v[4]*h;});
  let f=1; rows.forEach(r=>{const d=r.bottom-baseContact,h=r.top-r.bottom; if(d>0&&baseContact+d+h>90)f=Math.min(f,Math.max(.35,(90-baseContact-h)/d))}); // pile tres haute : on compresse les contacts, sans trou
+ const crush=pileCrushed?.84:1;
  rows.forEach((r,i)=>{const el=pile.querySelector('.cp-placed[data-id="'+r.p.id+'"]');if(el){
-  el.style.bottom=(baseContact+(r.bottom-baseContact)*f)+'%'; el.style.zIndex=10+i;}});
- $('cpLid').style.bottom=(baseContact+((contact-6)-baseContact)*f)+'%';
+  el.style.bottom=(baseContact+(r.bottom-baseContact)*f*crush)+'%'; el.style.zIndex=10+i;}});
+ $('cpLid').style.bottom=(baseContact+((contact-7)-baseContact)*f*crush)+'%';
 }
 
 // Grandes entrées héros au centre de chaque rubrique
@@ -1009,7 +1032,7 @@ function attachDrag(el){
  });
 }
 function openComposer(p){
- prod=p;placed=[];removedIncluded=[];step=0;STEPS=stepsFor(p);
+ prod=p;placed=[];removedIncluded=[];step=0;pileCrushed=false;STEPS=stepsFor(p);
  pile.querySelectorAll('.cp-placed').forEach(e=>e.remove()); pile.classList.toggle('burger-mode',p.type==='burger'&&p.key!=='painlong'); pile.classList.toggle('long-mode',p.key==='painlong');
  ov.classList.remove('wrapped');
  const _ok=$('cpCopyOk'); if(_ok)_ok.classList.remove('show');
@@ -1041,10 +1064,10 @@ $('cpFinish').addEventListener('click',()=>{
   const meatIncl=(prod.included||[]).filter(i=>ALL[i[0]]&&ALL[i[0]].cat==='viande');
   const meatPlaced=placed.filter(x=>x.included&&x.cat==='viande').length;
   if(meatPlaced<meatIncl.length&&!removedIncluded.length){step=meatPlaced?1:0;renderSteps();renderTray();renderGuide();showMsg('Pose d\'abord le pain et la viande');return}
-  refreshRecap(); ov.classList.add('wrapped');
+  refreshRecap(); pileCrushed=true; restackBurger(); ov.classList.add('wrapped');
   const text=compoText(), prix=parseFloat(String(prod.price).replace(',','.').replace(/[^0-9.]/g,''))||0;
   setTimeout(()=>{
-   if(window.CT_ADD_CART)window.CT_ADD_CART(prod.title,prix,text);
+   if(window.CT_ADD_CART)window.CT_ADD_CART(prod.title,prix,text,{popup:false});
    $('cpAddedText').textContent=prod.title+' ajouté à ta commande · '+prod.price;
    $('cpAdded').classList.add('show');
   },650);
@@ -1062,10 +1085,11 @@ $('cpFinish').addEventListener('click',()=>{
 $('cpCopy').addEventListener('click',()=>copyCompo(2));
 $('cpFinishMobile').addEventListener('click',()=>$('cpFinish').click());
 $('cpMakeAnother').addEventListener('click',()=>{const p=prod;$('cpAdded').classList.remove('show');if(p)openComposer(p)});
+window.addEventListener('ct-make-another',e=>{const t=String(e.detail||'').toLowerCase();const p=PRODUCTS.find(x=>x.title.toLowerCase()===t)||PRODUCTS.find(x=>t.includes(x.title.toLowerCase()));if(p)openComposer(p)});
 $('cpViewOrder').addEventListener('click',()=>{$('cpAdded').classList.remove('show');closeComposer();if(window.CT_OPEN_CART)window.CT_OPEN_CART()});
 document.querySelectorAll('[data-suggest]').forEach(b=>b.addEventListener('click',()=>{
  const [nom,prix]=b.dataset.suggest.split('|');
- if(window.CT_ADD_CART)window.CT_ADD_CART(nom,parseFloat(prix),'');
+ if(window.CT_ADD_CART)window.CT_ADD_CART(nom,parseFloat(prix),'',{popup:false});
  b.textContent='Ajouté ✓'; b.disabled=true;
 }));
 ['cpUber','cpDeliveroo'].forEach(id=>$(id).addEventListener('click',()=>{copyCompo(3)}));
@@ -1208,11 +1232,65 @@ function render(){
  $('ctLines').innerHTML=cart.length?cart.map((i,x)=>'<div class="ct-line"><div><b>'+i.nom+'</b>'+(i.detail?'<small>'+i.detail+'</small>':'')+'<small>'+eur(i.prix)+'</small></div><div class="ct-qty"><button type="button" data-d="-1" data-x="'+x+'" aria-label="Retirer">−</button><b>'+i.qte+'</b><button type="button" data-d="1" data-x="'+x+'" aria-label="Ajouter">+</button></div><b>'+eur(i.prix*i.qte)+'</b></div>').join(''):'<p>Ton panier est vide. Compose un produit ou ajoute un article de la carte.</p>';
  document.querySelectorAll('#ctLines [data-x]').forEach(b=>b.addEventListener('click',()=>{const i=cart[+b.dataset.x];i.qte+=+b.dataset.d;if(i.qte<=0)cart.splice(+b.dataset.x,1);save();render()}));
 }
-function add(nom,prix,detail){
+
+// Pop-up "Ajoute a ta commande" pour TOUS les produits (carte, configurateur, accueil)
+const addedPop=document.createElement('div'); addedPop.id='ctAddedPopup'; addedPop.className='cp-added';
+addedPop.setAttribute('role','dialog'); addedPop.setAttribute('aria-label','Produit ajouté à ta commande');
+addedPop.innerHTML='<div class="cp-added-card"><button type="button" class="ct-added-close" aria-label="Fermer">✕</button><h2>Ajouté !</h2><p id="ctAddedText"></p><button type="button" id="ctAddedAnother">Continuer mes achats</button><button type="button" class="ghost" id="ctAddedView">Voir ma commande</button><p style="margin-top:22px">Et avec ça ?</p><div class="cp-suggest" id="ctAddedSuggest"></div></div>';
+document.body.appendChild(addedPop);
+let addedAnother=null;
+const normName=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function menuPrice(cardName,label,fallback){
+ for(const card of document.querySelectorAll('.menu-card')){
+  const h=card.querySelector('h3'); if(!h||normName(h.textContent.trim())!==normName(cardName))continue;
+  for(const pr of card.querySelectorAll('.price')){
+   const lab=normName((pr.querySelector('small')||{}).textContent||'');
+   if(lab.includes(normName(label)))return parsePrice(pr.querySelector('strong').textContent);
+  }
+ }
+ return fallback;
+}
+function showAdded(nom,prix,opts={}){
+ $('ctAddedText').textContent=nom+' ajouté à ta commande · '+eur(prix);
+ addedAnother=opts.onAnother||null;
+ $('ctAddedAnother').textContent=opts.anotherLabel||'Continuer mes achats';
+ const n=normName(nom);
+ const pool=[
+  {key:'frites',label:'Frites moyennes',cart:'Frites moyennes',prix:menuPrice('Frites','moyenne',3)},
+  {key:'boisson',label:'Canette',cart:'Canette',prix:menuPrice('Boissons','canette',1.7)},
+  {key:'dessert',label:'Tiramisu',cart:'Tiramisu',prix:menuPrice('Desserts','tiramisu',3)},
+  {key:'dessert2',label:'Tarte au Daim',cart:'Tarte au Daim',prix:menuPrice('Desserts','daim',3)}
+ ];
+ const hasFrites=n.includes('frites'), hasBoisson=n.includes('boisson')||n.includes('canette');
+ const sugg=pool.filter(x=>{
+  if(x.key==='frites'&&hasFrites)return false;
+  if(x.key==='boisson'&&hasBoisson)return false;
+  if(x.key==='dessert'&&n.includes('tiramisu'))return false;
+  if(x.key==='dessert2'&&(n.includes('daim')||n.includes('dessert')))return false;
+  if(n.startsWith('frites')&&x.key==='frites')return false;
+  return true;
+ }).slice(0,3);
+ $('ctAddedSuggest').innerHTML=sugg.map(x=>'<button type="button" data-ct-suggest="'+x.cart+'|'+x.prix+'">'+x.label+'<small>'+eur(x.prix)+'</small></button>').join('');
+ addedPop.querySelectorAll('[data-ct-suggest]').forEach(b=>b.addEventListener('click',()=>{
+  const [sn,sp]=b.dataset.ctSuggest.split('|');
+  add(sn,parseFloat(sp),'',{popup:false});
+  b.disabled=true; b.innerHTML='Ajouté ✓';
+ }));
+ addedPop.classList.add('show');
+}
+function hideAdded(){addedPop.classList.remove('show')}
+addedPop.querySelector('.ct-added-close').addEventListener('click',hideAdded);
+addedPop.addEventListener('click',e=>{if(e.target===addedPop)hideAdded()});
+$('ctAddedAnother').addEventListener('click',()=>{hideAdded();if(addedAnother)addedAnother()});
+$('ctAddedView').addEventListener('click',()=>{hideAdded();openCart()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideAdded()});
+window.CT_SHOW_ADDED=showAdded;
+function add(nom,prix,detail,opts={}){
  const ex=cart.find(i=>i.nom===nom&&(i.detail||'')===(detail||''));
  if(ex)ex.qte++; else cart.push({nom,prix,qte:1,detail:detail||''});
  save();render();
  const btn=$('ctCartBtn'); btn.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:350});
+ if(opts.popup!==false)showAdded(nom,prix,opts);
 }
 window.CT_ADD_CART=add; window.CT_OPEN_CART=()=>openCart();
 // Articles simples de la carte : un bouton par prix affiché (hors suppléments +)
@@ -1230,6 +1308,17 @@ document.querySelectorAll('.menu-card').forEach(card=>{
  });
  card.appendChild(wrap);
 });
+
+// Accueil : Je le veux ajoute le burger affiche, puis pop-up
+document.addEventListener('click',e=>{
+ const cta=e.target.closest('.hero-info .cta'); if(!cta)return;
+ if(cta.classList.contains('ct-cta-unavailable'))return;
+ e.preventDefault(); e.stopPropagation();
+ const raw=($('slideName')||{}).textContent||'Burger';
+ const nom=raw.trim().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+ const prix=parsePrice(($('slidePrice')||{}).textContent||'0');
+ add(nom,prix,'',{anotherLabel:'En faire un autre',onAnother:()=>window.dispatchEvent(new CustomEvent('ct-make-another',{detail:nom}))});
+},true);
 // Depuis le configurateur, après Emballer
 function hookComposer(){
  const order=document.querySelector('.cp-order'); if(!order||$('cpAddCart'))return;
@@ -1238,9 +1327,8 @@ function hookComposer(){
  b.addEventListener('click',()=>{
   const text=($('cpRecap')||{}).value||'', prix=parsePrice(($('cpTotal')||{}).textContent||'0');
   const nom=(text.split(' (')[0]||'Produit composé').trim();
-  add(nom,prix,text);
   document.getElementById('composer').classList.remove('open','wrapped');
-  openCart();
+  add(nom,prix,text,{anotherLabel:'En faire un autre',onAnother:()=>window.dispatchEvent(new CustomEvent('ct-make-another',{detail:nom}))});
  });
 }
 new MutationObserver(hookComposer).observe(document.body,{childList:true,subtree:true}); hookComposer();
