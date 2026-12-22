@@ -586,9 +586,11 @@ const slicesBox=document.querySelector('.product-slices');
 function fitSlices(){const r=recipes[index];if(!r||!slicesBox)return;const W=stage.clientWidth,H=stage.clientHeight*0.92;let w=W,h=w/r.ar;if(h>H){h=H;w=h*r.ar}slicesBox.style.width=w+'px';slicesBox.style.height=h+'px'}
 function buildLayers(r){const n=r.layers.length,step=n>6?2.9:4;slicesBox.innerHTML=r.layers.map((src,i)=>{const sy=((i-(n-1)/2)*step).toFixed(2),cy=((((r.cen?r.cen[i]:50)-50)*-0.7)*(i===0?0.88:1)).toFixed(2),sr=(i%2?1.6:-1.6)*(i===0||i===n-1?1.25:1),z=i===0?n-1:i===1?n:n-i;return '<div class="product-slice" style="--sy:'+sy+'%;--cy:'+cy+'%;--by:'+(sy*1.45).toFixed(2)+'%;--sr:'+sr+'deg;--d:'+(i*0.012).toFixed(2)+'s;z-index:'+z+';background-image:url(&quot;'+src+'&quot;)"></div>'}).join('');fitSlices()}
 addEventListener('resize',fitSlices);
+function heroWordText(r){if(!matchMedia('(max-width:680px)').matches)return r.word;return {'Cheeseburger':'CHEESEBURGER','Double cheeseburger':'DOUBLE\nCHEESEBURGER','Chicken burger':'CHICKEN\nBURGER','Double chicken burger':'DOUBLE\nCHICKEN\nBURGER'}[r.name]||r.name.toUpperCase()}
+addEventListener('resize',()=>{const r=recipes[index];if(r){word.textContent=heroWordText(r);word.classList.toggle('long',(Math.max(...heroWordText(r).split('\n').map(x=>x.length))>9||heroWordText(r).split('\n').length>2))}});
 function applyRecipe(i,initial=false){
 const r=recipes[i];hero.style.setProperty('--slide-color',r.color);hero.style.setProperty('--next-color',r.color);
-word.textContent=r.word;word.classList.toggle('long',r.word.length>9);name.textContent=r.name;desc.textContent=r.desc;price.textContent=r.price;count.textContent=String(i+1).padStart(2,'0')+' / 04 · NOS BURGERS';
+word.textContent=heroWordText(r);word.classList.toggle('long',(Math.max(...heroWordText(r).split('\n').map(x=>x.length))>9||heroWordText(r).split('\n').length>2));name.textContent=r.name;desc.textContent=r.desc;price.textContent=r.price;count.textContent=String(i+1).padStart(2,'0')+' / 04 · NOS BURGERS';
 pricesList.innerHTML=r.prices.map(x=>'<li>'+x+'</li>').join('');
 buildLayers(r);stage.setAttribute('aria-label','Photo : '+r.name);
 bars.forEach((b,n)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-current',n===i?'true':'false')});
@@ -1201,6 +1203,23 @@ render();
  #ctCartBtn.ct-expanded{width:min(322px,calc(100vw - 28px))}
  .ct-cart-logo{flex-basis:46px;width:46px;height:42px}
  .swipe-hint{top:150px!important}
+}
+
+/* Accueil mobile : nom du burger fondu derriere le burger (demande vocale Ibrahim) */
+@media(max-width:680px){
+ .hero .offer-fx,.hero .swipe-hint{display:none!important}
+ .hero-rays{opacity:.45}
+ .hero-word{top:36%!important;width:100%;padding:0 8px;box-sizing:border-box;white-space:pre-line;font-size:clamp(50px,15vw,64px)!important;line-height:.88;letter-spacing:-.02em;color:#fdf0d8;opacity:.5;text-shadow:none;mix-blend-mode:screen}
+ .hero-word.long{font-size:clamp(38px,10.8vw,46px)!important}
+ .hero-word.enter{animation:wordInMobile .55s var(--ease) both!important}
+ @keyframes wordInMobile{0%{transform:translate(-50%,-18%) scale(.72) rotate(-3deg);opacity:0}55%{transform:translate(-50%,-56%) scale(1.06) rotate(1.5deg);opacity:.55}78%{transform:translate(-50%,-47%) scale(.98) rotate(-.6deg);opacity:.46}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:.5}}
+ .hero.changing .hero-word{opacity:.12}
+ .hero-info h2,.hero-info .eyebrow{display:none!important}
+ .hero-info{bottom:104px!important}
+ .hero-info p{margin-top:8px}
+ .hero-info .cta{min-height:48px!important;min-width:172px!important;padding:12px 26px!important;font-size:14px!important}
+ .hero-details{bottom:176px!important}
+ .progress{left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:88px!important;justify-content:center}
 }
 </style>
 <script id="ct-sync-logo-script">
