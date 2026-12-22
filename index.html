@@ -1043,7 +1043,7 @@ function openComposer(p){
  $('cpBase').src=img(p.base); $('cpBase').alt=p.baseName; $('cpLid').alt='Dessus du '+p.title.toLowerCase();
  $('cpLid').src=p.lid?img(p.lid):p.type==='burger'?img('painhaut'):p.type==='tacos'?img('tortilla'):'';
  $('cpLid').style.display=p.type==='bowl'?'none':'block';
- $('cpFinish').textContent=p.type==='bowl'?'Terminer':(p.type==='burger'&&p.key!=='painlong')?'Ajouter à la commande':'Emballer';
+ $('cpFinish').textContent='Ajouter à la commande';
  const _ad=$('cpAdded'); if(_ad)_ad.classList.remove('show'); const _fm=$('cpFinishMobile'); if(_fm)_fm.textContent=$('cpFinish').textContent;
  $('cpTicket').classList.toggle('closed',innerWidth<860);
  renderSteps();renderTray();renderTicket();renderGuide();
@@ -1069,18 +1069,20 @@ $('cpFinish').addEventListener('click',()=>{
   setTimeout(()=>{
    if(window.CT_ADD_CART)window.CT_ADD_CART(prod.title,prix,text,{popup:false});
    $('cpAddedText').textContent=prod.title+' ajouté à ta commande · '+prod.price;
+   document.querySelectorAll('[data-suggest]').forEach(b=>{b.disabled=false;const[n,pr]=b.dataset.suggest.split('|');b.innerHTML=n+'<small>'+parseFloat(pr).toFixed(2).replace('.',',')+' €</small>'});
    $('cpAdded').classList.add('show');
   },650);
   return;
  }
- if(!placed.length){step=0;renderSteps();renderTray();renderGuide();return}
- refreshRecap();
- $('cpCopyOk').classList.remove('show');
- $('cpHowProd').textContent=prod.title;
- setHow(1);
- ov.classList.add('wrapped');
- if(innerWidth<860)$('cpTicket').classList.remove('closed');
- const t=$('cpTicket'); setTimeout(()=>{const o=t.querySelector('.cp-order');t.scrollTop=o?Math.max(0,o.offsetTop-14):t.scrollHeight},60);
+ if(!placed.length){step=0;renderSteps();renderTray();renderGuide();showMsg('Choisis d\'abord ta viande');return}
+ refreshRecap(); ov.classList.add('wrapped');
+ const text=compoText(), prix=parseFloat(String(prod.price).replace(',','.').replace(/[^0-9.]/g,''))||0;
+ setTimeout(()=>{
+  if(window.CT_ADD_CART)window.CT_ADD_CART(prod.title,prix,text,{popup:false});
+  $('cpAddedText').textContent=prod.title+' ajouté à ta commande · '+prod.price;
+  document.querySelectorAll('[data-suggest]').forEach(b=>{b.disabled=false;const[n,pr]=b.dataset.suggest.split('|');b.innerHTML=n+'<small>'+parseFloat(pr).toFixed(2).replace('.',',')+' €</small>'});
+  $('cpAdded').classList.add('show');
+ },650);
 });
 $('cpCopy').addEventListener('click',()=>copyCompo(2));
 $('cpFinishMobile').addEventListener('click',()=>$('cpFinish').click());
@@ -1444,6 +1446,29 @@ render();
  .hero-details{bottom:176px!important}
  .progress{left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:88px!important;justify-content:center}
 }
+</style>
+<style id="ct-composer-clean">
+@media(max-width:860px){
+ .cp-float{display:none!important}
+ .cp-word{opacity:.10!important}
+ .cp-title{text-shadow:none!important;font-size:24px!important}
+ .cp-head{padding:12px 12px 0!important;gap:8px!important}
+ .cp-back,.cp-close{padding:10px 14px!important}
+ .cp-hint{display:none!important}
+ .cp-guide{font-size:12.5px!important;padding:8px 12px!important;margin:0 10px 6px!important;border-radius:14px!important}
+ .cp-layout{height:calc(100dvh - 64px)!important;padding:2px 10px 10px!important}
+ .cp-pile{width:min(58vw,300px)!important}
+ .cp-steps{gap:5px!important;padding:2px 0 6px!important}
+ .cp-step{font-size:10.5px!important;padding:7px 10px!important}
+ .cp-tray{gap:7px!important;padding:2px 0 8px!important}
+ .cp-ing{border-radius:16px!important}
+ .cp-price-pill{top:74px!important;right:12px!important;padding:8px 14px!important}
+ .cp-ticket{margin-top:6px!important}
+ .cp-added-card{padding:24px 18px!important;border-radius:24px!important}
+ .cp-added-card h2{font-size:34px!important}
+ .cp-guide{font-size:11.5px!important;line-height:1.35!important}
+}
+.cp-order,.cp-stamp{display:none!important}
 </style>
 <script id="ct-sync-logo-script">
 (()=>{ // Prix/disponibilite admin Supabase + panier logo deroulant
